@@ -1,77 +1,117 @@
 @import "tailwindcss";
 
-@layer base {
-  :root {
-    --background: #090d16;
-    --foreground: #f1f5f9;
-    --card: #0f172a;
-    --card-foreground: #f8fafc;
-    --primary: #6366f1;
-    --primary-foreground: #ffffff;
-    --secondary: #1e293b;
-    --secondary-foreground: #cbd5e1;
-    --muted: #1e293b;
-    --muted-foreground: #94a3b8;
-    --accent: #38bdf8;
-    --accent-foreground: #0f172a;
-    --destructive: #ef4444;
-    --border: rgba(255, 255, 255, 0.08);
-    --ring: #6366f1;
-  }
+/*
+  Design tokens. One accent (cobalt), warm-grey neutrals, solid surfaces separated by hairlines.
+  Components use the semantic utilities below (bg-surface, text-fg, border-line, text-ok ...)
+  so both themes stay legible without per-component overrides.
+*/
+:root {
+  --bg: #f5f4f1;
+  --surface: #ffffff;
+  --surface-2: #f0efeb;
+  --line: #e3e1db;
+  --line-strong: #cfccc3;
+  --fg: #1b1a17;
+  --fg-muted: #57544c;
+  --fg-subtle: #6f6c63;
+  --accent: #2b50d6;
+  --accent-hover: #2342b4;
+  --accent-soft: #e6ecfd;
+  --accent-fg: #ffffff;
+  --ok: #17724a;
+  --warn: #9a5b00;
+  --crit: #b3261e;
+  --info: #1f6a8a;
+  --shadow: 0 1px 2px rgba(27, 26, 23, 0.05), 0 1px 1px rgba(27, 26, 23, 0.03);
+  --shadow-pop: 0 12px 32px rgba(27, 26, 23, 0.14), 0 2px 6px rgba(27, 26, 23, 0.06);
+  color-scheme: light;
+
+  /* legacy names still read by older pages */
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --border: var(--line);
+}
+
+html.dark,
+html[data-theme="dark"] {
+  --bg: #121316;
+  --surface: #1a1b1f;
+  --surface-2: #222328;
+  --line: #2c2e34;
+  --line-strong: #3a3c44;
+  --fg: #ecebe7;
+  --fg-muted: #aeaca4;
+  --fg-subtle: #8f8d85;
+  --accent: #7f9cff;
+  --accent-hover: #9bb1ff;
+  --accent-soft: #232b4a;
+  --accent-fg: #0f1220;
+  --ok: #5fd0a0;
+  --warn: #e6b455;
+  --crit: #ff8a80;
+  --info: #6ac2e6;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-ui), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-crit: var(--crit);
+  --color-info: var(--info);
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
-    Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1, "cv11" 1;
   overflow-x: hidden;
   min-height: 100vh;
 }
 
-/* Glassmorphism styling */
-.glass-panel {
-  background: rgba(15, 23, 42, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Surfaces: solid, hairline-bordered. (Class names kept for the pages that still use them.) */
+.glass-panel,
+.glass-panel-interactive {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
 }
 
 .glass-panel-interactive {
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .glass-panel-interactive:hover {
-  background: rgba(30, 41, 59, 0.75);
-  border-color: rgba(99, 102, 241, 0.35);
-  box-shadow: 0 8px 24px -4px rgba(99, 102, 241, 0.12);
-  transform: translateY(-1px);
+  border-color: var(--line-strong);
+  background: var(--surface);
 }
 
 .glass-dropdown {
-  background: rgba(15, 23, 42, 0.95);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-}
-
-/* Ambient glow */
-.ambient-glow {
-  background: radial-gradient(
-    circle at 50% 0%,
-    rgba(99, 102, 241, 0.15) 0%,
-    transparent 60%
-  );
-}
-
-.agent-glow {
-  box-shadow: 0 0 20px -2px rgba(99, 102, 241, 0.35);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-pop);
 }
 
 /* Custom scrollbars */
@@ -81,16 +121,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.6);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: var(--line-strong);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: var(--fg-subtle);
 }
 
 /* Animations */
