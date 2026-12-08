@@ -1,0 +1,11 @@
+# Render Blueprint: free-tier Docker web service (sleeps after ~15 min idle, wakes on first request).
+services:
+  - type: web
+    name: neuronforce
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: OPENROUTER_API_KEY
+        sync: false   # set in the Render dashboard; never committed
