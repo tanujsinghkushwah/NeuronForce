@@ -34,3 +34,23 @@ class AIAgentTask(Base):
     triggered_by = Column(String(100))
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
     completed_at = Column(DateTime)
+
+
+class AgentThread(Base):
+    """A saved AI-assistant conversation. Messages/state live in the LangGraph checkpoint (thread_id = id)."""
+
+    __tablename__ = "agent_threads"
+
+    id = Column(String(36), primary_key=True)
+    owner_key = Column(
+        String(64), nullable=False, index=True
+    )  # "user:<id>" or "anonymous"
+    title = Column(String(200), default="New conversation")
+    last_message_preview = Column(String(300))
+    turn_count = Column(Integer, default=0)
+    created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+    updated_at = Column(
+        DateTime,
+        default=lambda: datetime.now(timezone.utc),
+        onupdate=lambda: datetime.now(timezone.utc),
+    )

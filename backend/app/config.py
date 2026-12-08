@@ -65,6 +65,26 @@ class Settings:
             "OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"
         )
 
+        # AI Agent (tool-calling orchestrator) Configuration
+        self.AGENT_MODEL: str = os.getenv("AGENT_MODEL", "") or self.OPENROUTER_MODEL
+        self.AGENT_CHECKPOINT_PATH: str = os.getenv(
+            "AGENT_CHECKPOINT_PATH", str(BASE_DIR / "agent_checkpoints.db")
+        )
+        self.AGENT_MAX_TOOL_CALLS: int = int(os.getenv("AGENT_MAX_TOOL_CALLS", "12"))
+        # When false (default in development) the agent API also accepts unauthenticated
+        # demo sessions; every thread is still scoped to a caller identity.
+        self.AGENT_REQUIRE_AUTH: bool = os.getenv(
+            "AGENT_REQUIRE_AUTH",
+            "false" if self.ENVIRONMENT == "development" else "true",
+        ).lower() in ("true", "1", "yes")
+        # USD per 1M tokens, used only when the provider does not report cost
+        self.AGENT_PRICE_IN_PER_M: float = float(
+            os.getenv("AGENT_PRICE_IN_PER_M", "0.15")
+        )
+        self.AGENT_PRICE_OUT_PER_M: float = float(
+            os.getenv("AGENT_PRICE_OUT_PER_M", "0.60")
+        )
+
         # Optional Firebase Configuration
         self.FIREBASE_PROJECT_ID: str = os.getenv("FIREBASE_PROJECT_ID", "")
 

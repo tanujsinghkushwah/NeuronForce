@@ -21,7 +21,7 @@ from app.models.session import UserSession
 from app.models.contact import Contact, deal_contacts
 from app.models.deal import Deal
 from app.models.activity import Activity, Task
-from app.models.agent import AIAgentTask
+from app.models.agent import AIAgentTask, AgentThread
 from app.models.analytics import AnalyticsSnapshot
 from app.models.calendar import CalendarEvent
 from app.models.ticket import (
@@ -51,6 +51,7 @@ __all__ = [
     "Activity",
     "Task",
     "AIAgentTask",
+    "AgentThread",
     "AnalyticsSnapshot",
     "CalendarEvent",
     "Ticket",
