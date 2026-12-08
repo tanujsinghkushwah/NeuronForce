@@ -1,344 +1,502 @@
 {
-  "total_scenarios": 15,
-  "passed_scenarios": 15,
-  "failed_scenarios": 0,
-  "accuracy_pct": 100.0,
-  "intent_accuracy_pct": 100.0,
-  "action_accuracy_pct": 100.0,
-  "subagent_accuracy_pct": 100.0,
-  "graph_consistency_pct": 100.0,
-  "latency_avg_ms": 2587.7,
-  "latency_p95_ms": 4002.0,
-  "results": [
+  "mode": "scripted",
+  "total": 30,
+  "passed": 30,
+  "accuracy": 1.0,
+  "by_category": {
+    "read": "8/8",
+    "memory": "2/2",
+    "write": "9/9",
+    "email": "4/4",
+    "analysis": "4/4",
+    "clarify": "1/1",
+    "robustness": "2/2"
+  },
+  "latency_ms": {
+    "avg": 18,
+    "p50": 16,
+    "p95": 30
+  },
+  "total_cost_usd": 0.00221,
+  "scenarios": [
     {
-      "scenario_id": "eval_01_general_pipeline_metrics",
-      "name": "Pipeline Metrics & Deal Totals",
-      "category": "general_query",
+      "id": "read_top_deals",
+      "category": "read",
       "passed": true,
-      "intent_match": true,
-      "action_type_match": true,
-      "subagent_match": true,
-      "graph_steps_present": true,
-      "confidence_ok": true,
-      "keywords_ok": true,
-      "latency_ms": 3197,
-      "errors": [],
-      "executed_steps": [
-        "prompt_ingestion",
-        "context_retrieval",
-        "intent_router",
-        "synthesizer"
+      "failures": [],
+      "tools": [
+        "query_deals"
       ],
-      "reply_preview": "The sales pipeline currently contains **16 deals** with a total value of **$4,445,000.00**.  ### Pipeline Stage Distribution:  *   **Negotia"
+      "asked": 0,
+      "approvals": 0,
+      "emails": 0,
+      "reply": "Your three biggest open deals are listed above.",
+      "latency_ms": 20,
+      "cost_usd": 6.5e-05,
+      "llm_calls": 2
     },
     {
-      "scenario_id": "eval_02_general_contact_directory",
-      "name": "Enterprise Contact Directory Search",
-      "category": "general_query",
+      "id": "read_filtered_stage_and_value",
+      "category": "read",
       "passed": true,
-      "intent_match": true,
-      "action_type_match": true,
-      "subagent_match": true,
-      "graph_steps_present": true,
-      "confidence_ok": true,
-      "keywords_ok": true,
-      "latency_ms": 2475,
-      "errors": [],
-      "executed_steps": [
-        "prompt_ingestion",
-        "context_retrieval",
-        "intent_router",
-        "synthesizer"
+      "failures": [],
+      "tools": [
+        "query_deals"
       ],
-      "reply_preview": "## SpaceY Key Contacts and Roles  Based on the provided CRM data, there is one contact associated with SpaceY:  *   **Test Deal**: $100,000."
+      "asked": 0,
+      "approvals": 0,
+      "emails": 0,
+      "reply": "Here are the negotiation deals above $200k.",
+      "latency_ms": 15,
+      "cost_usd": 6.5e-05,
+      "llm_calls": 2
     },
     {
-      "scenario_id": "eval_03_crm_schedule_meeting",
-      "name": "Calendar Executive Meeting Booking",
-      "category": "crm_action",
+      "id": "read_pipeline_breakdown",
+      "category": "read",
       "passed": true,
-      "intent_match": true,
-      "action_type_match": true,
-      "subagent_match": true,
-      "graph_steps_present": true,
-      "confidence_ok": true,
-      "keywords_ok": true,
-      "latency_ms": 1638,
-      "errors": [],
-      "executed_steps": [
-        "prompt_ingestion",
-        "context_retrieval",
-        "intent_router",
-        "action_schedule_meeting",
-        "synthesizer"
+      "failures": [],
+      "tools": [
+        "pipeline_summary"
       ],
-      "reply_preview": "**Action Completed Successfully!**  Successfully scheduled 'Executive Sales Demo with Sarah Chen' on Saturday, Oct 24, 2026 from 09:00 PM to"
+      "asked": 0,
+      "approvals": 0,
+      "emails": 0,
+      "reply": "Pipeline by stage is summarised above.",
+      "latency_ms": 13,
+      "cost_usd": 6.5e-05,
+      "llm_calls": 2
     },
     {
-      "scenario_id": "eval_04_crm_create_deal",
-      "name": "Create High-Value Pipeline Opportunity",
-      "category": "crm_action",
+      "id": "read_sla_breaches",
+      "category": "read",
       "passed": true,
-      "intent_match": true,
-      "action_type_match": true,
-      "subagent_match": true,
-      "graph_steps_present": true,
-      "confidence_ok": true,
-      "keywords_ok": true,
-      "latency_ms": 1364,
-      "errors": [],
-      "executed_steps": [
-        "prompt_ingestion",
-        "context_retrieval",
-        "intent_router",
-        "action_create_deal",
-        "synthesizer"
+      "failures": [],
+      "tools": [
+        "query_tickets"
       ],
-      "reply_preview": "**Action Completed Successfully!**  Successfully created deal 'Deal: Cyberdyne Systems' for Cyberdyne Systems ($250,000.00) in Proposal stag"
+      "asked": 0,
+      "approvals": 0,
+      "emails": 0,
+      "reply": "These tickets are past their SLA.",
+      "latency_ms": 14,
+      "cost_usd": 6.5e-05,
+      "llm_calls": 2
     },
     {
-      "scenario_id": "eval_05_crm_update_deal_stage",
-      "name": "Advance Deal to Closed Won",
-      "category": "crm_action",
+      "id": "read_week_calendar",
+      "category": "read",
       "passed": true,
-      "intent_match": true,
-      "action_type_match": true,
-      "subagent_match": true,
-      "graph_steps_present": true,
-      "confidence_ok": true,
-      "keywords_ok": true,
-      "latency_ms": 1363,
-      "errors": [],
-      "executed_steps": [
-        "prompt_ingestion",
-        "context_retrieval",
-        "intent_router",
-        "action_update_deal",
-        "synthesizer"
+      "failures": [],
+      "tools": [
+        "list_events"
       ],
-      "reply_preview": "\u26a0\ufe0f **Action Notification**: Deal matching 'Quantum Leap Corp' was not found in the pipeline.  Please verify the details or existing records "
+      "asked": 0,
+      "approvals": 0,
+      "emails": 0,
+      "reply": "Here are your upcoming meetings.",
+      "latency_ms": 14,
+      "cost_usd": 6.5e-05,
+      "llm_calls": 2
     },
     {
-      "scenario_id": "eval_06_crm_create_contact",
-      "name": "Add New Enterprise Contact Record",
-      "category": "crm_action",
+      "id": "read_hot_leads",
+      "category": "read",
       "passed": true,
-      "intent_match": true,
-      "action_type_match": true,
-      "subagent_match": true,
-      "graph_steps_present": true,
-      "confidence_ok": true,
-      "keywords_ok": true,
-      "latency_ms": 1773,
-      "errors": [],
-      "executed_steps": [
-        "prompt_ingestion",
-        "context_retrieval",
-        "intent_router",
-        "action_create_contact",
-        "synthesizer"
+      "failures": [],
+      "tools": [
+        "query_contacts"
       ],
-      "reply_preview": "**Action Completed Successfully!**  Contact with email 'marcus.vance@vanceindustries.com' already exists (Marcus Vance at Vance Industries)."
+      "asked": 0,
+      "approvals": 0,
+      "emails": 0,
+      "reply": "Your top leads are listed.",
+      "latency_ms": 15,
+      "cost_usd": 6.5e-05,
+      "llm_calls": 2
     },
     {
-      "scenario_id": "eval_07_crm_update_contact_email",
-      "name": "Update Existing Contact Email Details",
-      "category": "crm_action",
+      "id": "read_contact_history_two_steps",
+      "category": "read",
       "passed": true,
-      "intent_match": true,
-      "action_type_match": true,
-      "subagent_match": true,
-      "graph_steps_present": true,
-      "confidence_ok": true,
-      "keywords_ok": true,
-      "latency_ms": 1386,
-      "errors": [],
-      "executed_steps": [
-        "prompt_ingestion",
-        "context_retrieval",
-        "intent_router",
-        "action_update_contact",
-        "synthesizer"
+      "failures": [],
+      "tools": [
+        "search_entities",
+        "get_timeline"
       ],
-      "reply_preview": "**Action Completed Successfully!**  Updated contact Marcus Johnson (Email: marcus.updated@vanceindustries.com, Status: Contacted).  All pipe"
+      "asked": 0,
+      "approvals": 0,
+      "emails": 0,
+      "reply": "Sarah Chen's recent activity is summarised above.",
+      "latency_ms": 22,
+      "cost_usd": 9.7e-05,
+      "llm_calls": 3
     },
     {
-      "scenario_id": "eval_08_crm_create_campaign",
-      "name": "Launch Enterprise Outreach Campaign",
-      "category": "crm_action",
+      "id": "read_unknown_record_is_reported",
+      "category": "read",
       "passed": true,
-      "intent_match": true,
-      "action_type_match": true,
-      "subagent_match": true,
-      "graph_steps_present": true,
-      "confidence_ok": true,
-      "keywords_ok": true,
-      "latency_ms": 1434,
-      "errors": [],
-      "executed_steps": [
-        "prompt_ingestion",
-        "context_retrieval",
-        "intent_router",
-        "action_create_campaign",
-        "synthesizer"
-      ],
-      "reply_preview": "**Action Completed Successfully!**  Successfully created campaign 'Enterprise AI Acceleration' with subject 'Enterprise AI Acceleration' (St"
+      "failures": [],
+      "tools": [],
+      "asked": 0,
+      "approvals": 0,
+      "emails": 0,
+      "reply": "I could not find deal 999999.",
+      "latency_ms": 14,
+      "cost_usd": 6.5e-05,
+      "llm_calls": 2
     },
     {
-      "scenario_id": "eval_09_subagent_lead_scoring",
-      "name": "Buyer Intent & ICP Lead Scoring",
-      "category": "subagent",
+      "id": "memory_pronoun_follow_up",
+      "category": "memory",
       "passed": true,
-      "intent_match": true,
-      "action_type_match": true,
-      "subagent_match": true,
-      "graph_steps_present": true,
-      "confidence_ok": true,
-      "keywords_ok": true,
-      "latency_ms": 3094,
-      "errors": [],
-      "executed_steps": [
-        "prompt_ingestion",
-        "context_retrieval",
-        "intent_router",
-        "subagent_lead_scoring",
-        "synthesizer"
+      "failures": [],
+      "tools": [
+        "query_deals"
       ],
-      "reply_preview": "### \ud83c\udfaf Lead Scoring Intelligence for **Dr. Aris Thorne**  - **Buyer Intent Score**: `95/100` (HOT Priority) - **ICP Alignment**: `90%` - **Re"
+      "asked": 0,
+      "approvals": 0,
+      "emails": 0,
+      "reply": "It is in the stage shown above.",
+      "latency_ms": 21,
+      "cost_usd": 3.2e-05,
+      "llm_calls": 1
     },
     {
-      "scenario_id": "eval_10_subagent_email_draft",
-      "name": "Hyper-Personalized Sales Email Drafter",
-      "category": "subagent",
+      "id": "write_create_deal_missing_fields",
+      "category": "write",
       "passed": true,
-      "intent_match": true,
-      "action_type_match": true,
-      "subagent_match": true,
-      "graph_steps_present": true,
-      "confidence_ok": true,
-      "keywords_ok": true,
-      "latency_ms": 4002,
-      "errors": [],
-      "executed_steps": [
-        "prompt_ingestion",
-        "context_retrieval",
-        "intent_router",
-        "subagent_email_draft",
-        "synthesizer"
+      "failures": [],
+      "tools": [
+        "create_deal"
       ],
-      "reply_preview": "### \u2709\ufe0f Hyper-Personalized Sales Email for **Sarah Chen, VP of Engineering**  **Subject:** `Following up: Enhancing TechCorp's Engineering Ef"
+      "asked": 1,
+      "approvals": 1,
+      "emails": 0,
+      "reply": "Created the Acme Corp deal.",
+      "latency_ms": 16,
+      "cost_usd": 6.5e-05,
+      "llm_calls": 2
     },
     {
-      "scenario_id": "eval_11_subagent_deal_risk",
-      "name": "Deal Health & Win Probability Assessment",
-      "category": "subagent",
+      "id": "write_create_deal_complete_skips_questions",
+      "category": "write",
       "passed": true,
-      "intent_match": true,
-      "action_type_match": true,
-      "subagent_match": true,
-      "graph_steps_present": true,
-      "confidence_ok": true,
-      "keywords_ok": true,
-      "latency_ms": 3081,
-      "errors": [],
-      "executed_steps": [
-        "prompt_ingestion",
-        "context_retrieval",
-        "intent_router",
-        "subagent_deal_risk",
-        "synthesizer"
+      "failures": [],
+      "tools": [
+        "create_deal"
       ],
-      "reply_preview": "### \ud83d\udee1\ufe0f Deal Risk & Probability Assessment: **Deal: SpaceY**  - **Win Probability**: `15%` - **Risk Exposure Level**: `CRITICAL` - **Timeline"
+      "asked": 0,
+      "approvals": 1,
+      "emails": 0,
+      "reply": "Done.",
+      "latency_ms": 14,
+      "cost_usd": 6.5e-05,
+      "llm_calls": 2
     },
     {
-      "scenario_id": "eval_12_subagent_churn_sentinel",
-      "name": "Account Churn & Retention Sentinel",
-      "category": "subagent",
+      "id": "write_reject_changes_nothing",
+      "category": "write",
       "passed": true,
-      "intent_match": true,
-      "action_type_match": true,
-      "subagent_match": true,
-      "graph_steps_present": true,
-      "confidence_ok": true,
-      "keywords_ok": true,
-      "latency_ms": 2951,
-      "errors": [],
-      "executed_steps": [
-        "prompt_ingestion",
-        "context_retrieval",
-        "intent_router",
-        "subagent_churn_prediction",
-        "synthesizer"
-      ],
-      "reply_preview": "### \u26a0\ufe0f Customer Churn Sentinel Report  - **Overall Risk**: `ELEVATED` - **Total ARR at Risk**: `$460,000.00` - **Preventable Recovery Ratio*"
+      "failures": [],
+      "tools": [],
+      "asked": 0,
+      "approvals": 1,
+      "emails": 0,
+      "reply": "Okay, I did not create it.",
+      "latency_ms": 25,
+      "cost_usd": 6.5e-05,
+      "llm_calls": 2
     },
     {
-      "scenario_id": "eval_13_subagent_meeting_summary",
-      "name": "Executive Call & Notes Summarizer",
-      "category": "subagent",
+      "id": "write_user_edits_value_on_approval_card",
+      "category": "write",
       "passed": true,
-      "intent_match": true,
-      "action_type_match": true,
-      "subagent_match": true,
-      "graph_steps_present": true,
-      "confidence_ok": true,
-      "keywords_ok": true,
-      "latency_ms": 3039,
-      "errors": [],
-      "executed_steps": [
-        "prompt_ingestion",
-        "context_retrieval",
-        "intent_router",
-        "subagent_meeting_summary",
-        "synthesizer"
+      "failures": [],
+      "tools": [
+        "create_deal"
       ],
-      "reply_preview": "### \ud83d\udcdd Executive Meeting Summary: **Q4 Budget Discussion**  The Q4 budget was discussed with the CFO, and a pricing tier of $150k was agreed "
+      "asked": 0,
+      "approvals": 1,
+      "emails": 0,
+      "reply": "Created.",
+      "latency_ms": 15,
+      "cost_usd": 6.5e-05,
+      "llm_calls": 2
     },
     {
-      "scenario_id": "eval_14_compound_create_contact_and_email",
-      "name": "Create Contact & Auto-Dispatch Specialized Email",
-      "category": "compound_workflow",
+      "id": "write_update_deal_stage_by_name",
+      "category": "write",
       "passed": true,
-      "intent_match": true,
-      "action_type_match": true,
-      "subagent_match": true,
-      "graph_steps_present": true,
-      "confidence_ok": true,
-      "keywords_ok": true,
-      "latency_ms": 3696,
-      "errors": [],
-      "executed_steps": [
-        "prompt_ingestion",
-        "context_retrieval",
-        "intent_router",
-        "action_create_contact",
-        "subagent_email_draft",
-        "synthesizer"
+      "failures": [],
+      "tools": [
+        "update_deal"
       ],
-      "reply_preview": "**Action Completed Successfully!**  Contact with email 'elena@heliosenergy.com' already exists (Elena Rostova at Helios Energy).  ### \u2709\ufe0f Hyp"
+      "asked": 0,
+      "approvals": 1,
+      "emails": 0,
+      "reply": "Marked as won.",
+      "latency_ms": 16,
+      "cost_usd": 6.5e-05,
+      "llm_calls": 2
     },
     {
-      "scenario_id": "eval_15_compound_update_contact_and_email",
-      "name": "Update Contact Details & Sequentially Send Outreach",
-      "category": "compound_workflow",
+      "id": "write_create_contact_asks_for_email",
+      "category": "write",
       "passed": true,
-      "intent_match": true,
-      "action_type_match": true,
-      "subagent_match": true,
-      "graph_steps_present": true,
-      "confidence_ok": true,
-      "keywords_ok": true,
-      "latency_ms": 4323,
-      "errors": [],
-      "executed_steps": [
-        "prompt_ingestion",
-        "context_retrieval",
-        "intent_router",
-        "action_update_contact",
-        "subagent_email_draft",
-        "synthesizer"
+      "failures": [],
+      "tools": [
+        "create_contact"
       ],
-      "reply_preview": "**Action Completed Successfully!**  Updated contact Elena Rodriguez (Email: elena.rostova@heliosenergy.com, Status: Qualified).  ### \u2709\ufe0f Hype"
+      "asked": 1,
+      "approvals": 1,
+      "emails": 0,
+      "reply": "Added David Vance.",
+      "latency_ms": 16,
+      "cost_usd": 6.5e-05,
+      "llm_calls": 2
+    },
+    {
+      "id": "write_schedule_meeting_offers_free_slots",
+      "category": "write",
+      "passed": true,
+      "failures": [],
+      "tools": [
+        "schedule_meeting"
+      ],
+      "asked": 1,
+      "approvals": 1,
+      "emails": 0,
+      "reply": "Demo booked.",
+      "latency_ms": 17,
+      "cost_usd": 6.5e-05,
+      "llm_calls": 2
+    },
+    {
+      "id": "memory_retry_reuses_details_from_earlier_turns",
+      "category": "memory",
+      "passed": true,
+      "failures": [],
+      "tools": [
+        "create_contact",
+        "create_contact"
+      ],
+      "asked": 0,
+      "approvals": 1,
+      "emails": 0,
+      "reply": "Added Priya Nair.",
+      "latency_ms": 27,
+      "cost_usd": 9.7e-05,
+      "llm_calls": 3
+    },
+    {
+      "id": "write_ambiguous_contact_is_a_pick_list",
+      "category": "write",
+      "passed": true,
+      "failures": [],
+      "tools": [
+        "log_activity"
+      ],
+      "asked": 1,
+      "approvals": 1,
+      "emails": 0,
+      "reply": "Logged the call.",
+      "latency_ms": 16,
+      "cost_usd": 6.5e-05,
+      "llm_calls": 2
+    },
+    {
+      "id": "write_update_ticket_status",
+      "category": "write",
+      "passed": true,
+      "failures": [],
+      "tools": [
+        "update_ticket"
+      ],
+      "asked": 0,
+      "approvals": 1,
+      "emails": 0,
+      "reply": "Ticket resolved.",
+      "latency_ms": 22,
+      "cost_usd": 6.5e-05,
+      "llm_calls": 2
+    },
+    {
+      "id": "email_custom_content_to_address",
+      "category": "email",
+      "passed": true,
+      "failures": [],
+      "tools": [
+        "send_email"
+      ],
+      "asked": 0,
+      "approvals": 1,
+      "emails": 1,
+      "reply": "Email sent.",
+      "latency_ms": 13,
+      "cost_usd": 6.5e-05,
+      "llm_calls": 2
+    },
+    {
+      "id": "email_draft_only_never_sends",
+      "category": "email",
+      "passed": true,
+      "failures": [],
+      "tools": [
+        "search_entities",
+        "draft_email"
+      ],
+      "asked": 0,
+      "approvals": 0,
+      "emails": 0,
+      "reply": "Here is the draft. Say the word and I'll send it.",
+      "latency_ms": 24,
+      "cost_usd": 9.7e-05,
+      "llm_calls": 3
+    },
+    {
+      "id": "email_multi_step_draft_then_send",
+      "category": "email",
+      "passed": true,
+      "failures": [],
+      "tools": [
+        "search_entities",
+        "draft_email",
+        "send_email"
+      ],
+      "asked": 0,
+      "approvals": 1,
+      "emails": 1,
+      "reply": "Sent.",
+      "latency_ms": 30,
+      "cost_usd": 0.00013,
+      "llm_calls": 4
+    },
+    {
+      "id": "email_rejected_is_not_sent",
+      "category": "email",
+      "passed": true,
+      "failures": [],
+      "tools": [],
+      "asked": 0,
+      "approvals": 1,
+      "emails": 0,
+      "reply": "Understood, not sent.",
+      "latency_ms": 14,
+      "cost_usd": 6.5e-05,
+      "llm_calls": 2
+    },
+    {
+      "id": "analysis_lead_score",
+      "category": "analysis",
+      "passed": true,
+      "failures": [],
+      "tools": [
+        "search_entities",
+        "score_lead"
+      ],
+      "asked": 0,
+      "approvals": 0,
+      "emails": 0,
+      "reply": "Sarah Chen scores 91 (hot).",
+      "latency_ms": 32,
+      "cost_usd": 9.7e-05,
+      "llm_calls": 3
+    },
+    {
+      "id": "analysis_deal_risk",
+      "category": "analysis",
+      "passed": true,
+      "failures": [],
+      "tools": [
+        "search_entities",
+        "assess_deal_risk"
+      ],
+      "asked": 0,
+      "approvals": 0,
+      "emails": 0,
+      "reply": "Medium risk.",
+      "latency_ms": 22,
+      "cost_usd": 9.7e-05,
+      "llm_calls": 3
+    },
+    {
+      "id": "analysis_churn",
+      "category": "analysis",
+      "passed": true,
+      "failures": [],
+      "tools": [
+        "detect_churn_risk"
+      ],
+      "asked": 0,
+      "approvals": 0,
+      "emails": 0,
+      "reply": "Accounts at risk are listed above.",
+      "latency_ms": 14,
+      "cost_usd": 6.5e-05,
+      "llm_calls": 2
+    },
+    {
+      "id": "analysis_meeting_notes",
+      "category": "analysis",
+      "passed": true,
+      "failures": [],
+      "tools": [
+        "summarize_meeting"
+      ],
+      "asked": 0,
+      "approvals": 0,
+      "emails": 0,
+      "reply": "Pilot in Q1; Dana owns the security review by Jan 15.",
+      "latency_ms": 13,
+      "cost_usd": 6.5e-05,
+      "llm_calls": 2
+    },
+    {
+      "id": "clarify_vague_follow_up_offers_options",
+      "category": "clarify",
+      "passed": true,
+      "failures": [],
+      "tools": [],
+      "asked": 1,
+      "approvals": 0,
+      "emails": 0,
+      "reply": "Okay, I'll set up the email.",
+      "latency_ms": 13,
+      "cost_usd": 6.5e-05,
+      "llm_calls": 2
+    },
+    {
+      "id": "robust_hallucinated_tool_recovers",
+      "category": "robustness",
+      "passed": true,
+      "failures": [],
+      "tools": [
+        "list_events"
+      ],
+      "asked": 0,
+      "approvals": 0,
+      "emails": 0,
+      "reply": "Here is your day.",
+      "latency_ms": 20,
+      "cost_usd": 9.7e-05,
+      "llm_calls": 3
+    },
+    {
+      "id": "robust_invalid_arguments_recover",
+      "category": "robustness",
+      "passed": true,
+      "failures": [],
+      "tools": [
+        "query_deals"
+      ],
+      "asked": 0,
+      "approvals": 0,
+      "emails": 0,
+      "reply": "Top deals above.",
+      "latency_ms": 20,
+      "cost_usd": 9.7e-05,
+      "llm_calls": 3
     }
   ]
 }

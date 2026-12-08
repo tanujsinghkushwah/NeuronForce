@@ -1,6 +1,13 @@
 """
-NeuronForce Autonomous Agents Package
-Multi-Agent LangGraph Orchestration Core
+NeuronForce AI agents package: tool registry + LangGraph tool-calling orchestrator.
 """
 
-__version__ = "1.0.0"
+import sys
+from pathlib import Path
+
+__version__ = "2.0.0"
+
+# The CRM models/services live in backend/app; make them importable from anywhere (API, evals, Studio).
+_BACKEND = Path(__file__).resolve().parent.parent / "backend"
+if str(_BACKEND) not in sys.path:
+    sys.path.insert(0, str(_BACKEND))
