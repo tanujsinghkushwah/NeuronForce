@@ -26,7 +26,7 @@ export function NeuronForceIcon({
       className={`relative flex items-center justify-center shrink-0 ${className}`}
     >
       {/* Ambient Glow */}
-      <div className="absolute inset-0 rounded-xl bg-gradient-to-tr from-indigo-600 via-cyan-500 to-indigo-400 opacity-30 blur-md transform group-hover:scale-110 transition-transform duration-300 pointer-events-none" />
+      <div className="absolute inset-0 rounded-xl bg-accent hover:bg-accent-hover opacity-30 blur-md transform group-hover:scale-110 transition-transform duration-300 pointer-events-none" />
 
       {/* High-Definition Vector Logo */}
       <svg
@@ -225,10 +225,10 @@ export default function NeuronForceLogo({
         <div className="flex flex-col">
           <div className="flex items-center gap-1.5">
             <span
-              className={`font-black tracking-tight text-white group-hover:text-indigo-200 transition-colors ${textClasses[size]}`}
+              className={`font-black tracking-tight text-fg group-hover:text-accent transition-colors ${textClasses[size]}`}
             >
               Neuron
-              <span className="bg-gradient-to-r from-indigo-400 via-sky-300 to-cyan-400 bg-clip-text text-transparent">
+              <span className="bg-accent hover:bg-accent-hover bg-clip-text text-transparent">
                 Force
               </span>
             </span>
@@ -236,7 +236,7 @@ export default function NeuronForceLogo({
 
           {showSubtitle && (
             <div className="flex items-center gap-1">
-              <span className="text-[9px] uppercase font-bold tracking-widest text-slate-400 group-hover:text-slate-300 transition-colors">
+              <span className="text-[9px] capitalize font-bold text-fg-muted group-hover:text-fg-muted transition-colors">
                 Autonomous AI Sales Cloud
               </span>
             </div>
