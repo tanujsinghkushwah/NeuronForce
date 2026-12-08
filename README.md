@@ -1,6 +1,6 @@
 # NeuronForce — AI-Native CRM Platform
 
-> **A next-generation, AI-agent-powered CRM platform designed as an intelligent, transparent alternative to Salesforce.** Built on modern architecture principles with sub-100ms response times, cyclic LangGraph multi-agent orchestration, and explicit cost & confidence telemetry on every autonomous decision.
+> **A next-generation, AI-agent-powered CRM platform designed as an intelligent, transparent alternative to Salesforce.** Built on modern architecture principles with sub-100ms response times, a LangGraph tool-calling agent, human approval before every change, and real cost & latency telemetry on every turn.
 
 ---
 
@@ -10,8 +10,8 @@ Traditional enterprise CRMs like Salesforce are **slow, monolithic, and rigid**.
 
 **NeuronForce** re-architects the CRM platform from first principles:
 
-1. **Autonomous Multi-Agent Orchestration**: Built on LangGraph StateGraphs with cyclic execution, dynamic CRM tool routing, and multi-turn conversational session memory with semantic pronoun resolution.
-2. **Cost & Confidence Transparency**: Every autonomous action exposes confidence scores, fractional-cent token costs, execution latency, and reasoning traces.
+1. **Tool-Calling CRM Agent**: A LangGraph agent over a typed tool registry (32 tools across deals, contacts, calendar, tickets, activity, campaigns, email and analysis). It answers open-ended questions with precise queries, asks for missing details with clickable choices, shows every change for approval, and keeps persistent multi-turn memory.
+2. **Real Telemetry, Live Steps**: Responses stream over SSE. Every model call and tool call appears live with its real latency, tokens and cost; nothing is simulated or hardcoded.
 3. **Sub-100ms Performance**: Decoupled ASGI modular architecture (FastAPI + Next.js 16 App Router) eliminating legacy CRM interface bloat.
 4. **Pragmatic Automation Boundary**: Strict ACID transactional guarantees for financial deals and contact records, paired with probabilistic LLMs for sales outreach, churn prediction, and scheduling.
 
@@ -21,13 +21,11 @@ Traditional enterprise CRMs like Salesforce are **slow, monolithic, and rigid**.
 
 ```
 neuronforce/
-├── agents/                     # Multi-Agent LangGraph Framework
-│   ├── orchestrator/           # Cyclic StateGraph workflow, routing, and node execution
-│   ├── subagents/              # Specialist agents (Lead Scoring, Deal Risk, Email Drafter, Churn Sentinel)
-│   ├── tools/                  # CRM action executors (Contacts, Deals, Calendar, Campaigns, Outbound Email)
-│   ├── evals/                  # 15-scenario benchmark evaluation suite & runner
-│   ├── session_store.py        # Multi-turn conversational memory & pronoun resolution
-│   └── context_retriever.py    # Cross-entity CRM dynamic context retrieval
+├── agents/                     # Tool-calling agent (LangGraph)
+│   ├── tools/                  # Typed tool registry: registry.py, crm_read.py, crm_write.py, analysis.py, interaction.py (ask_user), resolvers.py (choices for missing values)
+│   ├── orchestrator/           # graph.py (agent → tools → gate), approvals.py, stream.py (SSE events), runtime.py (SQLite checkpointer), prompts.py
+│   ├── subagents/llm_client.py # JSON-mode LLM helper used by the analysis tools
+│   └── evals/                  # 29-scenario eval suite: scripted (CI) and --live modes, isolated seeded DB
 ├── backend/                    # FastAPI Modular ASGI Backend
 │   ├── app/
 │   │   ├── routers/            # 12 modular REST routers (Contacts, Deals, AI Agents, Search, Campaigns, etc.)
@@ -57,10 +55,10 @@ neuronforce/
 
 ![NeuronForce Sales & AI Telemetry Dashboard](docs/images/dashboard.png)
 
-### 2. Autonomous Sales Agent Studio & LangGraph Workflow
-> Multi-turn conversational copilot with visual LangGraph execution tracking (Request Understanding → CRM Data Gathering → Intelligent Decision Routing → Specialized Sub-Agents / Direct CRM Actions).
+### 2. AI Assistant Studio
+> Streaming conversational copilot. The right-hand panel shows the agent's real steps as they happen (model calls, tool calls, approvals) with latency, tokens and cost.
 
-![Autonomous Sales Agent Studio & LangGraph Workflow](docs/images/ai_agents_studio.png)
+![AI Assistant Studio (screenshot from the previous version)](docs/images/ai_agents_studio.png)
 
 ### 3. Interactive Deals Pipeline & Kanban Funnel
 > Multi-stage opportunity funnel with AI-calibrated win probabilities, weighted revenue forecasting, and drag-and-drop stage updates.
@@ -86,7 +84,7 @@ neuronforce/
 
 ## ✨ Core Platform Modules
 
-- **Autonomous Agent Studio (`/ai-agents`)**: Natural language CRM copilot with continuous multi-turn dialogue, real-time LangGraph node execution visualization, and automatic CRM action execution (booking meetings, updating stages, drafting follow-ups).
+- **AI Assistant Studio (`/ai-agents`)**: Natural-language CRM copilot with saved conversations, token streaming, a live execution timeline, choice cards for missing details, and approval cards (with editable fields and email preview) before any change is made.
 - **Global Omnisearch (`Cmd/Ctrl + K`)**: Token-ranked fuzzy multi-entity search across contacts, deals, timeline activities, and support tickets with keyboard navigation.
 - **Deals & Pipeline Management (`/deals`)**: Interactive multi-stage kanban funnel (Prospecting → Qualification → Proposal → Negotiation → Closed Won/Lost) with AI win-probability calibration and deal-risk analysis.
 - **Lead & Contact Intelligence (`/contacts`)**: Complete lifecycle tracking, AI-powered engagement scoring, contact deletion guards, and timeline history.
@@ -155,12 +153,14 @@ cd backend
 pytest -v tests
 ```
 
-### Multi-Agent Autonomous Evaluation Suite (15 Benchmark Scenarios)
+### Agent Evaluation Suite (29 scenarios)
 
-NeuronForce includes a formal evaluation benchmark evaluating orchestrator routing accuracy, entity extraction, graph step consistency, and latency across 15 distinct enterprise scenarios:
+Scenarios cover filtered queries, follow-ups with pronouns, writes that must stop at approval, missing-value questions, ambiguous names, email (including rejected sends), analysis tools and error recovery. Each runs on a throwaway seeded copy of the database with email mocked.
 
 ```bash
-python -m agents.evals.runner
+python -m agents.evals.runner              # scripted model: deterministic, free (also runs in pytest)
+python -m agents.evals.runner --live       # real model via OpenRouter: tool-choice accuracy, latency, cost
+pytest backend/tests                       # includes the scripted evals
 ```
 
 ---

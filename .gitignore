@@ -49,3 +49,4 @@ yarn-error.log*
 .vscode/
 *.swp
 *.swo
+agent_checkpoints.db*

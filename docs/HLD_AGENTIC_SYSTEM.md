@@ -4,6 +4,8 @@
 > **Target Platform**: NeuronForce Multi-Agent LangGraph Framework
 > **Related Architecture**: [Backend System HLD](HLD_BACKEND_SYSTEM.md) | [System Design Decisions](SYSTEM_DESIGN_DECISIONS.md)
 
+> **⚠️ Superseded (agent runtime).** The fixed-intent planner, session store and templated synthesizer described below were replaced by a LangGraph **tool-calling agent** over a typed tool registry. See [AI_AGENT_ARCHITECTURE.md](AI_AGENT_ARCHITECTURE.md) for the current design. This document is kept for background on the original system.
+
 ---
 
 ## 1. Executive Summary & Vision
