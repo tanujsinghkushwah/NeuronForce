@@ -21,10 +21,10 @@ interface Props {
 }
 
 const KIND_META = {
-  create: { icon: Plus, label: "Create", tone: "text-emerald-300 bg-emerald-500/10 border-emerald-500/30" },
-  update: { icon: PencilLine, label: "Update", tone: "text-amber-300 bg-amber-500/10 border-amber-500/30" },
-  delete: { icon: Trash2, label: "Delete", tone: "text-rose-300 bg-rose-500/10 border-rose-500/30" },
-  email: { icon: Mail, label: "Send email", tone: "text-cyan-300 bg-cyan-500/10 border-cyan-500/30" },
+  create: { icon: Plus, label: "Create", tone: "text-ok bg-ok/10 border-ok/30" },
+  update: { icon: PencilLine, label: "Update", tone: "text-warn bg-warn/10 border-warn/30" },
+  delete: { icon: Trash2, label: "Delete", tone: "text-crit bg-crit/10 border-crit/30" },
+  email: { icon: Mail, label: "Send email", tone: "text-info bg-info/10 border-info/30" },
 } as const;
 
 function fmt(v: unknown): string {
@@ -57,16 +57,16 @@ export default function ApprovalCard({ actions, disabled, onDecide }: Props) {
   const hasExternal = actions.some((a) => a.risk === "external");
 
   return (
-    <div className="agent-approval-card rounded-2xl border border-amber-500/30 bg-slate-950/80 overflow-hidden">
-      <div className="px-4 py-2.5 bg-amber-500/10 border-b border-amber-500/20 flex items-center gap-2 text-xs">
-        <ShieldCheck className="w-4 h-4 text-amber-300" />
-        <span className="font-bold text-amber-200">Review before I make changes</span>
-        <span className="text-[10px] text-amber-300/70 ml-auto">
+    <div className="agent-approval-card rounded-2xl border border-warn/30 bg-surface overflow-hidden">
+      <div className="px-4 py-2.5 bg-warn/10 border-b border-warn/30 flex items-center gap-2 text-xs">
+        <ShieldCheck className="w-4 h-4 text-warn" />
+        <span className="font-bold text-warn">Review before I make changes</span>
+        <span className="text-[10px] text-warn ml-auto">
           Nothing has been changed yet
         </span>
       </div>
 
-      <div className="divide-y divide-white/5">
+      <div className="divide-y divide-line">
         {actions.map((a) => {
           const meta = KIND_META[a.kind] || KIND_META.create;
           const Icon = meta.icon;
@@ -78,12 +78,12 @@ export default function ApprovalCard({ actions, disabled, onDecide }: Props) {
                   <Icon className="w-3 h-3" />
                   {meta.label}
                 </span>
-                <span className="text-xs font-semibold text-white">{a.title}</span>
+                <span className="text-xs font-semibold text-fg">{a.title}</span>
                 {a.target?.label && (
-                  <span className="text-[11px] text-slate-400">· {a.target.label}</span>
+                  <span className="text-[11px] text-fg-muted">· {a.target.label}</span>
                 )}
                 {actions.length > 1 && (
-                  <label className="ml-auto flex items-center gap-1.5 text-[11px] text-slate-400 cursor-pointer">
+                  <label className="ml-auto flex items-center gap-1.5 text-[11px] text-fg-muted cursor-pointer">
                     <input
                       type="checkbox"
                       checked={!off}
@@ -96,7 +96,7 @@ export default function ApprovalCard({ actions, disabled, onDecide }: Props) {
               </div>
 
               {a.warning && (
-                <div className="flex items-center gap-1.5 text-[11px] text-rose-300 bg-rose-500/10 border border-rose-500/20 rounded-lg px-2.5 py-1.5">
+                <div className="flex items-center gap-1.5 text-[11px] text-crit bg-crit/10 border border-crit/30 rounded-lg px-2.5 py-1.5">
                   <AlertTriangle className="w-3.5 h-3.5" />
                   {a.warning}
                 </div>
@@ -104,20 +104,20 @@ export default function ApprovalCard({ actions, disabled, onDecide }: Props) {
 
               {/* Update: field-by-field diff */}
               {a.kind === "update" && (
-                <div className="rounded-xl border border-white/10 overflow-hidden">
+                <div className="rounded-xl border border-line overflow-hidden">
                   {a.diff.map((d) => (
-                    <div key={d.key} className="grid grid-cols-[110px_1fr] items-center gap-2 px-3 py-2 text-xs border-b border-white/5 last:border-0">
-                      <span className="text-slate-400">{d.label}</span>
+                    <div key={d.key} className="grid grid-cols-[110px_1fr] items-center gap-2 px-3 py-2 text-xs border-b border-line last:border-0">
+                      <span className="text-fg-muted">{d.label}</span>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-slate-500 line-through">{fmt(d.from)}</span>
-                        <ArrowRight className="w-3 h-3 text-slate-500" />
+                        <span className="text-fg-subtle line-through">{fmt(d.from)}</span>
+                        <ArrowRight className="w-3 h-3 text-fg-subtle" />
                         <input
                           disabled={disabled || off}
                           defaultValue={String(d.to ?? "")}
                           onChange={(e) =>
                             setEdit(a.id, d.key, d.type === "number" ? Number(e.target.value) : e.target.value)
                           }
-                          className="min-w-[8rem] flex-1 bg-slate-900/80 border border-white/10 rounded-md px-2 py-1 text-emerald-300 font-semibold focus:outline-none focus:border-indigo-500"
+                          className="min-w-[8rem] flex-1 bg-surface border border-line rounded-md px-2 py-1 text-ok font-semibold focus:outline-none focus:border-accent"
                         />
                       </div>
                     </div>
@@ -130,14 +130,14 @@ export default function ApprovalCard({ actions, disabled, onDecide }: Props) {
                 <div className="space-y-2">
                   {a.fields.map((f) => (
                     <div key={f.key} className={f.type === "textarea" ? "" : "grid grid-cols-[110px_1fr] items-center gap-2"}>
-                      <label className="text-[11px] text-slate-400 block mb-1">{f.label}</label>
+                      <label className="text-[11px] text-fg-muted block mb-1">{f.label}</label>
                       {f.type === "textarea" ? (
                         <textarea
                           disabled={disabled || off || !f.editable}
                           defaultValue={String(f.value ?? "")}
                           rows={Math.min(10, Math.max(3, String(f.value ?? "").split("\n").length + 1))}
                           onChange={(e) => setEdit(a.id, f.key, e.target.value)}
-                          className="w-full bg-slate-900/80 border border-white/10 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 font-sans leading-relaxed"
+                          className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-xs text-fg focus:outline-none focus:border-accent font-sans leading-relaxed"
                         />
                       ) : (
                         <input
@@ -146,7 +146,7 @@ export default function ApprovalCard({ actions, disabled, onDecide }: Props) {
                           onChange={(e) =>
                             setEdit(a.id, f.key, f.type === "number" ? Number(e.target.value) : e.target.value)
                           }
-                          className="w-full bg-slate-900/80 border border-white/10 rounded-md px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 disabled:text-slate-400"
+                          className="w-full bg-surface border border-line rounded-md px-2.5 py-1.5 text-xs text-fg focus:outline-none focus:border-accent disabled:text-fg-muted"
                         />
                       )}
                     </div>
@@ -155,18 +155,18 @@ export default function ApprovalCard({ actions, disabled, onDecide }: Props) {
               )}
 
               {a.kind === "delete" && (
-                <div className="text-xs text-rose-300">This will permanently remove “{a.target?.label}”.</div>
+                <div className="text-xs text-crit">This will permanently remove “{a.target?.label}”.</div>
               )}
             </div>
           );
         })}
       </div>
 
-      <div className="px-4 py-3 bg-slate-900/70 border-t border-white/10 flex items-center gap-2 flex-wrap">
+      <div className="px-4 py-3 bg-surface border-t border-line flex items-center gap-2 flex-wrap">
         <button
           disabled={disabled || approvedCount === 0}
           onClick={() => submit(true)}
-          className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-cyan-500 hover:from-emerald-500 hover:to-cyan-400 text-white text-xs font-bold shadow-md shadow-emerald-600/20 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 active:scale-95"
+          className="px-4 py-2 rounded-xl bg-accent hover:bg-accent-hover text-accent-fg text-xs font-semibold transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 active:scale-95"
         >
           <Check className="w-3.5 h-3.5" />
           {hasExternal && approvedCount === 1 && actions[0].kind === "email"
@@ -178,13 +178,13 @@ export default function ApprovalCard({ actions, disabled, onDecide }: Props) {
         <button
           disabled={disabled}
           onClick={() => submit(false)}
-          className="px-4 py-2 rounded-xl bg-white/5 hover:bg-rose-500/15 border border-white/10 hover:border-rose-500/30 text-slate-300 hover:text-rose-300 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40 flex items-center gap-1.5"
+          className="px-4 py-2 rounded-xl bg-surface-2 hover:bg-crit/10 border border-line hover:border-crit/30 text-fg-muted hover:text-crit text-xs font-semibold transition-colors cursor-pointer disabled:opacity-40 flex items-center gap-1.5"
         >
           <X className="w-3.5 h-3.5" />
           Reject
         </button>
         {hasExternal && (
-          <span className="text-[10px] text-slate-500 ml-auto">Emails are sent for real and logged on the contact.</span>
+          <span className="text-[10px] text-fg-subtle ml-auto">Emails are sent for real and logged on the contact.</span>
         )}
       </div>
     </div>

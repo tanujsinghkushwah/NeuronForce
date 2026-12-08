@@ -46,15 +46,15 @@ export default function InputRequestCard({ request, disabled, onSubmit, onCancel
   };
 
   return (
-    <div className="agent-input-card rounded-2xl border border-indigo-500/30 bg-slate-950/80 overflow-hidden">
-      <div className="px-4 py-2.5 bg-indigo-500/10 border-b border-indigo-500/20 flex items-center gap-2 text-xs">
-        <HelpCircle className="w-4 h-4 text-indigo-300" />
-        <span className="font-semibold text-indigo-100 flex-1">{request.question}</span>
+    <div className="agent-input-card rounded-2xl border border-accent/30 bg-surface overflow-hidden">
+      <div className="px-4 py-2.5 bg-accent/10 border-b border-accent/30 flex items-center gap-2 text-xs">
+        <HelpCircle className="w-4 h-4 text-accent" />
+        <span className="font-semibold text-accent flex-1">{request.question}</span>
         <button
           onClick={onCancel}
           disabled={disabled}
           title="Cancel this request"
-          className="p-1 rounded-md text-slate-400 hover:text-rose-300 hover:bg-rose-500/10 cursor-pointer"
+          className="p-1 rounded-md text-fg-muted hover:text-crit hover:bg-crit/10 cursor-pointer"
         >
           <X className="w-3.5 h-3.5" />
         </button>
@@ -63,7 +63,7 @@ export default function InputRequestCard({ request, disabled, onSubmit, onCancel
       <div className="p-4 space-y-4">
         {request.fields.map((f) => (
           <div key={f.key} className="space-y-2">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">{f.label}</div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-fg-muted">{f.label}</div>
 
             {/* Pick-list (stage, contact, company…) */}
             {isPicker(f) && (
@@ -86,13 +86,13 @@ export default function InputRequestCard({ request, disabled, onSubmit, onCancel
                       }}
                       className={`${base} ${
                         selected
-                          ? "bg-indigo-600/30 border-indigo-400 text-white"
-                          : "bg-white/5 border-white/10 text-slate-200 hover:border-indigo-400/60 hover:bg-indigo-500/10"
+                          ? "bg-accent/10 border-accent text-fg"
+                          : "bg-surface-2 border-line text-fg hover:border-accent/30 hover:bg-accent/10"
                       }`}
                     >
                       <div className="font-semibold">{o.label}</div>
                       {o.description && (
-                        <div className="text-[10px] text-slate-400 mt-0.5 font-normal">{o.description}</div>
+                        <div className="text-[10px] text-fg-muted mt-0.5 font-normal">{o.description}</div>
                       )}
                     </button>
                   );
@@ -104,7 +104,7 @@ export default function InputRequestCard({ request, disabled, onSubmit, onCancel
                       set(f.key, "");
                     }}
                     className={`px-3 py-1.5 rounded-full border border-dashed text-xs cursor-pointer ${
-                      other[f.key] ? "border-indigo-400 text-indigo-200" : "border-white/20 text-slate-400 hover:text-slate-200"
+                      other[f.key] ? "border-accent text-accent" : "border-line text-fg-muted hover:text-fg"
                     }`}
                   >
                     Something else…
@@ -125,8 +125,8 @@ export default function InputRequestCard({ request, disabled, onSubmit, onCancel
                         onClick={() => set(f.key, o.value)}
                         className={`px-3 py-1.5 rounded-full border text-xs cursor-pointer ${
                           String(values[f.key]) === String(o.value)
-                            ? "bg-indigo-600/30 border-indigo-400 text-white"
-                            : "bg-white/5 border-white/10 text-slate-200 hover:border-indigo-400/60"
+                            ? "bg-accent/10 border-accent text-fg"
+                            : "bg-surface-2 border-line text-fg hover:border-accent/30"
                         }`}
                       >
                         {o.label}
@@ -140,7 +140,7 @@ export default function InputRequestCard({ request, disabled, onSubmit, onCancel
                   value={values[f.key]}
                   placeholder={f.placeholder || "Enter a number"}
                   onChange={(e) => set(f.key, e.target.value)}
-                  className="w-full max-w-xs bg-slate-900/80 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full max-w-xs bg-surface border border-line rounded-lg px-3 py-1.5 text-xs text-fg focus:outline-none focus:border-accent"
                 />
               </div>
             )}
@@ -157,12 +157,12 @@ export default function InputRequestCard({ request, disabled, onSubmit, onCancel
                         onClick={() => set(f.key, o.value)}
                         className={`px-3 py-1.5 rounded-xl border text-xs text-left cursor-pointer ${
                           String(values[f.key]) === String(o.value)
-                            ? "bg-indigo-600/30 border-indigo-400 text-white"
-                            : "bg-white/5 border-white/10 text-slate-200 hover:border-indigo-400/60"
+                            ? "bg-accent/10 border-accent text-fg"
+                            : "bg-surface-2 border-line text-fg hover:border-accent/30"
                         }`}
                       >
                         <div className="font-semibold">{o.label}</div>
-                        {o.description && <div className="text-[10px] text-emerald-400">{o.description}</div>}
+                        {o.description && <div className="text-[10px] text-ok">{o.description}</div>}
                       </button>
                     ))}
                   </div>
@@ -172,7 +172,7 @@ export default function InputRequestCard({ request, disabled, onSubmit, onCancel
                   disabled={disabled}
                   value={String(values[f.key] || "")}
                   onChange={(e) => set(f.key, e.target.value)}
-                  className="bg-slate-900/80 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-indigo-500 [color-scheme:dark]"
+                  className="bg-surface border border-line rounded-lg px-3 py-1.5 text-xs text-fg focus:outline-none focus:border-accent [color-scheme:dark]"
                 />
               </div>
             )}
@@ -189,7 +189,7 @@ export default function InputRequestCard({ request, disabled, onSubmit, onCancel
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && ready) submit();
                 }}
-                className="w-full bg-slate-900/80 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+                className="w-full bg-surface border border-line rounded-lg px-3 py-1.5 text-xs text-fg placeholder:text-fg-subtle focus:outline-none focus:border-accent"
               />
             )}
           </div>
@@ -197,16 +197,16 @@ export default function InputRequestCard({ request, disabled, onSubmit, onCancel
       </div>
 
       {(!quickReply || Object.values(other).some(Boolean)) && (
-        <div className="px-4 py-3 bg-slate-900/70 border-t border-white/10 flex items-center gap-2">
+        <div className="px-4 py-3 bg-surface border-t border-line flex items-center gap-2">
           <button
             disabled={disabled || !ready}
             onClick={() => submit()}
-            className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 text-white text-xs font-bold transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 active:scale-95"
+            className="px-4 py-2 rounded-xl bg-accent hover:bg-accent-hover text-accent-fg text-xs font-bold transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 active:scale-95"
           >
             Continue
             <CornerDownLeft className="w-3.5 h-3.5" />
           </button>
-          <span className="text-[10px] text-slate-500">I’ll pick up where we left off.</span>
+          <span className="text-[10px] text-fg-subtle">I’ll pick up where we left off.</span>
         </div>
       )}
     </div>

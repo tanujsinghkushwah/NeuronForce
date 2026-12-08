@@ -84,26 +84,26 @@ const toneOf = (s: AgentStep): Tone =>
           : "done";
 
 const TONE: Record<Tone, string> = {
-  running: "border-cyan-400/60 bg-cyan-500/10 text-cyan-100 shadow-[0_0_0_3px_rgba(34,211,238,0.12)]",
-  done: "border-white/10 bg-slate-900/80 text-slate-100",
-  error: "border-rose-500/40 bg-rose-500/10 text-rose-100",
-  declined: "border-slate-500/30 bg-slate-800/40 text-slate-400",
-  input: "border-indigo-400/40 bg-indigo-500/10 text-indigo-100",
+  running: "border-info/30 bg-info/10 text-info ring-2 ring-info/25",
+  done: "border-line bg-surface text-fg",
+  error: "border-crit/30 bg-crit/10 text-crit",
+  declined: "border-line bg-surface-2 text-fg-muted",
+  input: "border-accent/30 bg-accent/10 text-accent",
 };
 const ICON_TONE: Record<Tone, string> = {
-  running: "text-cyan-300",
-  done: "text-emerald-400",
-  error: "text-rose-400",
-  declined: "text-slate-400",
-  input: "text-indigo-300",
+  running: "text-info",
+  done: "text-ok",
+  error: "text-crit",
+  declined: "text-fg-muted",
+  input: "text-accent",
 };
 
 const DOT: Record<Tone, string> = {
-  running: "bg-cyan-400 animate-pulse",
-  done: "bg-emerald-400",
-  error: "bg-rose-400",
-  declined: "bg-slate-500",
-  input: "bg-indigo-400",
+  running: "bg-info animate-pulse",
+  done: "bg-ok",
+  error: "bg-crit",
+  declined: "bg-fg-subtle",
+  input: "bg-accent",
 };
 
 /** Steps between two model calls ran as one batch (parallel). LLM steps themselves are plumbing, not nodes. */
@@ -125,9 +125,9 @@ function toStages(steps: AgentStep[]): AgentStep[][] {
 function Connector({ active }: { active?: boolean }) {
   return (
     <div className="flex items-center shrink-0 self-center" aria-hidden>
-      <div className={`h-px w-5 sm:w-7 ${active ? "bg-cyan-400/70 animate-pulse" : "bg-gradient-to-r from-white/15 to-white/30"}`} />
+      <div className={`h-px w-5 sm:w-7 ${active ? "bg-info animate-pulse" : "bg-line-strong"}`} />
       <div
-        className={`w-0 h-0 border-y-[4px] border-y-transparent border-l-[6px] ${active ? "border-l-cyan-400/70" : "border-l-white/30"}`}
+        className={`w-0 h-0 border-y-[4px] border-y-transparent border-l-[6px] ${active ? "border-l-info" : "border-l-line-strong"}`}
       />
     </div>
   );
@@ -136,12 +136,12 @@ function Connector({ active }: { active?: boolean }) {
 function Terminal({ icon: Icon, label, tone }: { icon: IconT; label: string; tone: "start" | "answer" | "running" | "error" }) {
   const cls =
     tone === "start"
-      ? "border-indigo-400/30 bg-indigo-500/10 text-indigo-200"
+      ? "border-line bg-surface-2 text-fg-muted"
       : tone === "running"
-        ? "border-cyan-400/50 bg-cyan-500/10 text-cyan-200"
+        ? "border-info/30 bg-info/10 text-info"
         : tone === "error"
-          ? "border-rose-500/40 bg-rose-500/10 text-rose-200"
-          : "border-emerald-500/30 bg-emerald-500/10 text-emerald-200";
+          ? "border-crit/30 bg-crit/10 text-crit"
+          : "border-ok/30 bg-ok/10 text-ok";
   return (
     <div className={`agent-flow-terminal shrink-0 self-center inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold ${cls}`}>
       {tone === "running" ? <Loader2 className="w-3 h-3 animate-spin" /> : <Icon className="w-3 h-3" />}
@@ -158,13 +158,13 @@ function Node({ step, selected, onSelect }: { step: AgentStep; selected: boolean
       type="button"
       onClick={onSelect}
       title={step.summary || stepLabel(step)}
-      className={`agent-flow-node group relative w-44 text-left rounded-xl border px-2.5 py-2 transition-all cursor-pointer hover:border-indigo-400/50 ${TONE[tone]} ${
-        selected ? "ring-2 ring-indigo-400/60" : ""
+      className={`agent-flow-node group relative w-44 text-left rounded-xl border px-2.5 py-2 transition-all cursor-pointer hover:border-accent/30 ${TONE[tone]} ${
+        selected ? "ring-2 ring-accent/40" : ""
       }`}
     >
       <div className="flex items-center gap-1.5">
         {tone === "running" ? (
-          <Loader2 className="w-3.5 h-3.5 animate-spin text-cyan-300 shrink-0" />
+          <Loader2 className="w-3.5 h-3.5 animate-spin text-info shrink-0" />
         ) : tone === "error" || tone === "declined" ? (
           <XCircle className={`w-3.5 h-3.5 shrink-0 ${ICON_TONE[tone]}`} />
         ) : (
@@ -173,15 +173,15 @@ function Node({ step, selected, onSelect }: { step: AgentStep; selected: boolean
         <span className={`text-[11px] font-semibold truncate ${tone === "declined" ? "line-through" : ""}`}>{stepLabel(step)}</span>
         {step.approved && (
           <span title="You approved this" className="ml-auto shrink-0">
-            <ShieldCheck className="w-3 h-3 text-amber-300" />
+            <ShieldCheck className="w-3 h-3 text-warn" />
           </span>
         )}
         {!step.approved && needsApproval && tone !== "declined" && tone !== "error" && (
-          <span title="Needs your approval" className="ml-auto w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
+          <span title="Needs your approval" className="ml-auto w-1.5 h-1.5 rounded-full bg-warn shrink-0" />
         )}
       </div>
       {step.summary && tone !== "input" && (
-        <div className="agent-flow-node-sub mt-0.5 text-[10px] leading-snug text-slate-400 line-clamp-2">{step.summary}</div>
+        <div className="agent-flow-node-sub mt-0.5 text-[10px] leading-snug text-fg-muted line-clamp-2">{step.summary}</div>
       )}
     </button>
   );
@@ -191,13 +191,13 @@ function Detail({ step, onClose }: { step: AgentStep; onClose: () => void }) {
   const [tech, setTech] = useState(false);
   const hasTech = !!(step.args && Object.keys(step.args).length) || !!step.result;
   return (
-    <div className="agent-flow-detail mt-3 rounded-xl border border-white/10 bg-slate-950/70 p-3 text-xs space-y-2">
+    <div className="agent-flow-detail mt-3 rounded-xl border border-line bg-surface p-3 text-xs space-y-2">
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
-          <div className="font-semibold text-slate-100">{stepLabel(step)}</div>
-          {step.summary && <div className="text-slate-400 mt-0.5 leading-relaxed">{step.summary}</div>}
+          <div className="font-semibold text-fg">{stepLabel(step)}</div>
+          {step.summary && <div className="text-fg-muted mt-0.5 leading-relaxed">{step.summary}</div>}
         </div>
-        <button onClick={onClose} className="text-slate-500 hover:text-slate-200 cursor-pointer text-[11px]">
+        <button onClick={onClose} className="text-fg-subtle hover:text-fg cursor-pointer text-[11px]">
           Close
         </button>
       </div>
@@ -206,7 +206,7 @@ function Detail({ step, onClose }: { step: AgentStep; onClose: () => void }) {
         <div>
           <button
             onClick={() => setTech((v) => !v)}
-            className="flex items-center gap-1 text-[10px] text-slate-500 hover:text-slate-300 cursor-pointer"
+            className="flex items-center gap-1 text-[10px] text-fg-subtle hover:text-fg-muted cursor-pointer"
           >
             <Code2 className="w-3 h-3" />
             Technical details
@@ -214,17 +214,17 @@ function Detail({ step, onClose }: { step: AgentStep; onClose: () => void }) {
           </button>
           {tech && (
             <div className="mt-1.5 space-y-1.5">
-              <div className="text-[10px] text-slate-500 font-mono">
+              <div className="text-[10px] text-fg-subtle font-mono">
                 {step.name}
                 {step.latency_ms !== undefined ? ` · ${step.latency_ms}ms` : ""}
               </div>
               {step.args && Object.keys(step.args).length > 0 && (
-                <pre className="text-[10px] text-cyan-200 bg-black/50 rounded-lg p-2 overflow-x-auto max-h-36">
+                <pre className="text-[10px] text-info bg-surface-2 rounded-lg p-2 overflow-x-auto max-h-36">
                   {JSON.stringify(step.args, null, 2)}
                 </pre>
               )}
               {step.result && (
-                <pre className="text-[10px] text-emerald-200 bg-black/50 rounded-lg p-2 overflow-x-auto max-h-44">
+                <pre className="text-[10px] text-ok bg-surface-2 rounded-lg p-2 overflow-x-auto max-h-44">
                   {JSON.stringify(step.result, null, 2)}
                 </pre>
               )}
@@ -265,17 +265,17 @@ export default function AgentFlow({ steps, telemetry, streaming, failed, waiting
   const endLabel = streaming ? "Working" : failed ? "Stopped" : waiting ? "Your turn" : "Answer";
 
   return (
-    <div className="agent-flow rounded-xl border border-white/[0.07] bg-slate-950/40">
+    <div className="agent-flow rounded-xl border border-line bg-surface">
       <button
         type="button"
         onClick={() => setOpen(!expanded)}
-        className="w-full flex items-center gap-2 px-3 py-2 text-[11px] text-slate-400 hover:text-slate-200 cursor-pointer"
+        className="w-full flex items-center gap-2 px-3 py-2 text-[11px] text-fg-muted hover:text-fg cursor-pointer"
       >
-        {streaming ? <Loader2 className="w-3.5 h-3.5 animate-spin text-cyan-400" /> : <Workflow className="w-3.5 h-3.5 text-indigo-400" />}
+        {streaming ? <Loader2 className="w-3.5 h-3.5 animate-spin text-info" /> : <Workflow className="w-3.5 h-3.5 text-accent" />}
         <span className="font-medium">
           {streaming ? "Working on it" : `${nodeCount} step${nodeCount === 1 ? "" : "s"}`}
-          {errors > 0 && !streaming && <span className="text-rose-400"> · {errors} failed</span>}
-          {seconds && !streaming && <span className="text-slate-500"> · {seconds}</span>}
+          {errors > 0 && !streaming && <span className="text-crit"> · {errors} failed</span>}
+          {seconds && !streaming && <span className="text-fg-subtle"> · {seconds}</span>}
         </span>
         {/* mini chain preview when collapsed */}
         {!expanded && (
@@ -285,7 +285,7 @@ export default function AgentFlow({ steps, telemetry, streaming, failed, waiting
             ))}
           </span>
         )}
-        <span className="ml-auto flex items-center gap-1 text-slate-500">
+        <span className="ml-auto flex items-center gap-1 text-fg-subtle">
           {expanded ? "Hide" : "Show how"}
           {expanded ? <ChevronDown className="w-3 h-3" /> : <ChevronRight className="w-3 h-3" />}
         </span>
@@ -301,7 +301,7 @@ export default function AgentFlow({ steps, telemetry, streaming, failed, waiting
                   <Connector active={streaming && stage.some((s) => s.status === "running")} />
                   <div className="relative flex flex-col justify-center gap-2 shrink-0">
                     {stage.length > 1 && (
-                      <div className="text-[9px] uppercase tracking-wider text-slate-500 font-semibold text-center -mb-0.5">
+                      <div className="text-[9px] uppercase tracking-wider text-fg-subtle font-semibold text-center -mb-0.5">
                         in parallel
                       </div>
                     )}
@@ -319,8 +319,8 @@ export default function AgentFlow({ steps, telemetry, streaming, failed, waiting
           {selected && <Detail key={selected.id} step={selected} onClose={() => setSelectedId(null)} />}
 
           {telemetry && !streaming && (
-            <div className="mt-2 flex items-center gap-2 text-[10px] text-slate-500">
-              <button onClick={() => setShowTech((v) => !v)} className="flex items-center gap-1 hover:text-slate-300 cursor-pointer">
+            <div className="mt-2 flex items-center gap-2 text-[10px] text-fg-subtle">
+              <button onClick={() => setShowTech((v) => !v)} className="flex items-center gap-1 hover:text-fg-muted cursor-pointer">
                 <Code2 className="w-3 h-3" /> Run details
               </button>
               {showTech && (

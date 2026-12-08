@@ -27,20 +27,20 @@ function CodeBlock({
   };
 
   return (
-    <div className="my-2.5 rounded-xl border border-white/10 bg-slate-950 overflow-hidden shadow-lg">
-      <div className="flex items-center justify-between px-3 py-1.5 bg-slate-900/90 border-b border-white/5 text-[10px] text-slate-400 font-mono">
-        <span className="uppercase font-semibold tracking-wider text-cyan-400">
+    <div className="my-2.5 rounded-xl border border-line bg-surface overflow-hidden shadow-lg">
+      <div className="flex items-center justify-between px-3 py-1.5 bg-surface border-b border-line text-[10px] text-fg-muted font-mono">
+        <span className="uppercase font-semibold tracking-wider text-info">
           {language || "code"}
         </span>
         <button
           type="button"
           onClick={handleCopy}
-          className="flex items-center gap-1 px-2 py-0.5 rounded hover:bg-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer"
+          className="flex items-center gap-1 px-2 py-0.5 rounded hover:bg-surface-2 text-fg-muted hover:text-fg transition-colors cursor-pointer"
         >
           {copied ? (
             <>
-              <Check className="w-3 h-3 text-emerald-400" />
-              <span className="text-emerald-400 font-sans">Copied!</span>
+              <Check className="w-3 h-3 text-ok" />
+              <span className="text-ok font-sans">Copied!</span>
             </>
           ) : (
             <>
@@ -50,7 +50,7 @@ function CodeBlock({
           )}
         </button>
       </div>
-      <pre className="p-3 overflow-x-auto text-xs font-mono text-slate-200 leading-relaxed scrollbar-thin">
+      <pre className="p-3 overflow-x-auto text-xs font-mono text-fg leading-relaxed scrollbar-thin">
         <code>{code}</code>
       </pre>
     </div>
@@ -71,76 +71,76 @@ export default function MarkdownRenderer({
 
   return (
     <div
-      className={`markdown-body text-xs text-slate-200 leading-relaxed space-y-1 ${className}`}
+      className={`markdown-body text-sm text-fg leading-relaxed space-y-1 ${className}`}
     >
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkBreaks]}
         components={{
           h1: ({ children }) => (
-            <h1 className="text-base font-extrabold text-white mt-3.5 mb-2 pb-1.5 border-b border-white/10 flex items-center gap-2">
+            <h1 className="text-base font-extrabold text-fg mt-3.5 mb-2 pb-1.5 border-b border-line flex items-center gap-2">
               <span>{children}</span>
             </h1>
           ),
           h2: ({ children }) => (
-            <h2 className="text-sm font-bold text-indigo-300 mt-3 mb-1.5 flex items-center gap-2 border-b border-indigo-500/20 pb-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0" />
+            <h2 className="text-base font-semibold text-fg mt-4 mb-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
               <span>{children}</span>
             </h2>
           ),
           h3: ({ children }) => (
-            <h3 className="text-[13px] font-bold text-cyan-300 mt-2.5 mb-1.5 flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />
+            <h3 className="text-sm font-semibold text-fg mt-3 mb-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-info shrink-0" />
               <span>{children}</span>
             </h3>
           ),
           h4: ({ children }) => (
-            <h4 className="text-xs font-semibold text-slate-100 mt-2 mb-1 flex items-center gap-1.5">
-              <span className="w-1 h-1 rounded-full bg-indigo-400 shrink-0" />
+            <h4 className="text-sm font-semibold text-fg mt-2 mb-1">
+              <span className="w-1 h-1 rounded-full bg-accent shrink-0" />
               <span>{children}</span>
             </h4>
           ),
           h5: ({ children }) => (
-            <h5 className="text-xs font-semibold text-slate-200 mt-2 mb-1">
+            <h5 className="text-sm font-semibold text-fg mt-2 mb-1">
               {children}
             </h5>
           ),
           h6: ({ children }) => (
-            <h6 className="text-[11px] font-semibold text-slate-300 mt-2 mb-1 uppercase tracking-wider">
+            <h6 className="text-xs font-semibold text-fg-muted mt-2 mb-1">
               {children}
             </h6>
           ),
           p: ({ children }) => (
-            <p className="text-xs text-slate-200 leading-relaxed my-1.5 first:mt-0 last:mb-0">
+            <p className="text-sm text-fg leading-relaxed my-1.5 first:mt-0 last:mb-0">
               {children}
             </p>
           ),
           ul: ({ children }) => (
-            <ul className="list-disc pl-4 space-y-1 my-1.5 text-xs text-slate-200 marker:text-indigo-400 [&_ul]:my-0.5 [&_ul]:pl-4 [&_ol]:my-0.5 [&_ol]:pl-4">
+            <ul className="list-disc pl-4 space-y-1 my-1.5 text-sm text-fg marker:text-fg-subtle [&_ul]:my-0.5 [&_ul]:pl-4 [&_ol]:my-0.5 [&_ol]:pl-4">
               {children}
             </ul>
           ),
           ol: ({ children }) => (
-            <ol className="list-decimal pl-4 space-y-1 my-1.5 text-xs text-slate-200 marker:text-cyan-400 [&_ul]:my-0.5 [&_ul]:pl-4 [&_ol]:my-0.5 [&_ol]:pl-4">
+            <ol className="list-decimal pl-4 space-y-1 my-1.5 text-sm text-fg marker:text-fg-subtle [&_ul]:my-0.5 [&_ul]:pl-4 [&_ol]:my-0.5 [&_ol]:pl-4">
               {children}
             </ol>
           ),
           li: ({ children }) => (
-            <li className="leading-relaxed pl-0.5 text-slate-200 [&>p]:inline [&>p]:my-0">
+            <li className="leading-relaxed pl-0.5 text-fg [&>p]:inline [&>p]:my-0">
               {children}
             </li>
           ),
           strong: ({ children }) => (
-            <strong className="font-semibold text-white">
+            <strong className="font-semibold text-fg">
               {children}
             </strong>
           ),
           em: ({ children }) => (
-            <em className="italic text-slate-300">
+            <em className="italic text-fg-muted">
               {children}
             </em>
           ),
           blockquote: ({ children }) => (
-            <blockquote className="border-l-2 border-indigo-400/80 bg-indigo-500/10 pl-3 py-1.5 my-2 rounded-r-lg text-slate-300 italic text-xs">
+            <blockquote className="border-l-2 border-accent/30 bg-accent/10 pl-3 py-1.5 my-2 rounded-r-lg text-fg-muted text-sm">
               {children}
             </blockquote>
           ),
@@ -160,7 +160,7 @@ export default function MarkdownRenderer({
 
             return (
               <code
-                className="font-mono text-[11px] px-1.5 py-0.5 mx-0.5 rounded-md bg-slate-800/90 text-cyan-300 border border-slate-700/60 font-medium inline-block align-baseline"
+                className="font-mono text-[12px] px-1.5 py-0.5 mx-0.5 rounded-md bg-surface-2 text-fg border border-line inline-block align-baseline"
                 {...props}
               >
                 {children}
@@ -171,34 +171,34 @@ export default function MarkdownRenderer({
             return <>{children}</>;
           },
           table: ({ children }) => (
-            <div className="overflow-x-auto my-3 rounded-xl border border-white/10 bg-slate-950/70 shadow-inner scrollbar-thin">
-              <table className="w-full text-left text-xs border-collapse">
+            <div className="overflow-x-auto my-3 rounded-xl border border-line bg-surface shadow-inner scrollbar-thin">
+              <table className="w-full text-left text-sm border-collapse">
                 {children}
               </table>
             </div>
           ),
           thead: ({ children }) => (
-            <thead className="bg-slate-800/80 border-b border-white/10 text-slate-200">
+            <thead className="bg-surface-2 border-b border-line text-fg">
               {children}
             </thead>
           ),
           tbody: ({ children }) => (
-            <tbody className="divide-y divide-white/5">
+            <tbody className="divide-y divide-line">
               {children}
             </tbody>
           ),
           tr: ({ children }) => (
-            <tr className="hover:bg-white/[0.03] transition-colors">
+            <tr className="hover:bg-surface-2 transition-colors">
               {children}
             </tr>
           ),
           th: ({ children }) => (
-            <th className="py-2 px-3 font-semibold text-[11px] uppercase tracking-wider text-slate-200">
+            <th className="py-2 px-3 font-semibold text-xs text-fg-muted">
               {children}
             </th>
           ),
           td: ({ children }) => (
-            <td className="py-2 px-3 text-slate-300 text-xs font-normal">
+            <td className="py-2 px-3 text-fg text-sm font-normal">
               {children}
             </td>
           ),
@@ -207,12 +207,12 @@ export default function MarkdownRenderer({
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2 transition-colors font-medium inline-flex items-center gap-0.5"
+              className="text-info hover:text-info underline underline-offset-2 transition-colors font-medium inline-flex items-center gap-0.5"
             >
               {children}
             </a>
           ),
-          hr: () => <hr className="my-3 border-t border-white/10" />,
+          hr: () => <hr className="my-3 border-t border-line" />,
         }}
       >
         {normalizedContent}

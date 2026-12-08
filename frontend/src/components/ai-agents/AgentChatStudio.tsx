@@ -66,10 +66,10 @@ function CopyButton({ text }: { text: string }) {
         setCopied(true);
         setTimeout(() => setCopied(false), 1500);
       }}
-      className="flex items-center gap-1 text-slate-500 hover:text-slate-200 cursor-pointer"
+      className="flex items-center gap-1 text-fg-subtle hover:text-fg cursor-pointer"
       title="Copy answer"
     >
-      {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+      {copied ? <Check className="w-3 h-3 text-ok" /> : <Copy className="w-3 h-3" />}
       {copied ? "Copied" : "Copy"}
     </button>
   );
@@ -80,7 +80,7 @@ function IconButton({ onClick, title, children }: { onClick: () => void; title: 
     <button
       onClick={onClick}
       title={title}
-      className="agent-header-btn h-8 px-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-xs flex items-center gap-1.5"
+      className="agent-header-btn h-8 px-2.5 rounded-lg text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors cursor-pointer text-xs flex items-center gap-1.5"
     >
       {children}
     </button>
@@ -119,19 +119,19 @@ export default function AgentChatStudio(p: Props) {
   };
 
   return (
-    <div className="agent-studio-pane relative flex flex-col h-full min-h-0 bg-[#080d1a] border border-white/10 rounded-2xl overflow-hidden">
+    <div className="agent-studio-pane relative flex flex-col h-full min-h-0 bg-surface border border-line rounded-2xl overflow-hidden">
       {/* Slim header */}
-      <div className="agent-studio-header h-14 px-4 border-b border-white/[0.07] flex items-center justify-between gap-2 shrink-0 relative">
+      <div className="agent-studio-header h-14 px-4 border-b border-line flex items-center justify-between gap-2 shrink-0 relative">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center text-white shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-accent hover:bg-accent-hover flex items-center justify-center text-accent-fg shrink-0">
             <Sparkles className="w-3.5 h-3.5" />
           </div>
-          <h4 className="text-sm font-semibold text-white truncate">NeuronForce AI</h4>
+          <h4 className="text-sm font-semibold text-fg truncate">NeuronForce AI</h4>
           <span
             title={p.aiEnabled ? `Online · ${p.modelName}` : "No model API key configured"}
-            className={`w-2 h-2 rounded-full shrink-0 ${p.aiEnabled ? "bg-emerald-400" : "bg-rose-400"}`}
+            className={`w-2 h-2 rounded-full shrink-0 ${p.aiEnabled ? "bg-ok" : "bg-crit"}`}
           />
-          {!p.aiEnabled && <span className="text-[11px] text-rose-300">Model offline</span>}
+          {!p.aiEnabled && <span className="text-[11px] text-crit">Model offline</span>}
         </div>
 
         <div className="flex items-center gap-0.5 shrink-0">
@@ -160,15 +160,15 @@ export default function AgentChatStudio(p: Props) {
         {showHistory && (
           <>
             <div className="fixed inset-0 z-10" onClick={() => setShowHistory(false)} />
-            <div className="absolute right-3 top-full mt-1 w-80 max-h-96 overflow-y-auto z-20 rounded-xl border border-white/15 bg-slate-950 shadow-2xl">
+            <div className="absolute right-3 top-full mt-1 w-80 max-h-96 overflow-y-auto z-20 rounded-xl border border-line bg-surface shadow-[var(--shadow-pop)]">
               {p.threads.length === 0 ? (
-                <div className="p-4 text-xs text-slate-400">No saved conversations yet.</div>
+                <div className="p-4 text-xs text-fg-muted">No saved conversations yet.</div>
               ) : (
                 p.threads.map((t) => (
                   <div
                     key={t.id}
-                    className={`group flex items-center gap-2 px-3 py-2.5 border-b border-white/5 last:border-0 cursor-pointer hover:bg-white/5 ${
-                      t.id === p.activeThreadId ? "bg-indigo-500/10" : ""
+                    className={`group flex items-center gap-2 px-3 py-2.5 border-b border-line last:border-0 cursor-pointer hover:bg-surface-2 ${
+                      t.id === p.activeThreadId ? "bg-accent/10" : ""
                     }`}
                     onClick={() => {
                       setShowHistory(false);
@@ -176,15 +176,15 @@ export default function AgentChatStudio(p: Props) {
                     }}
                   >
                     <div className="min-w-0 flex-1">
-                      <div className="text-xs font-medium text-slate-100 truncate">{t.title}</div>
-                      {t.last_message_preview && <div className="text-[10px] text-slate-500 truncate">{t.last_message_preview}</div>}
+                      <div className="text-xs font-medium text-fg truncate">{t.title}</div>
+                      {t.last_message_preview && <div className="text-[10px] text-fg-subtle truncate">{t.last_message_preview}</div>}
                     </div>
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
                         p.onDeleteThread(t.id);
                       }}
-                      className="p-1 rounded-md text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 opacity-0 group-hover:opacity-100 cursor-pointer"
+                      className="p-1 rounded-md text-fg-subtle hover:text-crit hover:bg-crit/10 opacity-0 group-hover:opacity-100 cursor-pointer"
                       title="Delete conversation"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -202,12 +202,12 @@ export default function AgentChatStudio(p: Props) {
         <div className="max-w-3xl mx-auto w-full px-4 md:px-6 py-6 space-y-6">
           {p.items.length === 0 ? (
             <div className="min-h-[50vh] flex flex-col items-center justify-center text-center gap-4">
-              <div className="agent-empty-icon w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
-                <Sparkles className="w-6 h-6 text-cyan-400" />
+              <div className="agent-empty-icon w-12 h-12 rounded-2xl bg-accent/10 border border-accent/30 flex items-center justify-center">
+                <Sparkles className="w-6 h-6 text-info" />
               </div>
               <div>
-                <h5 className="text-lg font-semibold text-white">How can I help?</h5>
-                <p className="text-sm text-slate-400 mt-1 max-w-md">
+                <h5 className="text-lg font-semibold text-fg">How can I help?</h5>
+                <p className="text-sm text-fg-muted mt-1 max-w-md">
                   Ask about deals, contacts, tickets or your calendar, or give me a task. I&apos;ll ask when something is
                   missing and show every change before I make it.
                 </p>
@@ -217,10 +217,10 @@ export default function AgentChatStudio(p: Props) {
                   <button
                     key={c.title}
                     onClick={() => p.onSend(c.prompt)}
-                    className="agent-sample-btn px-3.5 py-3 rounded-xl bg-slate-900/70 border border-white/10 hover:border-indigo-500/40 text-left transition-colors cursor-pointer group"
+                    className="agent-sample-btn px-3.5 py-3 rounded-xl bg-surface border border-line hover:border-accent/30 text-left transition-colors cursor-pointer group"
                   >
-                    <div className="text-[13px] font-medium text-slate-100 group-hover:text-indigo-300">{c.title}</div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">{c.hint}</div>
+                    <div className="text-[13px] font-medium text-fg group-hover:text-accent">{c.title}</div>
+                    <div className="text-[11px] text-fg-subtle mt-0.5">{c.hint}</div>
                   </button>
                 ))}
               </div>
@@ -230,7 +230,7 @@ export default function AgentChatStudio(p: Props) {
               if (m.role === "user") {
                 return (
                   <div key={m.id} className="flex justify-end">
-                    <div className="max-w-[85%] px-4 py-2.5 rounded-2xl rounded-br-md text-sm leading-relaxed bg-indigo-600 text-white whitespace-pre-wrap">
+                    <div className="max-w-[85%] px-4 py-2.5 rounded-2xl rounded-br-md text-sm leading-relaxed bg-accent text-accent-fg whitespace-pre-wrap">
                       {m.text}
                     </div>
                   </div>
@@ -252,7 +252,7 @@ export default function AgentChatStudio(p: Props) {
               return (
                 <div key={m.id} className="flex items-start gap-3">
                   <div
-                    className={`w-7 h-7 mt-0.5 rounded-lg flex items-center justify-center shrink-0 bg-gradient-to-tr from-indigo-600 to-cyan-500 text-white ${
+                    className={`w-7 h-7 mt-0.5 rounded-lg flex items-center justify-center shrink-0 bg-accent hover:bg-accent-hover text-accent-fg ${
                       m.streaming ? "animate-pulse" : ""
                     }`}
                   >
@@ -271,23 +271,23 @@ export default function AgentChatStudio(p: Props) {
                     {thinking && !m.steps.some((s) => s.kind !== "llm") && (
                       <div className="flex items-center gap-1.5 py-1" aria-label="Thinking">
                         {[0, 150, 300].map((d) => (
-                          <span key={d} className="w-1.5 h-1.5 rounded-full bg-slate-400 animate-bounce" style={{ animationDelay: `${d}ms` }} />
+                          <span key={d} className="w-1.5 h-1.5 rounded-full bg-fg-subtle animate-bounce" style={{ animationDelay: `${d}ms` }} />
                         ))}
                       </div>
                     )}
 
                     {m.text && (
-                      <div className="agent-message-text text-sm leading-relaxed text-slate-200">
+                      <div className="agent-message-text text-sm leading-relaxed text-fg">
                         <MarkdownRenderer content={m.text} />
-                        {m.streaming && <span className="inline-block w-1.5 h-4 ml-0.5 bg-cyan-400 animate-pulse align-middle" />}
+                        {m.streaming && <span className="inline-block w-1.5 h-4 ml-0.5 bg-info animate-pulse align-middle" />}
                       </div>
                     )}
 
                     <StepCards steps={m.steps} onFollowUp={isLast && !busy ? p.onSend : undefined} />
 
                     {m.resolved?.map((r, i) => (
-                      <div key={i} className="text-xs text-slate-400 flex items-center gap-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400" />
+                      <div key={i} className="text-xs text-fg-muted flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-accent" />
                         {r.summary}
                       </div>
                     ))}
@@ -295,16 +295,16 @@ export default function AgentChatStudio(p: Props) {
                     {!m.streaming && m.text && entities.length > 0 && <EntityChips entities={entities} max={4} />}
 
                     {m.error && (
-                      <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 flex items-start gap-2 text-xs text-rose-200">
-                        <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                      <div className="rounded-xl border border-crit/30 bg-crit/10 p-3 flex items-start gap-2 text-xs text-crit">
+                        <AlertTriangle className="w-4 h-4 text-crit shrink-0 mt-0.5" />
                         <div className="flex-1">
                           <div className="font-semibold">Something went wrong</div>
-                          <div className="text-rose-300/90 mt-0.5">{m.error.message}</div>
+                          <div className="text-crit mt-0.5">{m.error.message}</div>
                         </div>
                         {m.error.retryable !== false && isLast && (
                           <button
                             onClick={p.onRetry}
-                            className="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/30 text-rose-100 font-semibold flex items-center gap-1 cursor-pointer"
+                            className="px-2.5 py-1 rounded-lg bg-crit/10 hover:bg-crit/10 border border-crit/30 text-crit font-semibold flex items-center gap-1 cursor-pointer"
                           >
                             <RotateCw className="w-3 h-3" /> Retry
                           </button>
@@ -347,7 +347,7 @@ export default function AgentChatStudio(p: Props) {
       <div className="agent-input-bar shrink-0 px-4 md:px-6 pb-4 pt-2">
         <form
           onSubmit={submit}
-          className="agent-composer max-w-3xl mx-auto flex items-end gap-2 rounded-2xl border border-white/10 bg-slate-900/80 px-3 py-2 focus-within:border-indigo-500/60 transition-colors"
+          className="agent-composer max-w-3xl mx-auto flex items-end gap-2 rounded-2xl border border-line bg-surface px-3 py-2 focus-within:border-accent/30 transition-colors"
         >
           <textarea
             ref={inputRef}
@@ -367,14 +367,14 @@ export default function AgentChatStudio(p: Props) {
                   : "Ask about your CRM or give me a task…"
             }
             rows={1}
-            className="agent-input-textarea flex-1 bg-transparent py-1.5 text-sm text-white placeholder-slate-500 focus:outline-none resize-none"
+            className="agent-input-textarea flex-1 bg-transparent py-1.5 text-sm text-fg placeholder:text-fg-subtle focus:outline-none resize-none"
           />
           {busy ? (
             <button
               type="button"
               onClick={p.onStop}
               title="Stop"
-              className="w-8 h-8 rounded-lg bg-slate-700 hover:bg-slate-600 text-white flex items-center justify-center cursor-pointer shrink-0"
+              className="w-8 h-8 rounded-lg bg-surface-2 hover:bg-line-strong text-fg flex items-center justify-center cursor-pointer shrink-0"
             >
               <Square className="w-3.5 h-3.5 fill-current" />
             </button>
@@ -383,13 +383,13 @@ export default function AgentChatStudio(p: Props) {
               type="submit"
               disabled={!input.trim()}
               title="Send"
-              className="w-8 h-8 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed shrink-0 transition-colors"
+              className="w-8 h-8 rounded-lg bg-accent hover:bg-accent-hover text-accent-fg flex items-center justify-center cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed shrink-0 transition-colors"
             >
               <ArrowUp className="w-4 h-4" />
             </button>
           )}
         </form>
-        <div className="max-w-3xl mx-auto mt-1.5 text-center text-[10px] text-slate-500">
+        <div className="max-w-3xl mx-auto mt-1.5 text-center text-[10px] text-fg-subtle">
           Every change is shown for your approval before it happens.
         </div>
       </div>
