@@ -245,7 +245,7 @@ export default function GlobalSearch({
       const parts = text.split(regex);
       return parts.map((part, i) =>
         regex.test(part) ? (
-          <span key={i} className="text-indigo-400 font-bold bg-indigo-500/20 px-0.5 rounded">
+          <span key={i} className="text-accent font-bold bg-accent/10 px-0.5 rounded">
             {part}
           </span>
         ) : (
@@ -261,18 +261,18 @@ export default function GlobalSearch({
   const getItemIcon = (type: GlobalSearchResultItem["type"]) => {
     switch (type) {
       case "contact":
-        return <Users className="w-4 h-4 text-emerald-400" />;
+        return <Users className="w-4 h-4 text-ok" />;
       case "deal":
-        return <Kanban className="w-4 h-4 text-purple-400" />;
+        return <Kanban className="w-4 h-4 text-accent" />;
       case "agent":
-        return <Sparkles className="w-4 h-4 text-cyan-400" />;
+        return <Sparkles className="w-4 h-4 text-info" />;
       case "ticket":
-        return <LifeBuoy className="w-4 h-4 text-rose-400" />;
+        return <LifeBuoy className="w-4 h-4 text-crit" />;
       case "campaign":
-        return <Megaphone className="w-4 h-4 text-amber-400" />;
+        return <Megaphone className="w-4 h-4 text-warn" />;
       case "navigation":
       default:
-        return <Compass className="w-4 h-4 text-blue-400" />;
+        return <Compass className="w-4 h-4 text-info" />;
     }
   };
 
@@ -280,20 +280,20 @@ export default function GlobalSearch({
   const getBadgeClass = (color?: string) => {
     switch (color) {
       case "emerald":
-        return "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
+        return "bg-ok/10 text-ok border-ok/30";
       case "purple":
-        return "bg-purple-500/15 text-purple-300 border-purple-500/30";
+        return "bg-accent/10 text-accent border-accent/30";
       case "cyan":
-        return "bg-cyan-500/15 text-cyan-300 border-cyan-500/30";
+        return "bg-info/10 text-info border-info/30";
       case "rose":
-        return "bg-rose-500/15 text-rose-300 border-rose-500/30";
+        return "bg-crit/10 text-crit border-crit/30";
       case "amber":
-        return "bg-amber-500/15 text-amber-300 border-amber-500/30";
+        return "bg-warn/10 text-warn border-warn/30";
       case "blue":
-        return "bg-blue-500/15 text-blue-300 border-blue-500/30";
+        return "bg-info/10 text-info border-info/30";
       case "slate":
       default:
-        return "bg-slate-800 text-slate-300 border-white/10";
+        return "bg-surface-2 text-fg-muted border-line";
     }
   };
 
@@ -312,9 +312,9 @@ export default function GlobalSearch({
       {/* ─── Search Bar Input ─── */}
       <div className="relative flex items-center">
         {loading ? (
-          <Loader2 className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-indigo-400 animate-spin" />
+          <Loader2 className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-accent animate-spin" />
         ) : (
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-fg-muted pointer-events-none" />
         )}
 
         <input
@@ -326,7 +326,7 @@ export default function GlobalSearch({
           onKeyDown={handleListKeyDown}
           placeholder={placeholder}
           aria-label="Global search across deals, contacts, agents, and tickets"
-          className="w-full h-9 pl-9 pr-14 rounded-xl bg-slate-900/90 border border-white/10 text-xs text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all shadow-inner"
+          className="w-full h-9 pl-9 pr-14 rounded-xl bg-surface border border-line text-xs text-fg placeholder:text-fg-subtle focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/40 transition-all shadow-inner"
         />
 
         {/* Clear or Keyboard Shortcut Indicator */}
@@ -334,13 +334,13 @@ export default function GlobalSearch({
           {query ? (
             <button
               onClick={handleClear}
-              className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+              className="p-1 rounded-md text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors"
               title="Clear search"
             >
               <X className="w-3 h-3" />
             </button>
           ) : (
-            <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-mono font-medium text-slate-400 bg-white/5 border border-white/10 rounded-md">
+            <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-mono font-medium text-fg-muted bg-surface-2 border border-line rounded-md">
               {isMac ? "⌘" : "Ctrl+"}K
             </kbd>
           )}
@@ -349,9 +349,9 @@ export default function GlobalSearch({
 
       {/* ─── Dropdown Results Modal / Flyout ─── */}
       {isOpen && (
-        <div className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-[92vw] sm:w-[560px] md:w-[620px] max-w-[95vw] rounded-2xl bg-[#0c1220]/95 border border-white/15 p-3 shadow-2xl backdrop-blur-2xl z-50 animate-fadeIn text-left text-slate-200">
+        <div className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-[92vw] sm:w-[560px] md:w-[620px] max-w-[95vw] rounded-xl bg-surface border border-line p-3 shadow-[var(--shadow-pop)] backdrop-blur-2xl z-50 animate-fadeIn text-left text-fg">
           {/* Category Filter Pills */}
-          <div className="flex items-center gap-1.5 pb-2.5 mb-2 border-b border-white/10 overflow-x-auto no-scrollbar">
+          <div className="flex items-center gap-1.5 pb-2.5 mb-2 border-b border-line overflow-x-auto no-scrollbar">
             <button
               onClick={() => {
                 setActiveTab("all");
@@ -359,8 +359,8 @@ export default function GlobalSearch({
               }}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer flex items-center gap-1 shrink-0 ${
                 activeTab === "all"
-                  ? "bg-indigo-600 text-white font-semibold shadow-sm"
-                  : "text-slate-400 hover:text-white hover:bg-white/5"
+                  ? "bg-accent text-accent-fg font-semibold shadow-sm"
+                  : "text-fg-muted hover:text-fg hover:bg-surface-2"
               }`}
             >
               <span>All</span>
@@ -377,11 +377,11 @@ export default function GlobalSearch({
                 }}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer flex items-center gap-1 shrink-0 ${
                   activeTab === "contacts"
-                    ? "bg-indigo-600 text-white font-semibold"
-                    : "text-slate-400 hover:text-white hover:bg-white/5"
+                    ? "bg-accent text-accent-fg font-semibold"
+                    : "text-fg-muted hover:text-fg hover:bg-surface-2"
                 }`}
               >
-                <Users className="w-3 h-3 text-emerald-400" />
+                <Users className="w-3 h-3 text-ok" />
                 <span>Contacts</span>
                 <span className="text-[10px] opacity-75">({counts.contacts})</span>
               </button>
@@ -395,11 +395,11 @@ export default function GlobalSearch({
                 }}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer flex items-center gap-1 shrink-0 ${
                   activeTab === "deals"
-                    ? "bg-indigo-600 text-white font-semibold"
-                    : "text-slate-400 hover:text-white hover:bg-white/5"
+                    ? "bg-accent text-accent-fg font-semibold"
+                    : "text-fg-muted hover:text-fg hover:bg-surface-2"
                 }`}
               >
-                <Kanban className="w-3 h-3 text-purple-400" />
+                <Kanban className="w-3 h-3 text-accent" />
                 <span>Deals</span>
                 <span className="text-[10px] opacity-75">({counts.deals})</span>
               </button>
@@ -413,11 +413,11 @@ export default function GlobalSearch({
                 }}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer flex items-center gap-1 shrink-0 ${
                   activeTab === "agents"
-                    ? "bg-indigo-600 text-white font-semibold"
-                    : "text-slate-400 hover:text-white hover:bg-white/5"
+                    ? "bg-accent text-accent-fg font-semibold"
+                    : "text-fg-muted hover:text-fg hover:bg-surface-2"
                 }`}
               >
-                <Sparkles className="w-3 h-3 text-cyan-400" />
+                <Sparkles className="w-3 h-3 text-info" />
                 <span>AI Agents</span>
                 <span className="text-[10px] opacity-75">({counts.agents})</span>
               </button>
@@ -431,11 +431,11 @@ export default function GlobalSearch({
                 }}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer flex items-center gap-1 shrink-0 ${
                   activeTab === "tickets"
-                    ? "bg-indigo-600 text-white font-semibold"
-                    : "text-slate-400 hover:text-white hover:bg-white/5"
+                    ? "bg-accent text-accent-fg font-semibold"
+                    : "text-fg-muted hover:text-fg hover:bg-surface-2"
                 }`}
               >
-                <LifeBuoy className="w-3 h-3 text-rose-400" />
+                <LifeBuoy className="w-3 h-3 text-crit" />
                 <span>Tickets</span>
                 <span className="text-[10px] opacity-75">({counts.tickets})</span>
               </button>
@@ -449,11 +449,11 @@ export default function GlobalSearch({
                 }}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer flex items-center gap-1 shrink-0 ${
                   activeTab === "campaigns"
-                    ? "bg-indigo-600 text-white font-semibold"
-                    : "text-slate-400 hover:text-white hover:bg-white/5"
+                    ? "bg-accent text-accent-fg font-semibold"
+                    : "text-fg-muted hover:text-fg hover:bg-surface-2"
                 }`}
               >
-                <Megaphone className="w-3 h-3 text-amber-400" />
+                <Megaphone className="w-3 h-3 text-warn" />
                 <span>Campaigns</span>
                 <span className="text-[10px] opacity-75">({counts.campaigns})</span>
               </button>
@@ -467,11 +467,11 @@ export default function GlobalSearch({
                 }}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer flex items-center gap-1 shrink-0 ${
                   activeTab === "navigation"
-                    ? "bg-indigo-600 text-white font-semibold"
-                    : "text-slate-400 hover:text-white hover:bg-white/5"
+                    ? "bg-accent text-accent-fg font-semibold"
+                    : "text-fg-muted hover:text-fg hover:bg-surface-2"
                 }`}
               >
-                <Compass className="w-3 h-3 text-blue-400" />
+                <Compass className="w-3 h-3 text-info" />
                 <span>Navigation</span>
                 <span className="text-[10px] opacity-75">({counts.navigation})</span>
               </button>
@@ -495,8 +495,8 @@ export default function GlobalSearch({
                     onMouseEnter={() => setSelectedIndex(idx)}
                     className={`group flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-all ${
                       isSelected
-                        ? "bg-indigo-600/20 border border-indigo-500/40 text-white shadow-sm"
-                        : "hover:bg-white/5 border border-transparent text-slate-300"
+                        ? "bg-accent/10 border border-accent/30 text-fg shadow-sm"
+                        : "hover:bg-surface-2 border border-transparent text-fg-muted"
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0 pr-2">
@@ -505,22 +505,22 @@ export default function GlobalSearch({
                         <img
                           src={item.meta.avatar_url}
                           alt={item.title}
-                          className="w-8 h-8 rounded-full bg-slate-800 ring-1 ring-white/10 shrink-0 object-cover"
+                          className="w-8 h-8 rounded-full bg-surface-2 ring-1 ring-line shrink-0 object-cover"
                         />
                       ) : (
                         <div
-                          className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border border-white/10 ${
+                          className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border border-line ${
                             item.type === "contact"
-                              ? "bg-emerald-500/10"
+                              ? "bg-ok/10"
                               : item.type === "deal"
-                              ? "bg-purple-500/10"
+                              ? "bg-accent/10"
                               : item.type === "agent"
-                              ? "bg-cyan-500/10"
+                              ? "bg-info/10"
                               : item.type === "ticket"
-                              ? "bg-rose-500/10"
+                              ? "bg-crit/10"
                               : item.type === "campaign"
-                              ? "bg-amber-500/10"
-                              : "bg-blue-500/10"
+                              ? "bg-warn/10"
+                              : "bg-info/10"
                           }`}
                         >
                           {getItemIcon(item.type)}
@@ -530,7 +530,7 @@ export default function GlobalSearch({
                       {/* Title & Subtitle */}
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-semibold text-white truncate leading-tight group-hover:text-indigo-200">
+                          <span className="text-xs font-semibold text-fg truncate leading-tight group-hover:text-accent">
                             {highlightMatches(item.title, query)}
                           </span>
                           {item.badge && (
@@ -544,7 +544,7 @@ export default function GlobalSearch({
                           )}
                         </div>
                         {item.subtitle && (
-                          <p className="text-[11px] text-slate-400 truncate mt-0.5 leading-tight">
+                          <p className="text-[11px] text-fg-muted truncate mt-0.5 leading-tight">
                             {highlightMatches(item.subtitle, query)}
                           </p>
                         )}
@@ -552,16 +552,16 @@ export default function GlobalSearch({
                     </div>
 
                     {/* Right Action Hint */}
-                    <div className="flex items-center gap-1.5 shrink-0 text-slate-400">
+                    <div className="flex items-center gap-1.5 shrink-0 text-fg-muted">
                       {isSelected && (
-                        <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono text-indigo-300 bg-indigo-500/20 px-1.5 py-0.5 rounded border border-indigo-500/30">
+                        <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono text-accent bg-accent/10 px-1.5 py-0.5 rounded border border-accent/30">
                           <span>Open</span>
                           <CornerDownLeft className="w-2.5 h-2.5" />
                         </span>
                       )}
                       <ChevronRight
                         className={`w-3.5 h-3.5 transition-transform ${
-                          isSelected ? "text-white translate-x-0.5" : "text-slate-600"
+                          isSelected ? "text-fg translate-x-0.5" : "text-fg-subtle"
                         }`}
                       />
                     </div>
@@ -571,11 +571,11 @@ export default function GlobalSearch({
             ) : query.trim() ? (
               /* No Results State */
               <div className="py-8 px-4 text-center">
-                <div className="w-10 h-10 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-3 text-slate-400">
+                <div className="w-10 h-10 rounded-xl bg-surface-2 border border-line flex items-center justify-center mx-auto mb-3 text-fg-muted">
                   <Search className="w-5 h-5" />
                 </div>
-                <h4 className="text-xs font-semibold text-white">No results found for &ldquo;{query}&rdquo;</h4>
-                <p className="text-[11px] text-slate-400 mt-1 max-w-sm mx-auto">
+                <h4 className="text-xs font-semibold text-fg">No results found for &ldquo;{query}&rdquo;</h4>
+                <p className="text-[11px] text-fg-muted mt-1 max-w-sm mx-auto">
                   Try searching for contacts like &ldquo;Robert&rdquo; or &ldquo;Tanuj&rdquo;, companies like &ldquo;TechCorp&rdquo;, or &ldquo;AI Agents&rdquo;.
                 </p>
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5">
@@ -586,7 +586,7 @@ export default function GlobalSearch({
                         setQuery(suggestion);
                         performSearch(suggestion);
                       }}
-                      className="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-indigo-300 transition-colors"
+                      className="text-[11px] px-2.5 py-1 rounded-lg bg-surface-2 hover:bg-surface-2 border border-line text-accent transition-colors"
                     >
                       {suggestion}
                     </button>
@@ -596,7 +596,7 @@ export default function GlobalSearch({
             ) : (
               /* Empty Query Quick Suggestions State */
               <div className="py-3 px-2">
-                <div className="px-2 pb-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                <div className="px-2 pb-2 text-[10px] font-semibold capitalize text-fg-muted">
                   Quick Navigation & Suggestions
                 </div>
                 <div className="grid grid-cols-2 gap-1.5 mb-3">
@@ -612,17 +612,17 @@ export default function GlobalSearch({
                         setQuery(s.query);
                         performSearch(s.query);
                       }}
-                      className="flex items-center gap-2 p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-left transition-colors cursor-pointer group"
+                      className="flex items-center gap-2 p-2 rounded-xl bg-surface-2 hover:bg-surface-2 border border-line text-left transition-colors cursor-pointer group"
                     >
-                      <Search className="w-3 h-3 text-indigo-400 group-hover:scale-110 transition-transform" />
-                      <span className="text-xs text-slate-200 group-hover:text-white font-medium truncate">
+                      <Search className="w-3 h-3 text-accent group-hover:scale-110 transition-transform" />
+                      <span className="text-xs text-fg group-hover:text-fg font-medium truncate">
                         {s.label}
                       </span>
                     </button>
                   ))}
                 </div>
 
-                <div className="px-2 pt-2 border-t border-white/10 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                <div className="px-2 pt-2 border-t border-line text-[10px] font-semibold capitalize text-fg-muted">
                   Jump to Section
                 </div>
                 <div className="grid grid-cols-3 gap-1.5 mt-2">
@@ -642,9 +642,9 @@ export default function GlobalSearch({
                           handleClose();
                           router.push(dest.href);
                         }}
-                        className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-slate-300 hover:text-white transition-colors"
+                        className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-2 hover:bg-surface-2 text-xs text-fg-muted hover:text-fg transition-colors"
                       >
-                        <Icon className="w-3.5 h-3.5 text-indigo-400" />
+                        <Icon className="w-3.5 h-3.5 text-accent" />
                         <span>{dest.name}</span>
                       </button>
                     );
@@ -655,23 +655,23 @@ export default function GlobalSearch({
           </div>
 
           {/* ─── Footer with Navigation Shortcuts ─── */}
-          <div className="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between text-[10px] text-slate-400 px-1">
+          <div className="mt-2.5 pt-2 border-t border-line flex items-center justify-between text-[10px] text-fg-muted px-1">
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1">
-                <kbd className="px-1 py-0.5 bg-white/5 border border-white/10 rounded font-mono">↑</kbd>
-                <kbd className="px-1 py-0.5 bg-white/5 border border-white/10 rounded font-mono">↓</kbd>
+                <kbd className="px-1 py-0.5 bg-surface-2 border border-line rounded font-mono">↑</kbd>
+                <kbd className="px-1 py-0.5 bg-surface-2 border border-line rounded font-mono">↓</kbd>
                 <span className="hidden sm:inline">to navigate</span>
               </span>
               <span className="flex items-center gap-1">
-                <kbd className="px-1.5 py-0.5 bg-white/5 border border-white/10 rounded font-mono">↵</kbd>
+                <kbd className="px-1.5 py-0.5 bg-surface-2 border border-line rounded font-mono">↵</kbd>
                 <span className="hidden sm:inline">to select</span>
               </span>
               <span className="flex items-center gap-1">
-                <kbd className="px-1.5 py-0.5 bg-white/5 border border-white/10 rounded font-mono">esc</kbd>
+                <kbd className="px-1.5 py-0.5 bg-surface-2 border border-line rounded font-mono">esc</kbd>
                 <span className="hidden sm:inline">to close</span>
               </span>
             </div>
-            <div className="flex items-center gap-1 text-slate-400">
+            <div className="flex items-center gap-1 text-fg-muted">
               <span>NeuronForce Omnisearch</span>
             </div>
           </div>

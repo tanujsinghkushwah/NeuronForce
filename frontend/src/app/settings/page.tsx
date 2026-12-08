@@ -74,41 +74,41 @@ export default function SettingsPage() {
   return (
     <div className="flex-1 flex flex-col pb-12">
       <Header
-        title="System &amp; AI Configuration"
-        subtitle="Manage organization parameters, autonomous agent policies, and budget guardrails"
+        title="Settings"
+        subtitle="Organization, AI agent policies and budget limits"
       />
 
       <div className="p-6 md:p-8 space-y-8 max-w-5xl mx-auto w-full text-xs">
         <form onSubmit={handleSave} className="space-y-6">
           {/* AI Autonomous Agent Policies */}
-          <div className="glass-panel p-6 rounded-2xl border-indigo-500/30 bg-gradient-to-br from-[#0c1224] to-slate-900">
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
+          <div className="glass-panel p-6 rounded-xl border-accent/30 bg-surface-2">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-line">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-xl bg-accent/10 text-accent flex items-center justify-center">
                   <Cpu className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-white">
+                  <h3 className="text-sm font-bold text-fg">
                     AI Agent Governance &amp; Thresholds
                   </h3>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-fg-muted">
                     Control budget safety caps, confidence cutoffs, and provider
                     fallbacks
                   </p>
                 </div>
               </div>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 font-semibold">
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-info/10 text-info border border-info/30 font-semibold">
                 Autonomous Mode Active
               </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-slate-300 font-semibold mb-1">
+                <label className="block text-fg-muted font-semibold mb-1">
                   Confidence Threshold for Auto-Action:{" "}
                   {Math.round(settings.ai_config.confidence_threshold * 100)}%
                 </label>
-                <p className="text-[11px] text-slate-400 mb-2">
+                <p className="text-[11px] text-fg-muted mb-2">
                   Decisions below this score flag for human sales rep manual
                   review.
                 </p>
@@ -132,11 +132,11 @@ export default function SettingsPage() {
               </div>
 
               <div>
-                <label className="block text-slate-300 font-semibold mb-1">
+                <label className="block text-fg-muted font-semibold mb-1">
                   Daily Hard AI Spend Cap: $
                   {settings.ai_config.max_daily_budget.toFixed(2)}
                 </label>
-                <p className="text-[11px] text-slate-400 mb-2">
+                <p className="text-[11px] text-fg-muted mb-2">
                   Automatic rate-limiter prevents runaway token costs across
                   microservices.
                 </p>
@@ -160,8 +160,8 @@ export default function SettingsPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 pt-4 border-t border-white/5">
-              <label className="flex items-center gap-3 p-3 rounded-xl bg-slate-900/60 border border-white/5 cursor-pointer hover:border-indigo-500/30">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 pt-4 border-t border-line">
+              <label className="flex items-center gap-3 p-3 rounded-xl bg-surface border border-line cursor-pointer hover:border-accent/30">
                 <input
                   type="checkbox"
                   checked={settings.ai_config.auto_lead_scoring}
@@ -177,16 +177,16 @@ export default function SettingsPage() {
                   className="accent-indigo-500 rounded"
                 />
                 <div>
-                  <span className="font-semibold text-white block">
+                  <span className="font-semibold text-fg block">
                     Auto Lead Scoring
                   </span>
-                  <span className="text-[10px] text-slate-400">
+                  <span className="text-[10px] text-fg-muted">
                     Score new inbound leads instantly
                   </span>
                 </div>
               </label>
 
-              <label className="flex items-center gap-3 p-3 rounded-xl bg-slate-900/60 border border-white/5 cursor-pointer hover:border-indigo-500/30">
+              <label className="flex items-center gap-3 p-3 rounded-xl bg-surface border border-line cursor-pointer hover:border-accent/30">
                 <input
                   type="checkbox"
                   checked={settings.ai_config.churn_prediction_enabled}
@@ -202,16 +202,16 @@ export default function SettingsPage() {
                   className="accent-cyan-500 rounded"
                 />
                 <div>
-                  <span className="font-semibold text-white block">
+                  <span className="font-semibold text-fg block">
                     Churn Sentinel
                   </span>
-                  <span className="text-[10px] text-slate-400">
+                  <span className="text-[10px] text-fg-muted">
                     Weekly predictive risk alerts
                   </span>
                 </div>
               </label>
 
-              <label className="flex items-center gap-3 p-3 rounded-xl bg-slate-900/60 border border-white/5 cursor-pointer hover:border-indigo-500/30">
+              <label className="flex items-center gap-3 p-3 rounded-xl bg-surface border border-line cursor-pointer hover:border-accent/30">
                 <input
                   type="checkbox"
                   checked={settings.ai_config.cost_optimization}
@@ -227,10 +227,10 @@ export default function SettingsPage() {
                   className="accent-purple-500 rounded"
                 />
                 <div>
-                  <span className="font-semibold text-white block">
+                  <span className="font-semibold text-fg block">
                     Cost Optimizer
                   </span>
-                  <span className="text-[10px] text-slate-400">
+                  <span className="text-[10px] text-fg-muted">
                     Route small tasks to Flash models
                   </span>
                 </div>
@@ -239,16 +239,16 @@ export default function SettingsPage() {
           </div>
 
           {/* Company Profile Settings */}
-          <div className="glass-panel p-6 rounded-2xl border border-white/10">
-            <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-white/10">
-              <div className="w-8 h-8 rounded-xl bg-slate-800 text-slate-300 flex items-center justify-center">
+          <div className="glass-panel p-6 rounded-xl border border-line">
+            <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-line">
+              <div className="w-8 h-8 rounded-xl bg-surface-2 text-fg-muted flex items-center justify-center">
                 <Building className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-white">
+                <h3 className="text-sm font-bold text-fg">
                   Organization Profile
                 </h3>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-fg-muted">
                   Base configuration for enterprise billing and reporting
                 </p>
               </div>
@@ -256,7 +256,7 @@ export default function SettingsPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-slate-300 font-medium mb-1">
+                <label className="block text-fg-muted font-medium mb-1">
                   Company Name
                 </label>
                 <input
@@ -268,12 +268,12 @@ export default function SettingsPage() {
                       company: { ...settings.company, name: e.target.value },
                     })
                   }
-                  className="w-full h-9 px-3 rounded-xl bg-slate-900 border border-white/10 text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full h-9 px-3 rounded-xl bg-surface border border-line text-fg focus:outline-none focus:border-accent"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-300 font-medium mb-1">
+                <label className="block text-fg-muted font-medium mb-1">
                   Default Timezone
                 </label>
                 <input
@@ -288,12 +288,12 @@ export default function SettingsPage() {
                       },
                     })
                   }
-                  className="w-full h-9 px-3 rounded-xl bg-slate-900 border border-white/10 text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full h-9 px-3 rounded-xl bg-surface border border-line text-fg focus:outline-none focus:border-accent"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-300 font-medium mb-1">
+                <label className="block text-fg-muted font-medium mb-1">
                   Reporting Currency
                 </label>
                 <input
@@ -308,12 +308,12 @@ export default function SettingsPage() {
                       },
                     })
                   }
-                  className="w-full h-9 px-3 rounded-xl bg-slate-900 border border-white/10 text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full h-9 px-3 rounded-xl bg-surface border border-line text-fg focus:outline-none focus:border-accent"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-300 font-medium mb-1">
+                <label className="block text-fg-muted font-medium mb-1">
                   Fiscal Year Start
                 </label>
                 <input
@@ -328,39 +328,39 @@ export default function SettingsPage() {
                       },
                     })
                   }
-                  className="w-full h-9 px-3 rounded-xl bg-slate-900 border border-white/10 text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full h-9 px-3 rounded-xl bg-surface border border-line text-fg focus:outline-none focus:border-accent"
                 />
               </div>
             </div>
           </div>
 
           {/* Pipeline Stages Customization */}
-          <div className="glass-panel p-6 rounded-2xl border border-white/10">
-            <h3 className="text-sm font-bold text-white mb-1">
+          <div className="glass-panel p-6 rounded-xl border border-line">
+            <h3 className="text-sm font-bold text-fg mb-1">
               Sales Pipeline Stages
             </h3>
-            <p className="text-[11px] text-slate-400 mb-4">
+            <p className="text-[11px] text-fg-muted mb-4">
               Stage probabilities used for AI weighted revenue calculations
             </p>
 
-            <div className="divide-y divide-white/5">
+            <div className="divide-y divide-line">
               {settings.pipeline_stages.map((st, idx) => (
                 <div
                   key={st.key}
                   className="py-2.5 flex items-center justify-between"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="w-5 h-5 rounded-full bg-slate-800 text-slate-400 text-[10px] flex items-center justify-center font-bold">
+                    <span className="w-5 h-5 rounded-full bg-surface-2 text-fg-muted text-[10px] flex items-center justify-center font-bold">
                       {idx + 1}
                     </span>
-                    <span className="font-semibold text-white">{st.label}</span>
-                    <span className="text-slate-500 font-mono text-[10px]">
+                    <span className="font-semibold text-fg">{st.label}</span>
+                    <span className="text-fg-subtle font-mono text-[10px]">
                       ({st.key})
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-slate-400 text-[11px]">Weight:</span>
-                    <span className="font-bold text-cyan-400">
+                    <span className="text-fg-muted text-[11px]">Weight:</span>
+                    <span className="font-bold text-info">
                       {st.probability}%
                     </span>
                   </div>
@@ -372,7 +372,7 @@ export default function SettingsPage() {
           {/* Save Button Bar */}
           <div className="flex items-center justify-between pt-4">
             {saved ? (
-              <span className="text-emerald-400 font-semibold flex items-center gap-1.5 animate-in fade-in">
+              <span className="text-ok font-semibold flex items-center gap-1.5 animate-in fade-in">
                 <CheckCircle2 className="w-4 h-4" />
                 Settings saved successfully!
               </span>
@@ -382,7 +382,7 @@ export default function SettingsPage() {
 
             <button
               type="submit"
-              className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shadow-lg shadow-indigo-600/30 transition-all cursor-pointer"
+              className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-accent-fg font-semibold shadow-lg transition-all cursor-pointer"
             >
               <Save className="w-4 h-4" />
               <span>Save Configuration</span>

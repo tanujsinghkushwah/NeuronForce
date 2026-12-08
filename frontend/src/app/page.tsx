@@ -217,8 +217,8 @@ export default function DashboardPage() {
   return (
     <div className="flex-1 flex flex-col pb-12">
       <Header
-        title="Enterprise Sales Telemetry"
-        subtitle="Sub-100ms pipeline velocity with observable AI decision costs"
+        title="Dashboard"
+        subtitle="Revenue, pipeline and agent activity"
         onActionClick={(action) => {
           if (action === "deal") setShowNewDealModal(true);
         }}
@@ -228,19 +228,18 @@ export default function DashboardPage() {
         {/* Top Control Bar */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
-              Revenue &amp; Intelligence Overview
+            <h2 className="text-2xl font-bold text-fg tracking-tight flex items-center gap-2">
+              Revenue overview
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Comparing deterministic CRM metrics alongside autonomous AI agent
-              workloads.
+            <p className="text-xs text-fg-muted mt-0.5">
+              Closed revenue, open pipeline and what the AI agents did for you.
             </p>
           </div>
 
           <div className="flex items-center gap-3">
             <button
               onClick={loadDashboard}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-white/10 text-xs text-slate-300 hover:text-white hover:bg-white/5 transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface border border-line text-xs text-fg-muted hover:text-fg hover:bg-surface-2 transition-all cursor-pointer"
             >
               <RefreshCw
                 className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`}
@@ -250,7 +249,7 @@ export default function DashboardPage() {
 
             <button
               onClick={() => setShowNewDealModal(true)}
-              className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-lg shadow-indigo-600/25 transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-accent hover:bg-accent-hover text-accent-fg text-xs font-semibold shadow-lg transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Add Deal</span>
@@ -261,56 +260,56 @@ export default function DashboardPage() {
         {/* 4 Primary KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Revenue */}
-          <div className="glass-panel p-5 rounded-2xl relative overflow-hidden group hover:border-indigo-500/30 transition-all">
-            <div className="flex items-center justify-between text-slate-400 mb-3">
-              <span className="text-xs font-semibold uppercase tracking-wider">
+          <div className="glass-panel p-5 rounded-xl relative overflow-hidden group hover:border-accent/30 transition-all">
+            <div className="flex items-center justify-between text-fg-muted mb-3">
+              <span className="text-xs font-semibold capitalize">
                 Closed Revenue
               </span>
-              <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-xl bg-ok/10 text-ok flex items-center justify-center">
                 <DollarSign className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-3xl font-extrabold text-white tracking-tight">
+            <div className="text-3xl font-extrabold text-fg tracking-tight">
               ${((stats?.total_revenue || 0) / 1000).toLocaleString()}k
             </div>
-            <div className="flex items-center gap-1.5 text-xs text-emerald-400 mt-2 font-medium">
+            <div className="flex items-center gap-1.5 text-xs text-ok mt-2 font-medium">
               <TrendingUp className="w-3.5 h-3.5" />
               <span>+18.4% from last quarter</span>
             </div>
           </div>
 
           {/* Pipeline Value */}
-          <div className="glass-panel p-5 rounded-2xl relative overflow-hidden group hover:border-indigo-500/30 transition-all">
-            <div className="flex items-center justify-between text-slate-400 mb-3">
-              <span className="text-xs font-semibold uppercase tracking-wider">
+          <div className="glass-panel p-5 rounded-xl relative overflow-hidden group hover:border-accent/30 transition-all">
+            <div className="flex items-center justify-between text-fg-muted mb-3">
+              <span className="text-xs font-semibold capitalize">
                 Active Pipeline
               </span>
-              <div className="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-xl bg-accent/10 text-accent flex items-center justify-center">
                 <TrendingUp className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-3xl font-extrabold text-white tracking-tight">
+            <div className="text-3xl font-extrabold text-fg tracking-tight">
               ${((stats?.pipeline_value || 0) / 1000).toLocaleString()}k
             </div>
-            <div className="flex items-center gap-1.5 text-xs text-indigo-300 mt-2 font-medium">
+            <div className="flex items-center gap-1.5 text-xs text-accent mt-2 font-medium">
               <span>{stats?.active_deals || 0} active opportunities</span>
             </div>
           </div>
 
           {/* Win Rate */}
-          <div className="glass-panel p-5 rounded-2xl relative overflow-hidden group hover:border-indigo-500/30 transition-all">
-            <div className="flex items-center justify-between text-slate-400 mb-3">
-              <span className="text-xs font-semibold uppercase tracking-wider">
+          <div className="glass-panel p-5 rounded-xl relative overflow-hidden group hover:border-accent/30 transition-all">
+            <div className="flex items-center justify-between text-fg-muted mb-3">
+              <span className="text-xs font-semibold capitalize">
                 Win Conversion
               </span>
-              <div className="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-xl bg-accent/10 text-accent flex items-center justify-center">
                 <Award className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-3xl font-extrabold text-white tracking-tight">
+            <div className="text-3xl font-extrabold text-fg tracking-tight">
               {stats?.conversion_rate || 0}%
             </div>
-            <div className="flex items-center gap-1.5 text-xs text-slate-400 mt-2 font-medium">
+            <div className="flex items-center gap-1.5 text-xs text-fg-muted mt-2 font-medium">
               <span>
                 {stats?.deals_won || 0} won / {stats?.deals_lost || 0} lost
               </span>
@@ -318,23 +317,23 @@ export default function DashboardPage() {
           </div>
 
           {/* Avg Deal Size */}
-          <div className="glass-panel p-5 rounded-2xl relative overflow-hidden group hover:border-cyan-500/30 transition-all">
-            <div className="flex items-center justify-between text-slate-400 mb-3">
-              <span className="text-xs font-semibold uppercase tracking-wider">
+          <div className="glass-panel p-5 rounded-xl relative overflow-hidden group hover:border-info/30 transition-all">
+            <div className="flex items-center justify-between text-fg-muted mb-3">
+              <span className="text-xs font-semibold capitalize">
                 Avg Deal Size
               </span>
-              <div className="w-8 h-8 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-xl bg-info/10 text-info flex items-center justify-center">
                 <Briefcase className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-3xl font-extrabold text-white tracking-tight">
+            <div className="text-3xl font-extrabold text-fg tracking-tight">
               $
               {((stats?.avg_deal_size || 0) / 1000).toLocaleString(undefined, {
                 maximumFractionDigits: 1,
               })}
               k
             </div>
-            <div className="flex items-center gap-1.5 text-xs text-cyan-300 mt-2 font-medium">
+            <div className="flex items-center gap-1.5 text-xs text-info mt-2 font-medium">
               <span>{stats?.total_deals || 0} lifetime opportunities</span>
             </div>
           </div>
@@ -343,17 +342,17 @@ export default function DashboardPage() {
         {/* Charts Section: Revenue Area Chart & Pipeline Bar Chart */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Revenue Velocity Chart (2 Columns) */}
-          <div className="lg:col-span-2 glass-panel p-6 rounded-2xl flex flex-col justify-between">
+          <div className="lg:col-span-2 glass-panel p-6 rounded-xl flex flex-col justify-between">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h3 className="text-base font-bold text-white tracking-tight">
+                <h3 className="text-base font-bold text-fg tracking-tight">
                   Revenue Trajectory
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-fg-muted">
                   Monthly closed revenue growth across enterprise accounts
                 </p>
               </div>
-              <span className="text-xs px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-semibold">
+              <span className="text-xs px-2.5 py-1 rounded-lg bg-ok/10 border border-ok/30 text-ok font-semibold">
                 +32% QoQ
               </span>
             </div>
@@ -383,36 +382,36 @@ export default function DashboardPage() {
                       x2="0"
                       y2="1"
                     >
-                      <stop offset="5%" stopColor="#6366f1" stopOpacity={0.4} />
+                      <stop offset="5%" stopColor="var(--accent)" stopOpacity={0.4} />
                       <stop
                         offset="95%"
-                        stopColor="#6366f1"
+                        stopColor="var(--accent)"
                         stopOpacity={0.0}
                       />
                     </linearGradient>
                   </defs>
                   <CartesianGrid
                     strokeDasharray="3 3"
-                    stroke="rgba(255,255,255,0.05)"
+                    stroke="var(--line)"
                   />
                   <XAxis
                     dataKey="month"
-                    stroke="#64748b"
+                    stroke="var(--fg-subtle)"
                     fontSize={11}
                     tickLine={false}
                   />
                   <YAxis
-                    stroke="#64748b"
+                    stroke="var(--fg-subtle)"
                     fontSize={11}
                     tickLine={false}
                     tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`}
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#0f172a",
-                      borderColor: "rgba(255,255,255,0.1)",
+                      backgroundColor: "var(--surface)",
+                      borderColor: "var(--line-strong)",
                       borderRadius: "12px",
-                      color: "#fff",
+                      color: "var(--fg)",
                       fontSize: "12px",
                     }}
                     formatter={(val: any) => [
@@ -423,13 +422,13 @@ export default function DashboardPage() {
                   <Area
                     type="monotone"
                     dataKey="revenue"
-                    stroke="#6366f1"
+                    stroke="var(--accent)"
                     strokeWidth={2.5}
                     fillOpacity={1}
                     fill="url(#revenueGrad)"
                     activeDot={{
                       r: 6,
-                      fill: "#818cf8",
+                      fill: "var(--accent)",
                       stroke: "#fff",
                       strokeWidth: 2,
                     }}
@@ -440,12 +439,12 @@ export default function DashboardPage() {
           </div>
 
           {/* Pipeline by Stage Distribution (1 Column) */}
-          <div className="glass-panel p-6 rounded-2xl flex flex-col justify-between">
+          <div className="glass-panel p-6 rounded-xl flex flex-col justify-between">
             <div className="mb-4">
-              <h3 className="text-base font-bold text-white tracking-tight">
+              <h3 className="text-base font-bold text-fg tracking-tight">
                 Pipeline Stages
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-fg-muted">
                 Capital distribution across active deal lifecycle
               </p>
             </div>
@@ -461,16 +460,16 @@ export default function DashboardPage() {
                 return (
                   <div key={idx} className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="text-slate-300 font-medium">
-                        {stage.stage}
+                      <span className="text-fg-muted font-medium capitalize">
+                        {stage.stage.replace(/_/g, " ")}
                       </span>
-                      <span className="text-white font-semibold">
+                      <span className="text-fg font-semibold">
                         ${(stage.value / 1000).toFixed(0)}k ({stage.count})
                       </span>
                     </div>
-                    <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                    <div className="w-full h-2 rounded-full bg-surface-2 overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400 transition-all duration-500"
+                        className="h-full rounded-full bg-accent hover:bg-accent-hover transition-all duration-500"
                         style={{ width: `${percent}%` }}
                       />
                     </div>
@@ -479,9 +478,9 @@ export default function DashboardPage() {
               })}
             </div>
 
-            <div className="mt-4 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
+            <div className="mt-4 pt-4 border-t border-line flex items-center justify-between text-xs text-fg-muted">
               <span>Total Pipeline Volume:</span>
-              <span className="text-white font-bold">
+              <span className="text-fg font-bold">
                 ${((stats?.pipeline_value || 0) / 1000).toFixed(0)}k
               </span>
             </div>
@@ -491,19 +490,19 @@ export default function DashboardPage() {
         {/* AI Quick Launcher & Top Opportunities */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Top Opportunities Table (2 Columns) */}
-          <div className="lg:col-span-2 glass-panel p-6 rounded-2xl">
+          <div className="lg:col-span-2 glass-panel p-6 rounded-xl">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h3 className="text-base font-bold text-white tracking-tight">
+                <h3 className="text-base font-bold text-fg tracking-tight">
                   High-Impact Opportunities
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-fg-muted">
                   Deals augmented with transparent AI win probability
                 </p>
               </div>
               <a
                 href="/deals"
-                className="text-xs text-indigo-400 hover:text-indigo-300 flex items-center gap-1 font-semibold"
+                className="text-xs text-accent hover:text-accent flex items-center gap-1 font-semibold"
               >
                 <span>View Full Pipeline</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -513,7 +512,7 @@ export default function DashboardPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-white/10 text-slate-400 uppercase tracking-wider font-semibold">
+                  <tr className="border-b border-line text-fg-muted capitalize font-semibold">
                     <th className="pb-3 pl-2">Deal Title</th>
                     <th className="pb-3">Company</th>
                     <th className="pb-3">Value</th>
@@ -521,35 +520,35 @@ export default function DashboardPage() {
                     <th className="pb-3">AI Win %</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-line">
                   {(stats?.top_deals || []).map((deal) => (
                     <tr
                       key={deal.id}
-                      className="hover:bg-white/[0.02] transition-colors group"
+                      className="hover:bg-surface-2 transition-colors group"
                     >
-                      <td className="py-3.5 pl-2 font-medium text-white group-hover:text-indigo-300 transition-colors">
+                      <td className="py-3.5 pl-2 font-medium text-fg group-hover:text-accent transition-colors">
                         {deal.title}
                       </td>
-                      <td className="py-3.5 text-slate-400 flex items-center gap-1.5">
-                        <Building className="w-3.5 h-3.5 text-slate-400" />
+                      <td className="py-3.5 text-fg-muted flex items-center gap-1.5">
+                        <Building className="w-3.5 h-3.5 text-fg-muted" />
                         {deal.company}
                       </td>
-                      <td className="py-3.5 font-bold text-white">
+                      <td className="py-3.5 font-bold text-fg">
                         ${Number(deal.value).toLocaleString()}
                       </td>
                       <td className="py-3.5">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-slate-800 text-slate-300 border border-white/10">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold capitalize bg-surface-2 text-fg-muted border border-line">
                           {deal.stage}
                         </span>
                       </td>
                       <td className="py-3.5">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-cyan-400">
+                          <span className="font-bold text-info">
                             {deal.ai_win_probability
                               ? `${Math.round(deal.ai_win_probability * 100)}%`
                               : `${deal.probability}%`}
                           </span>
-                          <span className="text-[10px] text-slate-400">
+                          <span className="text-[10px] text-fg-muted">
                             (calc)
                           </span>
                         </div>
@@ -562,18 +561,18 @@ export default function DashboardPage() {
           </div>
 
           {/* Quick AI Agent Action Launcher (1 Column) */}
-          <div className="glass-panel p-6 rounded-2xl flex flex-col justify-between border-cyan-500/20 bg-gradient-to-b from-slate-900/90 to-[#0c1222]">
+          <div className="glass-panel p-6 rounded-xl flex flex-col justify-between border-info/30 bg-surface-2">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4 text-cyan-400" />
+                <span className="text-xs font-bold capitalize text-info flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 text-info" />
                   Instant Agent Execution
                 </span>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-info/10 text-info border border-info/30">
                   Live Engine
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mb-4">
+              <p className="text-xs text-fg-muted mb-4">
                 Execute non-deterministic workflows with instant confidence,
                 cost, and rationale telemetry.
               </p>
@@ -588,22 +587,22 @@ export default function DashboardPage() {
                       company: "HyperScale Corp",
                     })
                   }
-                  className="w-full flex items-center justify-between p-3 rounded-xl bg-slate-800/60 hover:bg-indigo-600/20 border border-white/10 hover:border-indigo-500/40 text-left transition-all group disabled:opacity-50 cursor-pointer"
+                  className="w-full flex items-center justify-between p-3 rounded-xl bg-surface-2 hover:bg-accent/10 border border-line hover:border-accent/30 text-left transition-all group disabled:opacity-50 cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <div className="w-7 h-7 rounded-lg bg-accent/10 text-accent flex items-center justify-center group-hover:scale-105 transition-transform">
                       <Zap className="w-3.5 h-3.5" />
                     </div>
                     <div>
-                      <div className="text-xs font-semibold text-white">
+                      <div className="text-xs font-semibold text-fg">
                         Score Inbound Lead
                       </div>
-                      <div className="text-[10px] text-slate-400">
+                      <div className="text-[10px] text-fg-muted">
                         Est. cost: ~$0.002 • ~250ms
                       </div>
                     </div>
                   </div>
-                  <PlayCircle className="w-4 h-4 text-slate-400 group-hover:text-indigo-400 transition-colors" />
+                  <PlayCircle className="w-4 h-4 text-fg-muted group-hover:text-accent transition-colors" />
                 </button>
 
                 <button
@@ -613,22 +612,22 @@ export default function DashboardPage() {
                       segment: "enterprise_q4",
                     })
                   }
-                  className="w-full flex items-center justify-between p-3 rounded-xl bg-slate-800/60 hover:bg-cyan-600/20 border border-white/10 hover:border-cyan-500/40 text-left transition-all group disabled:opacity-50 cursor-pointer"
+                  className="w-full flex items-center justify-between p-3 rounded-xl bg-surface-2 hover:bg-info/10 border border-line hover:border-info/30 text-left transition-all group disabled:opacity-50 cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <div className="w-7 h-7 rounded-lg bg-info/10 text-info flex items-center justify-center group-hover:scale-105 transition-transform">
                       <Sparkles className="w-3.5 h-3.5" />
                     </div>
                     <div>
-                      <div className="text-xs font-semibold text-white">
+                      <div className="text-xs font-semibold text-fg">
                         Predict Churn Risk
                       </div>
-                      <div className="text-[10px] text-slate-400">
+                      <div className="text-[10px] text-fg-muted">
                         Est. cost: ~$0.025 • ~800ms
                       </div>
                     </div>
                   </div>
-                  <PlayCircle className="w-4 h-4 text-slate-400 group-hover:text-cyan-400 transition-colors" />
+                  <PlayCircle className="w-4 h-4 text-fg-muted group-hover:text-info transition-colors" />
                 </button>
 
                 <button
@@ -639,54 +638,54 @@ export default function DashboardPage() {
                       tone: "executive",
                     })
                   }
-                  className="w-full flex items-center justify-between p-3 rounded-xl bg-slate-800/60 hover:bg-purple-600/20 border border-white/10 hover:border-purple-500/40 text-left transition-all group disabled:opacity-50 cursor-pointer"
+                  className="w-full flex items-center justify-between p-3 rounded-xl bg-surface-2 hover:bg-accent/10 border border-line hover:border-accent/30 text-left transition-all group disabled:opacity-50 cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <div className="w-7 h-7 rounded-lg bg-accent/10 text-accent flex items-center justify-center group-hover:scale-105 transition-transform">
                       <Award className="w-3.5 h-3.5" />
                     </div>
                     <div>
-                      <div className="text-xs font-semibold text-white">
+                      <div className="text-xs font-semibold text-fg">
                         Draft Follow-Up Email
                       </div>
-                      <div className="text-[10px] text-slate-400">
+                      <div className="text-[10px] text-fg-muted">
                         Est. cost: ~$0.008 • ~1200ms
                       </div>
                     </div>
                   </div>
-                  <PlayCircle className="w-4 h-4 text-slate-400 group-hover:text-purple-400 transition-colors" />
+                  <PlayCircle className="w-4 h-4 text-fg-muted group-hover:text-accent transition-colors" />
                 </button>
               </div>
 
               {/* Execution Feedback */}
               {runningAgent && (
-                <div className="mt-4 p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center gap-2.5 text-xs text-indigo-300 animate-pulse">
-                  <RefreshCw className="w-4 h-4 animate-spin text-cyan-400" />
+                <div className="mt-4 p-3 rounded-xl bg-accent/10 border border-accent/30 flex items-center gap-2.5 text-xs text-accent animate-pulse">
+                  <RefreshCw className="w-4 h-4 animate-spin text-info" />
                   <span>
                     Agent orchestrating task:{" "}
-                    <strong className="text-white">{runningAgent}</strong>...
+                    <strong className="text-fg">{runningAgent}</strong>...
                   </span>
                 </div>
               )}
 
               {agentResult && !runningAgent && (
-                <div className="mt-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs space-y-2">
-                  <div className="flex items-center justify-between font-semibold text-emerald-400">
+                <div className="mt-4 p-3 rounded-xl bg-ok/10 border border-ok/30 text-xs space-y-2">
+                  <div className="flex items-center justify-between font-semibold text-ok">
                     <span className="flex items-center gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       Task Executed
                     </span>
-                    <span className="text-[10px] text-slate-400 font-normal">
+                    <span className="text-[10px] text-fg-muted font-normal">
                       {agentResult.latency_ms}ms • $
                       {(agentResult.actual_cost || 0.002).toFixed(4)}
                     </span>
                   </div>
-                  <div className="text-white font-medium">
+                  <div className="text-fg font-medium">
                     {agentResult.output_data?.recommendation ||
                       agentResult.output_data?.subject ||
                       "Risk signals analyzed successfully."}
                   </div>
-                  <div className="text-[10px] text-slate-400 flex items-center justify-between">
+                  <div className="text-[10px] text-fg-muted flex items-center justify-between">
                     <span>
                       Confidence:{" "}
                       <strong>
@@ -698,7 +697,7 @@ export default function DashboardPage() {
                     </span>
                     <a
                       href="/ai-agents"
-                      className="text-cyan-400 hover:underline"
+                      className="text-info hover:underline"
                     >
                       Full Log &rarr;
                     </a>
@@ -707,10 +706,10 @@ export default function DashboardPage() {
               )}
             </div>
 
-            <div className="mt-6 pt-3 border-t border-white/10 text-center">
+            <div className="mt-6 pt-3 border-t border-line text-center">
               <a
                 href="/ai-agents"
-                className="text-xs text-slate-300 hover:text-white font-medium flex items-center justify-center gap-1"
+                className="text-xs text-fg-muted hover:text-fg font-medium flex items-center justify-center gap-1"
               >
                 <span>Explore all 6 autonomous agents</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -720,21 +719,21 @@ export default function DashboardPage() {
         </div>
 
         {/* Recent Activity Timeline */}
-        <div className="glass-panel p-6 rounded-2xl">
+        <div className="glass-panel p-6 rounded-xl">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-base font-bold text-white tracking-tight">
+              <h3 className="text-base font-bold text-fg tracking-tight">
                 Activity Stream
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-fg-muted">
                 Live audit trail of user activities and autonomous agent
                 decisions
               </p>
             </div>
-            <span className="text-xs text-slate-400">Auto-synced</span>
+            <span className="text-xs text-fg-muted">Auto-synced</span>
           </div>
 
-          <div className="divide-y divide-white/5">
+          <div className="divide-y divide-line">
             {(stats?.recent_activities || []).map((act) => (
               <div
                 key={act.id}
@@ -744,10 +743,10 @@ export default function DashboardPage() {
                   <div
                     className={`w-8 h-8 rounded-xl flex items-center justify-center ${
                       act.type === "ai_task"
-                        ? "bg-cyan-500/10 text-cyan-400"
+                        ? "bg-info/10 text-info"
                         : act.type === "meeting"
-                          ? "bg-indigo-500/10 text-indigo-400"
-                          : "bg-emerald-500/10 text-emerald-400"
+                          ? "bg-accent/10 text-accent"
+                          : "bg-ok/10 text-ok"
                     }`}
                   >
                     {act.type === "ai_task" ? (
@@ -757,13 +756,13 @@ export default function DashboardPage() {
                     )}
                   </div>
                   <div>
-                    <div className="text-white font-medium">{act.subject}</div>
-                    <div className="text-[11px] text-slate-400">
+                    <div className="text-fg font-medium">{act.subject}</div>
+                    <div className="text-[11px] text-fg-muted">
                       {act.contact || "System"}
                     </div>
                   </div>
                 </div>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] text-fg-muted">
                   {act.created_at}
                 </span>
               </div>
@@ -780,18 +779,18 @@ export default function DashboardPage() {
           }}
           className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
         >
-          <div className="glass-dropdown w-full max-w-md p-6 rounded-2xl border border-white/20 animate-in fade-in zoom-in-95 duration-200 my-auto">
-            <h3 className="text-lg font-bold text-white mb-1">
+          <div className="glass-dropdown w-full max-w-md p-6 rounded-xl border border-line animate-in fade-in zoom-in-95 duration-200 my-auto">
+            <h3 className="text-lg font-bold text-fg mb-1">
               Create New Opportunity
             </h3>
-            <p className="text-xs text-slate-400 mb-4">
+            <p className="text-xs text-fg-muted mb-4">
               Add a new deal to the pipeline with automatic AI win probability
               tracking.
             </p>
 
             <form onSubmit={handleCreateDeal} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-fg-muted mb-1">
                   Deal Title
                 </label>
                 <input
@@ -802,13 +801,13 @@ export default function DashboardPage() {
                   onChange={(e) =>
                     setDealForm({ ...dealForm, title: e.target.value })
                   }
-                  className="w-full h-10 px-3 rounded-xl bg-slate-900 border border-white/10 text-sm text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full h-10 px-3 rounded-xl bg-surface border border-line text-sm text-fg focus:outline-none focus:border-accent"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-fg-muted mb-1">
                     Value (USD)
                   </label>
                   <input
@@ -822,11 +821,11 @@ export default function DashboardPage() {
                         value: Number(e.target.value),
                       })
                     }
-                    className="w-full h-10 px-3 rounded-xl bg-slate-900 border border-white/10 text-sm text-white focus:outline-none focus:border-indigo-500"
+                    className="w-full h-10 px-3 rounded-xl bg-surface border border-line text-sm text-fg focus:outline-none focus:border-accent"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">
+                  <label className="block text-xs font-medium text-fg-muted mb-1">
                     Probability (%)
                   </label>
                   <input
@@ -841,13 +840,13 @@ export default function DashboardPage() {
                         probability: Number(e.target.value),
                       })
                     }
-                    className="w-full h-10 px-3 rounded-xl bg-slate-900 border border-white/10 text-sm text-white focus:outline-none focus:border-indigo-500"
+                    className="w-full h-10 px-3 rounded-xl bg-surface border border-line text-sm text-fg focus:outline-none focus:border-accent"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-fg-muted mb-1">
                   Company
                 </label>
                 <input
@@ -858,12 +857,12 @@ export default function DashboardPage() {
                   onChange={(e) =>
                     setDealForm({ ...dealForm, company: e.target.value })
                   }
-                  className="w-full h-10 px-3 rounded-xl bg-slate-900 border border-white/10 text-sm text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full h-10 px-3 rounded-xl bg-surface border border-line text-sm text-fg focus:outline-none focus:border-accent"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">
+                <label className="block text-xs font-medium text-fg-muted mb-1">
                   Stage
                 </label>
                 <select
@@ -871,7 +870,7 @@ export default function DashboardPage() {
                   onChange={(e) =>
                     setDealForm({ ...dealForm, stage: e.target.value })
                   }
-                  className="w-full h-10 px-3 rounded-xl bg-slate-900 border border-white/10 text-sm text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full h-10 px-3 rounded-xl bg-surface border border-line text-sm text-fg focus:outline-none focus:border-accent"
                 >
                   <option value="prospecting">Prospecting</option>
                   <option value="qualification">Qualification</option>
@@ -881,17 +880,17 @@ export default function DashboardPage() {
                 </select>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-white/10">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-line">
                 <button
                   type="button"
                   onClick={() => setShowNewDealModal(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-white/5 cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-medium text-fg-muted hover:text-fg hover:bg-surface-2 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/30 cursor-pointer"
+                  className="px-5 py-2 rounded-xl text-xs font-semibold bg-accent hover:bg-accent-hover text-accent-fg shadow-lg cursor-pointer"
                 >
                   Create Deal
                 </button>

@@ -143,37 +143,37 @@ export default function GoogleAuthModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
       {/* Dialog Surface */}
       <div
-        className="glass-panel w-full max-w-[420px] rounded-3xl border border-white/15 bg-[#0d1322]/95 p-6 shadow-2xl relative overflow-hidden text-slate-200"
+        className="glass-panel w-full max-w-[420px] rounded-xl border border-line bg-surface p-6 shadow-[var(--shadow-pop)] relative overflow-hidden text-fg"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Ambient Top Glow */}
-        <div className="absolute -top-24 -left-20 w-52 h-52 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -right-20 w-52 h-52 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -left-20 w-52 h-52 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -right-20 w-52 h-52 bg-info/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-1.5 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+          className="absolute top-5 right-5 p-1.5 rounded-full text-fg-muted hover:text-fg hover:bg-surface-2 transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Google SSO Header */}
-        <div className="flex flex-col items-center text-center pt-2 pb-5 border-b border-white/10">
-          <div className="w-12 h-12 rounded-2xl bg-white shadow-lg flex items-center justify-center mb-3">
+        <div className="flex flex-col items-center text-center pt-2 pb-5 border-b border-line">
+          <div className="w-12 h-12 rounded-xl bg-surface shadow-lg flex items-center justify-center mb-3">
             <GoogleIcon className="w-7 h-7" />
           </div>
-          <h3 className="text-base font-bold text-white tracking-tight">
+          <h3 className="text-base font-bold text-fg tracking-tight">
             Sign in with Google SSO
           </h3>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-fg-muted mt-1">
             Choose an account to continue to{" "}
-            <span className="text-white font-medium">NeuronForce</span>
+            <span className="text-fg font-medium">NeuronForce</span>
           </p>
         </div>
 
         {errorMessage && (
-          <div className="my-3 p-2.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs">
+          <div className="my-3 p-2.5 rounded-xl bg-crit/10 border border-crit/30 text-crit text-xs">
             {errorMessage}
           </div>
         )}
@@ -189,24 +189,24 @@ export default function GoogleAuthModal({
                 type="button"
                 disabled={isSubmitting}
                 onClick={() => handleSelectGoogleProfile(profile)}
-                className="w-full flex items-center justify-between p-3 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] hover:border-indigo-400/40 text-left transition-all group cursor-pointer active:scale-[0.99] disabled:opacity-50"
+                className="w-full flex items-center justify-between p-3 rounded-xl border border-line bg-surface-2 hover:bg-surface-2 hover:border-accent/30 text-left transition-all group cursor-pointer active:scale-[0.99] disabled:opacity-50"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="relative">
                     <img
                       src={profile.avatar}
                       alt={profile.full_name}
-                      className="w-9 h-9 rounded-full bg-slate-800 border border-white/20 shrink-0 object-cover"
+                      className="w-9 h-9 rounded-full bg-surface-2 border border-line shrink-0 object-cover"
                     />
-                    <div className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-white rounded-full flex items-center justify-center shadow-xs">
+                    <div className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-surface rounded-full flex items-center justify-center shadow-xs">
                       <GoogleIcon className="w-2.5 h-2.5" />
                     </div>
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-white group-hover:text-indigo-200 truncate">
+                    <p className="text-xs font-semibold text-fg group-hover:text-accent truncate">
                       {profile.full_name}
                     </p>
-                    <p className="text-[11px] text-slate-400 truncate">
+                    <p className="text-[11px] text-fg-muted truncate">
                       {profile.email}
                     </p>
                   </div>
@@ -214,9 +214,9 @@ export default function GoogleAuthModal({
 
                 <div className="flex items-center gap-1.5 shrink-0 pl-2">
                   {isThisLoading ? (
-                    <Loader2 className="w-4 h-4 text-indigo-400 animate-spin" />
+                    <Loader2 className="w-4 h-4 text-accent animate-spin" />
                   ) : (
-                    <span className="text-[10px] font-semibold text-slate-400 px-2 py-0.5 rounded-md bg-white/5 border border-white/5 group-hover:bg-indigo-500/20 group-hover:text-indigo-200 group-hover:border-indigo-500/30 transition-colors">
+                    <span className="text-[10px] font-semibold text-fg-muted px-2 py-0.5 rounded-md bg-surface-2 border border-line group-hover:bg-accent/10 group-hover:text-accent group-hover:border-accent/30 transition-colors">
                       {profile.roleLabel}
                     </span>
                   )}
@@ -231,9 +231,9 @@ export default function GoogleAuthModal({
               type="button"
               disabled={isSubmitting}
               onClick={() => setShowCustomInput(true)}
-              className="w-full flex items-center gap-3 p-3 rounded-2xl border border-dashed border-white/15 hover:border-indigo-400/50 hover:bg-white/[0.04] text-left transition-all text-slate-300 hover:text-white cursor-pointer"
+              className="w-full flex items-center gap-3 p-3 rounded-xl border border-dashed border-line hover:border-accent/30 hover:bg-surface-2 text-left transition-all text-fg-muted hover:text-fg cursor-pointer"
             >
-              <div className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-400">
+              <div className="w-9 h-9 rounded-full bg-surface-2 border border-line flex items-center justify-center text-fg-muted">
                 <UserPlus className="w-4 h-4" />
               </div>
               <span className="text-xs font-medium">
@@ -253,14 +253,14 @@ export default function GoogleAuthModal({
                   placeholder="Enter your Google email (e.g. user@gmail.com)"
                   value={customEmail}
                   onChange={(e) => setCustomEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-xs placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-2 border border-line text-fg text-xs placeholder:text-fg-subtle focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/40"
                 />
               </div>
               <div className="flex gap-2">
                 <button
                   type="submit"
                   disabled={isSubmitting || !customEmail}
-                  className="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="flex-1 py-2 px-3 rounded-xl bg-accent hover:bg-accent-hover text-accent-fg text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -274,7 +274,7 @@ export default function GoogleAuthModal({
                 <button
                   type="button"
                   onClick={() => setShowCustomInput(false)}
-                  className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs cursor-pointer"
+                  className="px-3 py-2 rounded-xl bg-surface-2 hover:bg-surface-2 text-fg-muted text-xs cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -288,7 +288,7 @@ export default function GoogleAuthModal({
           <button
             type="button"
             onClick={handleLiveGoogleSSORedirect}
-            className="w-full py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-slate-400 hover:text-white flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+            className="w-full py-2 px-3 rounded-xl bg-surface-2 hover:bg-surface-2 border border-line text-[11px] text-fg-muted hover:text-fg flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             <span>Launch Google OAuth Authorization Flow</span>
@@ -296,7 +296,7 @@ export default function GoogleAuthModal({
         </div>
 
         {/* Google SSO Consent & Privacy Notice */}
-        <div className="mt-4 pt-3 border-t border-white/10 text-[10px] text-slate-500 leading-relaxed text-center">
+        <div className="mt-4 pt-3 border-t border-line text-[10px] text-fg-subtle leading-relaxed text-center">
           To continue, Google will share your verified name, email address,
           language preference, and profile picture with NeuronForce.
         </div>

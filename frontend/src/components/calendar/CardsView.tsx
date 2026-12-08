@@ -25,14 +25,14 @@ export default function CardsView({
 }: CardsViewProps) {
   if (events.length === 0) {
     return (
-      <div className="glass-panel p-16 rounded-3xl text-center border border-white/10 space-y-3">
-        <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center mx-auto">
+      <div className="glass-panel p-16 rounded-xl text-center border border-line space-y-3">
+        <div className="w-12 h-12 rounded-xl bg-accent/10 border border-accent/30 text-accent flex items-center justify-center mx-auto">
           <Calendar className="w-6 h-6" />
         </div>
-        <h3 className="text-base font-bold text-white">
+        <h3 className="text-base font-bold text-fg">
           No Scheduled Engagements
         </h3>
-        <p className="text-xs text-slate-400 max-w-sm mx-auto">
+        <p className="text-xs text-fg-muted max-w-sm mx-auto">
           Click "+ Schedule" in the top toolbar to organize a client meeting,
           demo, or follow-up.
         </p>
@@ -88,7 +88,7 @@ export default function CardsView({
           <div
             key={evt.id}
             onClick={() => onSelectEvent(evt)}
-            className="glass-panel p-6 rounded-2xl border border-white/10 flex flex-col justify-between hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/10 transition-all duration-200 group cursor-pointer relative overflow-hidden"
+            className="glass-panel p-6 rounded-xl border border-line flex flex-col justify-between hover:border-accent/30 hover:shadow-xl transition-all duration-200 group cursor-pointer relative overflow-hidden"
             style={{
               borderLeft: `4px solid ${color}`,
             }}
@@ -98,7 +98,7 @@ export default function CardsView({
               <div className="flex items-center justify-between gap-2 mb-3">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span
-                    className="text-[10px] uppercase font-extrabold px-2.5 py-0.5 rounded-full border tracking-wider"
+                    className="text-[10px] capitalize font-extrabold px-2.5 py-0.5 rounded-full border"
                     style={{
                       borderColor: `${color}60`,
                       color: color,
@@ -108,7 +108,7 @@ export default function CardsView({
                     {evt.event_type.replace("_", " ")}
                   </span>
 
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-300">
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-surface-2 border border-line text-fg-muted">
                     {durationStr}
                   </span>
                 </div>
@@ -122,7 +122,7 @@ export default function CardsView({
                       }
                     }}
                     title="Delete meeting"
-                    className="text-slate-500 hover:text-rose-400 p-1.5 rounded-lg hover:bg-rose-500/10 transition-colors cursor-pointer"
+                    className="text-fg-subtle hover:text-crit p-1.5 rounded-lg hover:bg-crit/10 transition-colors cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -130,28 +130,28 @@ export default function CardsView({
               </div>
 
               {/* Title: Full sizing, no awkward trimming */}
-              <h4 className="text-base font-bold text-white group-hover:text-indigo-300 transition-colors mb-2 break-words leading-snug">
+              <h4 className="text-base font-bold text-fg group-hover:text-accent transition-colors mb-2 break-words leading-snug">
                 {evt.title}
               </h4>
 
               {/* Description: Generous multi-line preview */}
               {evt.description && (
-                <p className="text-xs text-slate-300 leading-relaxed mb-4 line-clamp-3">
+                <p className="text-xs text-fg-muted leading-relaxed mb-4 line-clamp-3">
                   {evt.description}
                 </p>
               )}
             </div>
 
             {/* Bottom Section: Date, Time, Location & Full Attendees */}
-            <div className="space-y-3 pt-4 border-t border-white/10 text-xs">
+            <div className="space-y-3 pt-4 border-t border-line text-xs">
               {/* Date & Time Range */}
-              <div className="flex items-center gap-2.5 text-xs text-slate-200">
-                <div className="w-6 h-6 rounded-lg bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center shrink-0 text-indigo-400">
+              <div className="flex items-center gap-2.5 text-xs text-fg">
+                <div className="w-6 h-6 rounded-lg bg-accent/10 border border-accent/30 flex items-center justify-center shrink-0 text-accent">
                   <Clock className="w-3.5 h-3.5" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="font-semibold text-white">{dateStr}</span>
-                  <span className="text-[11px] text-slate-400">
+                  <span className="font-semibold text-fg">{dateStr}</span>
+                  <span className="text-[11px] text-fg-muted">
                     {startTimeStr} – {endTimeStr}
                   </span>
                 </div>
@@ -159,15 +159,15 @@ export default function CardsView({
 
               {/* Location */}
               {evt.location && (
-                <div className="flex items-center gap-2.5 text-xs text-slate-300">
-                  <div className="w-6 h-6 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center shrink-0 text-cyan-400">
+                <div className="flex items-center gap-2.5 text-xs text-fg-muted">
+                  <div className="w-6 h-6 rounded-lg bg-info/10 border border-info/30 flex items-center justify-center shrink-0 text-info">
                     {isVideoMeeting ? (
                       <Video className="w-3.5 h-3.5" />
                     ) : (
                       <MapPin className="w-3.5 h-3.5" />
                     )}
                   </div>
-                  <span className="break-words font-medium text-slate-300">
+                  <span className="break-words font-medium text-fg-muted">
                     {evt.location}
                   </span>
                 </div>
@@ -176,8 +176,8 @@ export default function CardsView({
               {/* Attendees: Full width chips, no 130px truncation */}
               {evt.attendees && evt.attendees.length > 0 && (
                 <div className="pt-1">
-                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400 mb-1.5">
-                    <Users className="w-3 h-3 text-indigo-400" />
+                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-fg-muted mb-1.5">
+                    <Users className="w-3 h-3 text-accent" />
                     <span>Participants ({evt.attendees.length}):</span>
                   </div>
 
@@ -185,7 +185,7 @@ export default function CardsView({
                     {evt.attendees.map((att, idx) => (
                       <span
                         key={idx}
-                        className="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700/90 text-slate-200 border border-white/10 font-medium transition-colors"
+                        className="text-[11px] px-2.5 py-1 rounded-lg bg-surface-2 hover:bg-surface-2 text-fg border border-line font-medium transition-colors"
                       >
                         {att}
                       </span>
@@ -195,7 +195,7 @@ export default function CardsView({
               )}
 
               {/* View Details Click affordance */}
-              <div className="pt-2 flex items-center justify-end text-[11px] font-medium text-indigo-400 group-hover:text-cyan-300 transition-colors">
+              <div className="pt-2 flex items-center justify-end text-[11px] font-medium text-accent group-hover:text-info transition-colors">
                 <span>View engagement details</span>
                 <ArrowUpRight className="w-3.5 h-3.5 ml-0.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </div>

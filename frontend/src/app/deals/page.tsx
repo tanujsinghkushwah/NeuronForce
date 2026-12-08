@@ -32,38 +32,38 @@ const STAGES: StageConfig[] = [
   {
     key: "prospecting",
     label: "Prospecting",
-    color: "border-blue-500/30 bg-blue-500/5",
-    dotColor: "bg-blue-400",
+    color: "border-info/30 bg-info/10",
+    dotColor: "bg-info",
   },
   {
     key: "qualification",
     label: "Qualification",
-    color: "border-indigo-500/30 bg-indigo-500/5",
-    dotColor: "bg-indigo-400",
+    color: "border-accent/30 bg-accent/10",
+    dotColor: "bg-accent",
   },
   {
     key: "proposal",
     label: "Proposal",
-    color: "border-purple-500/30 bg-purple-500/5",
-    dotColor: "bg-purple-400",
+    color: "border-accent/30 bg-accent/10",
+    dotColor: "bg-accent",
   },
   {
     key: "negotiation",
     label: "Negotiation",
-    color: "border-amber-500/30 bg-amber-500/5",
-    dotColor: "bg-amber-400",
+    color: "border-warn/30 bg-warn/10",
+    dotColor: "bg-warn",
   },
   {
     key: "closed_won",
     label: "Closed Won",
-    color: "border-emerald-500/30 bg-emerald-500/5",
-    dotColor: "bg-emerald-400",
+    color: "border-ok/30 bg-ok/10",
+    dotColor: "bg-ok",
   },
   {
     key: "closed_lost",
     label: "Closed Lost",
-    color: "border-rose-500/30 bg-rose-500/5",
-    dotColor: "bg-rose-400",
+    color: "border-crit/30 bg-crit/10",
+    dotColor: "bg-crit",
   },
 ];
 
@@ -341,48 +341,48 @@ export default function DealsPage() {
   return (
     <div className="flex-1 flex flex-col pb-12">
       <Header
-        title="Interactive Pipeline &amp; Kanban"
-        subtitle="Manage deal velocity, stage progression, and AI win probabilities"
+        title="Deals"
+        subtitle="Drag deals between stages and watch win probability"
         onActionClick={() => setShowCreateModal(true)}
       />
 
       <div className="p-6 md:p-8 space-y-6 max-w-[1600px] mx-auto w-full">
         {/* Pipeline Summary Metrics Banner */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="glass-panel p-4 rounded-xl flex items-center justify-between border-indigo-500/20">
+          <div className="glass-panel p-4 rounded-xl flex items-center justify-between border-accent/30">
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <span className="text-[11px] font-semibold capitalize text-fg-muted">
                 Total Pipeline Value
               </span>
-              <div className="text-2xl font-extrabold text-white mt-0.5">
+              <div className="text-2xl font-extrabold text-fg mt-0.5">
                 ${((pipeline?.total_value || 0) / 1000).toLocaleString()}k
               </div>
             </div>
-            <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-accent/10 text-accent flex items-center justify-center font-bold">
               <DollarSign className="w-5 h-5" />
             </div>
           </div>
 
-          <div className="glass-panel p-4 rounded-xl flex items-center justify-between border-cyan-500/20">
+          <div className="glass-panel p-4 rounded-xl flex items-center justify-between border-info/30">
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-cyan-400">
+              <span className="text-[11px] font-semibold capitalize text-info">
                 Weighted Forecast Value
               </span>
-              <div className="text-2xl font-extrabold text-white mt-0.5">
+              <div className="text-2xl font-extrabold text-fg mt-0.5">
                 ${((pipeline?.weighted_value || 0) / 1000).toLocaleString()}k
               </div>
             </div>
-            <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-info/10 text-info flex items-center justify-center font-bold">
               <TrendingUp className="w-5 h-5" />
             </div>
           </div>
 
-          <div className="glass-panel p-4 rounded-xl flex items-center justify-between border-emerald-500/20">
+          <div className="glass-panel p-4 rounded-xl flex items-center justify-between border-ok/30">
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <span className="text-[11px] font-semibold capitalize text-fg-muted">
                 Active Opportunities
               </span>
-              <div className="text-2xl font-extrabold text-white mt-0.5">
+              <div className="text-2xl font-extrabold text-fg mt-0.5">
                 {Object.values(pipeline?.stages || {}).reduce(
                   (acc, list) => acc + list.length,
                   0,
@@ -392,7 +392,7 @@ export default function DealsPage() {
             </div>
             <button
               onClick={() => setShowCreateModal(true)}
-              className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-md flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-accent hover:bg-accent-hover text-accent-fg text-xs font-semibold shadow-md flex items-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>New Deal</span>
@@ -432,33 +432,33 @@ export default function DealsPage() {
                   e.preventDefault();
                   handleDropOnStage(st.key);
                 }}
-                className={`rounded-2xl border transition-all flex flex-col max-h-[800px] ${
+                className={`rounded-xl border transition-all flex flex-col max-h-[800px] ${
                   dragOverStage === st.key && draggedDeal?.fromStage !== st.key
-                    ? "border-indigo-400/80 bg-indigo-950/40 shadow-xl shadow-indigo-500/10 ring-2 ring-indigo-500/40"
-                    : "border-white/10 bg-slate-900/60 backdrop-blur-md"
+                    ? "border-accent/30 bg-accent/10 shadow-xl ring-2 ring-accent/40"
+                    : "border-line bg-surface backdrop-blur-md"
                 }`}
               >
                 {/* Column Header */}
                 <div
-                  className={`p-3.5 border-b border-white/10 rounded-t-2xl flex items-center justify-between ${st.color}`}
+                  className={`p-3.5 border-b border-line rounded-t-2xl flex items-center justify-between ${st.color}`}
                 >
                   <div className="flex items-center gap-2">
                     <span
                       className={`w-2.5 h-2.5 rounded-full ${st.dotColor}`}
                     ></span>
-                    <span className="text-xs font-bold text-white tracking-tight">
+                    <span className="text-xs font-bold text-fg tracking-tight">
                       {st.label}
                     </span>
                   </div>
-                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-semibold border border-white/10">
+                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-surface-2 text-fg-muted font-semibold border border-line">
                     {stageDeals.length}
                   </span>
                 </div>
 
                 {/* Subheader: Stage Value */}
-                <div className="px-3.5 py-2 bg-slate-950/40 text-[11px] text-slate-400 border-b border-white/5 flex items-center justify-between">
+                <div className="px-3.5 py-2 bg-surface text-[11px] text-fg-muted border-b border-line flex items-center justify-between">
                   <span>Stage Total:</span>
-                  <span className="text-white font-semibold">
+                  <span className="text-fg font-semibold">
                     ${(stageTotal / 1000).toFixed(0)}k
                   </span>
                 </div>
@@ -467,13 +467,13 @@ export default function DealsPage() {
                 <div className="p-3 space-y-3 overflow-y-auto flex-1 min-h-[300px]">
                   {dragOverStage === st.key &&
                     draggedDeal?.fromStage !== st.key && (
-                      <div className="p-3.5 rounded-xl border-2 border-dashed border-indigo-400/60 bg-indigo-500/15 text-center text-xs text-indigo-300 font-semibold animate-pulse">
+                      <div className="p-3.5 rounded-xl border-2 border-dashed border-accent/30 bg-accent/10 text-center text-xs text-accent font-semibold animate-pulse">
                         Drop here to move to {st.label}
                       </div>
                     )}
 
                   {stageDeals.length === 0 ? (
-                    <div className="py-12 text-center text-xs text-slate-400 border border-dashed border-white/10 rounded-xl">
+                    <div className="py-12 text-center text-xs text-fg-muted border border-dashed border-line rounded-xl">
                       No deals in {st.label.toLowerCase()}
                     </div>
                   ) : (
@@ -495,40 +495,40 @@ export default function DealsPage() {
                             setDraggedDeal(null);
                             setDragOverStage(null);
                           }}
-                          className={`glass-panel-interactive p-3.5 rounded-xl border border-white/10 space-y-2.5 group cursor-grab active:cursor-grabbing transition-all ${
+                          className={`glass-panel-interactive p-3.5 rounded-xl border border-line space-y-2.5 group cursor-grab active:cursor-grabbing transition-all ${
                             isDraggingThis
-                              ? "opacity-40 scale-[0.98] border-indigo-500 ring-2 ring-indigo-500/30"
+                              ? "opacity-40 scale-[0.98] border-accent ring-2 ring-accent/40"
                               : ""
                           }`}
                         >
                           <div className="flex items-start justify-between gap-2">
-                            <h4 className="text-xs font-bold text-white group-hover:text-indigo-300 transition-colors line-clamp-2">
+                            <h4 className="text-xs font-bold text-fg group-hover:text-accent transition-colors line-clamp-2">
                               {deal.title}
                             </h4>
                             <div className="flex items-center gap-1 shrink-0">
                               {deal.priority === "critical" && (
-                                <span className="text-[9px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 font-bold uppercase">
+                                <span className="text-[9px] px-1.5 py-0.5 rounded bg-crit/10 text-crit border border-crit/30 font-bold capitalize">
                                   HOT
                                 </span>
                               )}
-                              <GripVertical className="w-3.5 h-3.5 text-slate-500 group-hover:text-slate-300" />
+                              <GripVertical className="w-3.5 h-3.5 text-fg-subtle group-hover:text-fg-muted" />
                             </div>
                           </div>
 
                           {deal.company && (
-                            <div className="text-[11px] text-slate-400 flex items-center gap-1.5">
-                              <Building className="w-3 h-3 text-slate-400" />
+                            <div className="text-[11px] text-fg-muted flex items-center gap-1.5">
+                              <Building className="w-3 h-3 text-fg-muted" />
                               <span>{deal.company}</span>
                             </div>
                           )}
 
                           <div className="flex items-center justify-between pt-1">
-                            <span className="text-sm font-extrabold text-white">
+                            <span className="text-sm font-extrabold text-fg">
                               ${Number(deal.value).toLocaleString()}
                             </span>
 
-                            <div className="flex items-center gap-1 text-[11px] font-bold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded-md border border-cyan-500/20">
-                              <Sparkles className="w-2.5 h-2.5 text-cyan-400" />
+                            <div className="flex items-center gap-1 text-[11px] font-bold text-info bg-info/10 px-2 py-0.5 rounded-md border border-info/30">
+                              <Sparkles className="w-2.5 h-2.5 text-info" />
                               <span>
                                 {deal.ai_win_probability
                                   ? `${Math.round(deal.ai_win_probability * 100)}%`
@@ -538,9 +538,9 @@ export default function DealsPage() {
                           </div>
 
                           {/* Owner & Drag Info */}
-                          <div className="flex items-center justify-between pt-2 border-t border-white/5 text-[10px] text-slate-400">
+                          <div className="flex items-center justify-between pt-2 border-t border-line text-[10px] text-fg-muted">
                             <span>{deal.owner || "Unassigned"}</span>
-                            <span className="text-[9px] text-slate-500 group-hover:text-indigo-400 transition-colors">
+                            <span className="text-[9px] text-fg-subtle group-hover:text-accent transition-colors">
                               Drag to move
                             </span>
                           </div>
@@ -563,18 +563,18 @@ export default function DealsPage() {
           }}
           className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
         >
-          <div className="glass-dropdown w-full max-w-md p-6 rounded-2xl border border-white/20 animate-in fade-in zoom-in-95 duration-200 my-auto">
-            <h3 className="text-lg font-bold text-white mb-1">
+          <div className="glass-dropdown w-full max-w-md p-6 rounded-xl border border-line animate-in fade-in zoom-in-95 duration-200 my-auto">
+            <h3 className="text-lg font-bold text-fg mb-1">
               Add Opportunity
             </h3>
-            <p className="text-xs text-slate-400 mb-4">
+            <p className="text-xs text-fg-muted mb-4">
               New deals automatically integrate with the AI Win Probability
               engine.
             </p>
 
             <form onSubmit={handleCreateDeal} className="space-y-3.5 text-xs">
               <div>
-                <label className="block font-medium text-slate-300 mb-1">
+                <label className="block font-medium text-fg-muted mb-1">
                   Deal Title
                 </label>
                 <input
@@ -585,13 +585,13 @@ export default function DealsPage() {
                   onChange={(e) =>
                     setNewDeal({ ...newDeal, title: e.target.value })
                   }
-                  className="w-full h-9 px-3 rounded-xl bg-slate-900 border border-white/10 text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full h-9 px-3 rounded-xl bg-surface border border-line text-fg focus:outline-none focus:border-accent"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-medium text-slate-300 mb-1">
+                  <label className="block font-medium text-fg-muted mb-1">
                     Value (USD)
                   </label>
                   <input
@@ -602,11 +602,11 @@ export default function DealsPage() {
                     onChange={(e) =>
                       setNewDeal({ ...newDeal, value: Number(e.target.value) })
                     }
-                    className="w-full h-9 px-3 rounded-xl bg-slate-900 border border-white/10 text-white focus:outline-none focus:border-indigo-500"
+                    className="w-full h-9 px-3 rounded-xl bg-surface border border-line text-fg focus:outline-none focus:border-accent"
                   />
                 </div>
                 <div>
-                  <label className="block font-medium text-slate-300 mb-1">
+                  <label className="block font-medium text-fg-muted mb-1">
                     Company
                   </label>
                   <input
@@ -617,14 +617,14 @@ export default function DealsPage() {
                     onChange={(e) =>
                       setNewDeal({ ...newDeal, company: e.target.value })
                     }
-                    className="w-full h-9 px-3 rounded-xl bg-slate-900 border border-white/10 text-white focus:outline-none focus:border-indigo-500"
+                    className="w-full h-9 px-3 rounded-xl bg-surface border border-line text-fg focus:outline-none focus:border-accent"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-medium text-slate-300 mb-1">
+                  <label className="block font-medium text-fg-muted mb-1">
                     Stage
                   </label>
                   <select
@@ -632,7 +632,7 @@ export default function DealsPage() {
                     onChange={(e) =>
                       setNewDeal({ ...newDeal, stage: e.target.value as any })
                     }
-                    className="w-full h-9 px-3 rounded-xl bg-slate-900 border border-white/10 text-white focus:outline-none focus:border-indigo-500"
+                    className="w-full h-9 px-3 rounded-xl bg-surface border border-line text-fg focus:outline-none focus:border-accent"
                   >
                     <option value="prospecting">Prospecting</option>
                     <option value="qualification">Qualification</option>
@@ -642,7 +642,7 @@ export default function DealsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block font-medium text-slate-300 mb-1">
+                  <label className="block font-medium text-fg-muted mb-1">
                     Owner
                   </label>
                   <input
@@ -651,22 +651,22 @@ export default function DealsPage() {
                     onChange={(e) =>
                       setNewDeal({ ...newDeal, owner: e.target.value })
                     }
-                    className="w-full h-9 px-3 rounded-xl bg-slate-900 border border-white/10 text-white focus:outline-none focus:border-indigo-500"
+                    className="w-full h-9 px-3 rounded-xl bg-surface border border-line text-fg focus:outline-none focus:border-accent"
                   />
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-white/10">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-line">
                 <button
                   type="button"
                   onClick={() => setShowCreateModal(false)}
-                  className="px-4 py-2 rounded-xl text-slate-400 hover:text-white cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-fg-muted hover:text-fg cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/30 cursor-pointer"
+                  className="px-5 py-2 rounded-xl font-semibold bg-accent hover:bg-accent-hover text-accent-fg shadow-lg cursor-pointer"
                 >
                   Save Opportunity
                 </button>

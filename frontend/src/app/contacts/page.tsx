@@ -232,21 +232,21 @@ export default function ContactsPage() {
   const getScoreBadge = (score: number) => {
     if (score >= 80) {
       return (
-        <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1 w-fit">
-          <Sparkles className="w-3 h-3 text-emerald-400" />
+        <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-ok/10 text-ok border border-ok/30 flex items-center gap-1 w-fit">
+          <Sparkles className="w-3 h-3 text-ok" />
           {score}
         </span>
       );
     }
     if (score >= 50) {
       return (
-        <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 flex items-center gap-1 w-fit">
+        <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-warn/10 text-warn border border-warn/30 flex items-center gap-1 w-fit">
           {score}
         </span>
       );
     }
     return (
-      <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-500/15 text-slate-400 border border-slate-500/30 flex items-center gap-1 w-fit">
+      <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-fg-subtle/15 text-fg-muted border border-line flex items-center gap-1 w-fit">
         {score}
       </span>
     );
@@ -254,15 +254,15 @@ export default function ContactsPage() {
 
   const getStatusBadge = (status: LeadStatus) => {
     const colors: Record<LeadStatus, string> = {
-      new: "bg-blue-500/15 text-blue-400 border-blue-500/30",
-      contacted: "bg-purple-500/15 text-purple-400 border-purple-500/30",
-      qualified: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
-      unqualified: "bg-slate-500/15 text-slate-400 border-slate-500/30",
-      converted: "bg-cyan-500/15 text-cyan-400 border-cyan-500/30",
+      new: "bg-info/10 text-info border-info/30",
+      contacted: "bg-accent/10 text-accent border-accent/30",
+      qualified: "bg-ok/10 text-ok border-ok/30",
+      unqualified: "bg-fg-subtle/15 text-fg-muted border-line",
+      converted: "bg-info/10 text-info border-info/30",
     };
     return (
       <span
-        className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider border ${colors[status] || "bg-slate-800 text-slate-300"}`}
+        className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold capitalize border ${colors[status] || "bg-surface-2 text-fg-muted"}`}
       >
         {status}
       </span>
@@ -272,8 +272,8 @@ export default function ContactsPage() {
   return (
     <div className="flex-1 flex flex-col pb-12">
       <Header
-        title="Contact Intelligence &amp; Accounts"
-        subtitle="Manage customer relationships augmented with real-time lead scoring"
+        title="Contacts"
+        subtitle="People and accounts, ranked by lead score"
       />
 
       <div className="p-6 md:p-8 space-y-6 max-w-7xl mx-auto w-full">
@@ -282,18 +282,18 @@ export default function ContactsPage() {
           <div className="flex flex-wrap items-center gap-3 flex-1">
             {/* Search Input */}
             <div className="relative flex-1 min-w-[220px] max-w-md">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-fg-muted" />
               <input
                 type="text"
                 placeholder="Search by name, company, or email..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full h-10 pl-9 pr-4 rounded-xl bg-slate-900 border border-white/10 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 transition-colors"
+                className="w-full h-10 pl-9 pr-4 rounded-xl bg-surface border border-line text-xs text-fg placeholder:text-fg-subtle focus:outline-none focus:border-accent transition-colors"
               />
             </div>
 
             {/* Status Filter Pills */}
-            <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-900 border border-white/10 overflow-x-auto">
+            <div className="flex items-center gap-1.5 p-1 rounded-xl bg-surface border border-line overflow-x-auto">
               {["all", "new", "contacted", "qualified", "converted"].map(
                 (st) => (
                   <button
@@ -301,8 +301,8 @@ export default function ContactsPage() {
                     onClick={() => setStatusFilter(st)}
                     className={`px-3 py-1 rounded-lg text-xs font-semibold capitalize transition-all cursor-pointer ${
                       statusFilter === st
-                        ? "bg-indigo-600 text-white shadow-md"
-                        : "text-slate-400 hover:text-white"
+                        ? "bg-accent text-accent-fg shadow-md"
+                        : "text-fg-muted hover:text-fg"
                     }`}
                   >
                     {st}
@@ -314,7 +314,7 @@ export default function ContactsPage() {
 
           <button
             onClick={() => setShowCreateModal(true)}
-            className="flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-lg shadow-indigo-600/30 transition-all cursor-pointer"
+            className="flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-accent hover:bg-accent-hover text-accent-fg text-xs font-semibold shadow-lg transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Add Contact</span>
@@ -322,11 +322,11 @@ export default function ContactsPage() {
         </div>
 
         {/* Contacts Enterprise Table */}
-        <div className="glass-panel rounded-2xl overflow-hidden border border-white/10">
+        <div className="glass-panel rounded-xl overflow-hidden border border-line">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-white/10 bg-slate-900/60 text-slate-400 uppercase tracking-wider font-semibold">
+                <tr className="border-b border-line bg-surface text-fg-muted capitalize font-semibold">
                   <th className="py-3.5 pl-6">Contact Name</th>
                   <th className="py-3.5">Company &amp; Role</th>
                   <th className="py-3.5">Lead Status</th>
@@ -335,24 +335,24 @@ export default function ContactsPage() {
                   <th className="py-3.5 pr-6 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-line">
                 {contacts.map((contact) => (
                   <tr
                     key={contact.id}
                     onClick={() => setSelectedContact(contact)}
-                    className="hover:bg-white/[0.02] transition-colors cursor-pointer group"
+                    className="hover:bg-surface-2 transition-colors cursor-pointer group"
                   >
                     <td className="py-4 pl-6">
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center font-bold text-white text-xs shadow-md">
+                        <div className="w-9 h-9 rounded-full bg-accent hover:bg-accent-hover flex items-center justify-center font-bold text-accent-fg text-xs shadow-md">
                           {contact.first_name[0]}
                           {contact.last_name[0]}
                         </div>
                         <div>
-                          <div className="font-semibold text-white group-hover:text-indigo-300 transition-colors text-sm">
+                          <div className="font-semibold text-fg group-hover:text-accent transition-colors text-sm">
                             {contact.first_name} {contact.last_name}
                           </div>
-                          <div className="text-slate-400 flex items-center gap-2 mt-0.5">
+                          <div className="text-fg-muted flex items-center gap-2 mt-0.5">
                             <span className="flex items-center gap-1">
                               <Mail className="w-3 h-3" />
                               {contact.email}
@@ -363,10 +363,10 @@ export default function ContactsPage() {
                     </td>
 
                     <td className="py-4">
-                      <div className="font-medium text-white">
+                      <div className="font-medium text-fg">
                         {contact.company || "—"}
                       </div>
-                      <div className="text-slate-400 text-[11px]">
+                      <div className="text-fg-muted text-[11px]">
                         {contact.job_title || "—"}
                       </div>
                     </td>
@@ -384,7 +384,7 @@ export default function ContactsPage() {
                         {(contact.tags || []).map((t, idx) => (
                           <span
                             key={idx}
-                            className="px-2 py-0.5 rounded-md text-[10px] bg-slate-800 text-slate-300 border border-white/5"
+                            className="px-2 py-0.5 rounded-md text-[10px] bg-surface-2 text-fg-muted border border-line"
                           >
                             {t}
                           </span>
@@ -400,7 +400,7 @@ export default function ContactsPage() {
                         <button
                           onClick={() => handleAIScore(contact)}
                           disabled={scoringContactId === contact.id}
-                          className="px-2.5 py-1.5 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-[11px] font-semibold flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
+                          className="px-2.5 py-1.5 rounded-lg bg-info/10 hover:bg-info/10 text-info border border-info/30 text-[11px] font-semibold flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
                           title="Run AI Lead Score"
                         >
                           <Sparkles
@@ -420,7 +420,7 @@ export default function ContactsPage() {
                             )
                           }
                           disabled={deletingContactId === contact.id}
-                          className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 hover:text-rose-300 border border-rose-500/20 hover:border-rose-500/40 transition-all cursor-pointer disabled:opacity-50"
+                          className="p-1.5 rounded-lg bg-crit/10 hover:bg-crit/10 text-crit hover:text-crit border border-crit/30 hover:border-crit/30 transition-all cursor-pointer disabled:opacity-50"
                           title="Delete Contact"
                         >
                           {deletingContactId === contact.id ? (
@@ -442,15 +442,15 @@ export default function ContactsPage() {
       {/* Contact Detail Drawer */}
       {selectedContact && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex justify-end">
-          <div className="w-full max-w-md bg-[#0d1322] border-l border-white/10 h-full p-6 flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-200">
+          <div className="w-full max-w-md bg-surface border-l border-line h-full p-6 flex flex-col justify-between overflow-y-auto animate-in slide-in-from-right duration-200">
             <div className="space-y-6">
-              <div className="flex items-center justify-between pb-4 border-b border-white/10">
-                <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+              <div className="flex items-center justify-between pb-4 border-b border-line">
+                <span className="text-xs font-semibold text-fg-muted capitalize">
                   Contact Profile
                 </span>
                 <button
                   onClick={() => setSelectedContact(null)}
-                  className="w-7 h-7 rounded-lg bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer"
+                  className="w-7 h-7 rounded-lg bg-surface-2 text-fg-muted hover:text-fg flex items-center justify-center cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -458,24 +458,24 @@ export default function ContactsPage() {
 
               {/* Avatar & Header */}
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center font-bold text-white text-xl shadow-lg shadow-indigo-600/30">
+                <div className="w-14 h-14 rounded-xl bg-accent hover:bg-accent-hover flex items-center justify-center font-bold text-accent-fg text-xl shadow-lg ">
                   {selectedContact.first_name[0]}
                   {selectedContact.last_name[0]}
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-white">
+                  <h3 className="text-lg font-bold text-fg">
                     {selectedContact.first_name} {selectedContact.last_name}
                   </h3>
-                  <p className="text-xs text-indigo-400 font-medium">
+                  <p className="text-xs text-accent font-medium">
                     {selectedContact.job_title} at {selectedContact.company}
                   </p>
                 </div>
               </div>
 
               {/* Status & Lead Score */}
-              <div className="grid grid-cols-2 gap-3 p-4 rounded-xl bg-slate-900/80 border border-white/10">
+              <div className="grid grid-cols-2 gap-3 p-4 rounded-xl bg-surface border border-line">
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
+                  <span className="text-[10px] capitalize font-bold text-fg-muted">
                     Status
                   </span>
                   <div className="mt-1">
@@ -483,7 +483,7 @@ export default function ContactsPage() {
                   </div>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
+                  <span className="text-[10px] capitalize font-bold text-fg-muted">
                     AI Lead Score
                   </span>
                   <div className="mt-1">
@@ -494,30 +494,30 @@ export default function ContactsPage() {
 
               {/* Details List */}
               <div className="space-y-3 text-xs">
-                <div className="flex items-center justify-between py-2 border-b border-white/5">
-                  <span className="text-slate-400">Email</span>
+                <div className="flex items-center justify-between py-2 border-b border-line">
+                  <span className="text-fg-muted">Email</span>
                   <a
                     href={`mailto:${selectedContact.email}`}
-                    className="text-white hover:text-indigo-300 font-medium"
+                    className="text-fg hover:text-accent font-medium"
                   >
                     {selectedContact.email || "—"}
                   </a>
                 </div>
-                <div className="flex items-center justify-between py-2 border-b border-white/5">
-                  <span className="text-slate-400">Phone</span>
-                  <span className="text-white font-medium">
+                <div className="flex items-center justify-between py-2 border-b border-line">
+                  <span className="text-fg-muted">Phone</span>
+                  <span className="text-fg font-medium">
                     {selectedContact.phone || "—"}
                   </span>
                 </div>
-                <div className="flex items-center justify-between py-2 border-b border-white/5">
-                  <span className="text-slate-400">Source</span>
-                  <span className="text-white font-medium">
+                <div className="flex items-center justify-between py-2 border-b border-line">
+                  <span className="text-fg-muted">Source</span>
+                  <span className="text-fg font-medium">
                     {selectedContact.source || "—"}
                   </span>
                 </div>
-                <div className="flex items-center justify-between py-2 border-b border-white/5">
-                  <span className="text-slate-400">Industry</span>
-                  <span className="text-white font-medium">
+                <div className="flex items-center justify-between py-2 border-b border-line">
+                  <span className="text-fg-muted">Industry</span>
+                  <span className="text-fg font-medium">
                     {selectedContact.industry || "—"}
                   </span>
                 </div>
@@ -525,8 +525,8 @@ export default function ContactsPage() {
 
               {/* Notes */}
               {selectedContact.notes && (
-                <div className="p-3.5 rounded-xl bg-slate-900/50 border border-white/10 text-xs text-slate-300 leading-relaxed">
-                  <span className="font-semibold text-white block mb-1">
+                <div className="p-3.5 rounded-xl bg-surface border border-line text-xs text-fg-muted leading-relaxed">
+                  <span className="font-semibold text-fg block mb-1">
                     Internal Notes:
                   </span>
                   {selectedContact.notes}
@@ -535,21 +535,21 @@ export default function ContactsPage() {
 
               {/* Live AI Score Feedback */}
               {scoreResult && (
-                <div className="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-xs space-y-2">
-                  <div className="flex items-center justify-between text-indigo-300 font-bold">
+                <div className="p-4 rounded-xl bg-accent/10 border border-accent/30 text-xs space-y-2">
+                  <div className="flex items-center justify-between text-accent font-bold">
                     <span className="flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+                      <Sparkles className="w-3.5 h-3.5 text-info" />
                       AI Score Recommendation
                     </span>
-                    <span className="text-[10px] text-slate-400 font-normal">
+                    <span className="text-[10px] text-fg-muted font-normal">
                       {scoreResult.latency_ms}ms • $
                       {(scoreResult.actual_cost || 0.002).toFixed(4)}
                     </span>
                   </div>
-                  <div className="text-white font-medium">
+                  <div className="text-fg font-medium">
                     {scoreResult.output_data?.recommendation}
                   </div>
-                  <div className="text-[10px] text-slate-400">
+                  <div className="text-[10px] text-fg-muted">
                     Confidence:{" "}
                     <strong>
                       {Math.round((scoreResult.confidence_score || 0.9) * 100)}%
@@ -559,14 +559,14 @@ export default function ContactsPage() {
               )}
             </div>
 
-            <div className="pt-4 border-t border-white/10 flex items-center gap-3">
+            <div className="pt-4 border-t border-line flex items-center gap-3">
               <button
                 onClick={() => handleAIScore(selectedContact)}
                 disabled={scoringContactId === selectedContact.id}
-                className="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="flex-1 py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-accent-fg text-xs font-semibold shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 <Sparkles
-                  className={`w-4 h-4 text-cyan-300 ${scoringContactId === selectedContact.id ? "animate-spin" : ""}`}
+                  className={`w-4 h-4 text-info ${scoringContactId === selectedContact.id ? "animate-spin" : ""}`}
                 />
                 <span>
                   {scoringContactId === selectedContact.id
@@ -582,7 +582,7 @@ export default function ContactsPage() {
                   )
                 }
                 disabled={deletingContactId === selectedContact.id}
-                className="px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 hover:text-rose-300 border border-rose-500/30 text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+                className="px-4 py-2.5 rounded-xl bg-crit/10 hover:bg-crit/10 text-crit hover:text-crit border border-crit/30 text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
                 title="Delete Contact"
               >
                 {deletingContactId === selectedContact.id ? (
@@ -600,11 +600,11 @@ export default function ContactsPage() {
       {/* Create Contact Modal */}
       {showCreateModal && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="glass-dropdown w-full max-w-md p-6 rounded-2xl border border-white/20 animate-in fade-in zoom-in-95 duration-200">
-            <h3 className="text-lg font-bold text-white mb-1">
+          <div className="glass-dropdown w-full max-w-md p-6 rounded-xl border border-line animate-in fade-in zoom-in-95 duration-200">
+            <h3 className="text-lg font-bold text-fg mb-1">
               Add New Contact
             </h3>
-            <p className="text-xs text-slate-400 mb-4">
+            <p className="text-xs text-fg-muted mb-4">
               Enterprise contact will automatically receive initial AI lead
               scoring.
             </p>
@@ -615,7 +615,7 @@ export default function ContactsPage() {
             >
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-medium text-slate-300 mb-1">
+                  <label className="block font-medium text-fg-muted mb-1">
                     First Name
                   </label>
                   <input
@@ -625,11 +625,11 @@ export default function ContactsPage() {
                     onChange={(e) =>
                       setForm({ ...form, first_name: e.target.value })
                     }
-                    className="w-full h-9 px-3 rounded-xl bg-slate-900 border border-white/10 text-white focus:outline-none focus:border-indigo-500"
+                    className="w-full h-9 px-3 rounded-xl bg-surface border border-line text-fg focus:outline-none focus:border-accent"
                   />
                 </div>
                 <div>
-                  <label className="block font-medium text-slate-300 mb-1">
+                  <label className="block font-medium text-fg-muted mb-1">
                     Last Name
                   </label>
                   <input
@@ -639,13 +639,13 @@ export default function ContactsPage() {
                     onChange={(e) =>
                       setForm({ ...form, last_name: e.target.value })
                     }
-                    className="w-full h-9 px-3 rounded-xl bg-slate-900 border border-white/10 text-white focus:outline-none focus:border-indigo-500"
+                    className="w-full h-9 px-3 rounded-xl bg-surface border border-line text-fg focus:outline-none focus:border-accent"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-medium text-slate-300 mb-1">
+                <label className="block font-medium text-fg-muted mb-1">
                   Work Email
                 </label>
                 <input
@@ -653,13 +653,13 @@ export default function ContactsPage() {
                   type="email"
                   value={form.email || ""}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full h-9 px-3 rounded-xl bg-slate-900 border border-white/10 text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full h-9 px-3 rounded-xl bg-surface border border-line text-fg focus:outline-none focus:border-accent"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-medium text-slate-300 mb-1">
+                  <label className="block font-medium text-fg-muted mb-1">
                     Company
                   </label>
                   <input
@@ -668,11 +668,11 @@ export default function ContactsPage() {
                     onChange={(e) =>
                       setForm({ ...form, company: e.target.value })
                     }
-                    className="w-full h-9 px-3 rounded-xl bg-slate-900 border border-white/10 text-white focus:outline-none focus:border-indigo-500"
+                    className="w-full h-9 px-3 rounded-xl bg-surface border border-line text-fg focus:outline-none focus:border-accent"
                   />
                 </div>
                 <div>
-                  <label className="block font-medium text-slate-300 mb-1">
+                  <label className="block font-medium text-fg-muted mb-1">
                     Job Title
                   </label>
                   <input
@@ -681,13 +681,13 @@ export default function ContactsPage() {
                     onChange={(e) =>
                       setForm({ ...form, job_title: e.target.value })
                     }
-                    className="w-full h-9 px-3 rounded-xl bg-slate-900 border border-white/10 text-white focus:outline-none focus:border-indigo-500"
+                    className="w-full h-9 px-3 rounded-xl bg-surface border border-line text-fg focus:outline-none focus:border-accent"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-medium text-slate-300 mb-1">
+                <label className="block font-medium text-fg-muted mb-1">
                   Status
                 </label>
                 <select
@@ -695,7 +695,7 @@ export default function ContactsPage() {
                   onChange={(e) =>
                     setForm({ ...form, lead_status: e.target.value as any })
                   }
-                  className="w-full h-9 px-3 rounded-xl bg-slate-900 border border-white/10 text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full h-9 px-3 rounded-xl bg-surface border border-line text-fg focus:outline-none focus:border-accent"
                 >
                   <option value="new">New</option>
                   <option value="contacted">Contacted</option>
@@ -705,17 +705,17 @@ export default function ContactsPage() {
                 </select>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-white/10">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-line">
                 <button
                   type="button"
                   onClick={() => setShowCreateModal(false)}
-                  className="px-4 py-2 rounded-xl text-slate-400 hover:text-white cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-fg-muted hover:text-fg cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/30 cursor-pointer"
+                  className="px-5 py-2 rounded-xl font-semibold bg-accent hover:bg-accent-hover text-accent-fg shadow-lg cursor-pointer"
                 >
                   Save Contact
                 </button>

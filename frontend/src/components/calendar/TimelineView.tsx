@@ -100,12 +100,12 @@ export default function TimelineView({
   const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
   return (
-    <div className="glass-panel rounded-2xl border border-white/10 overflow-hidden flex flex-col shadow-2xl">
+    <div className="glass-panel rounded-xl border border-line overflow-hidden flex flex-col shadow-[var(--shadow-pop)]">
       {/* ── Days Header Bar ────────────────────────────────────────────── */}
-      <div className="flex border-b border-white/10 bg-white/[0.02] backdrop-blur-md sticky top-0 z-20">
+      <div className="flex border-b border-line bg-surface-2 backdrop-blur-md sticky top-0 z-20">
         {/* Timezone label header on left */}
-        <div className="w-16 sm:w-20 shrink-0 p-3 flex flex-col justify-end border-r border-white/10 text-right pr-2">
-          <span className="text-[10px] uppercase font-bold text-slate-500 tracking-wider">
+        <div className="w-16 sm:w-20 shrink-0 p-3 flex flex-col justify-end border-r border-line text-right pr-2">
+          <span className="text-[10px] capitalize font-bold text-fg-subtle">
             GMT
           </span>
         </div>
@@ -122,13 +122,13 @@ export default function TimelineView({
             return (
               <div
                 key={idx}
-                className={`py-3 px-2 flex flex-col items-center justify-center border-r border-white/10 last:border-r-0 transition-colors ${
+                className={`py-3 px-2 flex flex-col items-center justify-center border-r border-line last:border-r-0 transition-colors ${
                   today ? "bg-indigo-500/[0.07]" : ""
                 }`}
               >
                 <span
-                  className={`text-[11px] font-bold uppercase tracking-wider mb-1 ${
-                    today ? "text-indigo-400" : "text-slate-400"
+                  className={`text-[11px] font-bold capitalize mb-1 ${
+                    today ? "text-accent" : "text-fg-muted"
                   }`}
                 >
                   {dayName}
@@ -137,8 +137,8 @@ export default function TimelineView({
                 <div
                   className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-all ${
                     today
-                      ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/40 ring-2 ring-indigo-400/50"
-                      : "text-slate-200 hover:bg-white/10"
+                      ? "bg-accent text-accent-fg shadow-md ring-2 ring-accent/40"
+                      : "text-fg hover:bg-surface-2"
                   }`}
                 >
                   {dayNum}
@@ -160,11 +160,11 @@ export default function TimelineView({
           style={{ height: `${TOTAL_HOURS * HOUR_HEIGHT}px` }}
         >
           {/* Time markers gutter (left) */}
-          <div className="w-16 sm:w-20 shrink-0 border-r border-white/10 relative text-right pr-2">
+          <div className="w-16 sm:w-20 shrink-0 border-r border-line relative text-right pr-2">
             {hoursArray.map((hour, idx) => (
               <div
                 key={hour}
-                className="absolute right-2 text-[10px] font-semibold text-slate-400 -translate-y-1/2"
+                className="absolute right-2 text-[10px] font-semibold text-fg-muted -translate-y-1/2"
                 style={{ top: `${idx * HOUR_HEIGHT}px` }}
               >
                 {formatHourLabel(hour)}
@@ -181,12 +181,12 @@ export default function TimelineView({
               {hoursArray.map((hour, idx) => (
                 <div
                   key={hour}
-                  className="absolute inset-x-0 border-t border-white/[0.06]"
+                  className="absolute inset-x-0 border-t border-line"
                   style={{ top: `${idx * HOUR_HEIGHT}px` }}
                 >
                   {/* Half-hour dashed divider */}
                   <div
-                    className="absolute inset-x-0 border-t border-dashed border-white/[0.025]"
+                    className="absolute inset-x-0 border-t border-dashed border-line"
                     style={{ top: `${HOUR_HEIGHT / 2}px` }}
                   />
                 </div>
@@ -210,7 +210,7 @@ export default function TimelineView({
               return (
                 <div
                   key={dayIndex}
-                  className={`relative border-r border-white/10 last:border-r-0 ${
+                  className={`relative border-r border-line last:border-r-0 ${
                     today ? "bg-indigo-500/[0.03]" : ""
                   }`}
                   style={{ height: `${TOTAL_HOURS * HOUR_HEIGHT}px` }}
@@ -220,14 +220,14 @@ export default function TimelineView({
                     <div
                       key={hour}
                       onClick={() => onSlotClick(day, hour)}
-                      className="absolute inset-x-0 hover:bg-white/[0.03] transition-colors cursor-pointer group flex items-start justify-end pr-1 pt-1"
+                      className="absolute inset-x-0 hover:bg-surface-2 transition-colors cursor-pointer group flex items-start justify-end pr-1 pt-1"
                       style={{
                         top: `${hourIdx * HOUR_HEIGHT}px`,
                         height: `${HOUR_HEIGHT}px`,
                       }}
                       title={`Click to schedule engagement at ${formatHourLabel(hour)}`}
                     >
-                      <span className="opacity-0 group-hover:opacity-100 text-[10px] text-slate-500 font-medium px-1 rounded bg-black/40 pointer-events-none transition-opacity">
+                      <span className="opacity-0 group-hover:opacity-100 text-[10px] text-fg-subtle font-medium px-1 rounded bg-surface-2 pointer-events-none transition-opacity">
                         + Add
                       </span>
                     </div>
@@ -239,8 +239,8 @@ export default function TimelineView({
                       className="absolute inset-x-0 z-30 pointer-events-none flex items-center"
                       style={{ top: `${currentTimeTop}px` }}
                     >
-                      <div className="w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-rose-400/50 -ml-1.5 shadow-sm" />
-                      <div className="h-[2px] bg-rose-500/80 flex-1 shadow-sm" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-crit ring-2 ring-crit/40 -ml-1.5 shadow-sm" />
+                      <div className="h-[2px] bg-crit/10 flex-1 shadow-sm" />
                     </div>
                   )}
 
@@ -301,10 +301,10 @@ export default function TimelineView({
                       >
                         {compact ? (
                           <div className="flex h-full items-center gap-2 min-w-0">
-                            <span className="min-w-0 flex-1 truncate text-[11px] font-bold leading-none text-white group-hover:text-indigo-200 transition-colors">
+                            <span className="min-w-0 flex-1 truncate text-[11px] font-bold leading-none text-fg group-hover:text-accent transition-colors">
                               {evt.title}
                             </span>
-                            <span className="flex shrink-0 items-center gap-1 whitespace-nowrap text-[10px] font-medium leading-none text-slate-300">
+                            <span className="flex shrink-0 items-center gap-1 whitespace-nowrap text-[10px] font-medium leading-none text-fg-muted">
                               <Clock className="w-2.5 h-2.5 shrink-0" style={{ color }} />
                               {startTimeStr}
                             </span>
@@ -312,11 +312,11 @@ export default function TimelineView({
                         ) : (
                           <div>
                             <div className="flex items-start justify-between gap-1 mb-1">
-                              <span className="text-[11px] font-bold text-white group-hover:text-indigo-200 transition-colors leading-tight line-clamp-2">
+                              <span className="text-[11px] font-bold text-fg group-hover:text-accent transition-colors leading-tight line-clamp-2">
                                 {evt.title}
                               </span>
                               <span
-                                className="text-[8px] uppercase px-1.5 py-0.5 rounded font-extrabold shrink-0"
+                                className="text-[8px] capitalize px-1.5 py-0.5 rounded font-extrabold shrink-0"
                                 style={{
                                   color: color,
                                   backgroundColor: `${color}35`,
@@ -326,7 +326,7 @@ export default function TimelineView({
                               </span>
                             </div>
 
-                            <div className="flex items-center gap-1 text-[10px] text-slate-300 font-medium whitespace-nowrap">
+                            <div className="flex items-center gap-1 text-[10px] text-fg-muted font-medium whitespace-nowrap">
                               <Clock
                                 className="w-2.5 h-2.5 shrink-0"
                                 style={{ color }}
@@ -339,8 +339,8 @@ export default function TimelineView({
                         )}
 
                         {!compact && height > 80 && evt.location && (
-                          <div className="flex items-center gap-1 text-[10px] text-slate-300 mt-1 truncate">
-                            <Video className="w-2.5 h-2.5 shrink-0 text-cyan-400" />
+                          <div className="flex items-center gap-1 text-[10px] text-fg-muted mt-1 truncate">
+                            <Video className="w-2.5 h-2.5 shrink-0 text-info" />
                             <span className="truncate">{evt.location}</span>
                           </div>
                         )}

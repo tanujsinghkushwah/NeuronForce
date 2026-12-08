@@ -185,25 +185,25 @@ export default function AuthScreenGuard({ children }: AuthScreenGuardProps) {
       {isLocked && (
         <div className="fixed inset-0 lg:left-64 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto animate-in fade-in duration-500">
           {/* Subtle Dimmed Backdrop */}
-          <div className="fixed inset-0 lg:left-64 bg-slate-950/40 backdrop-blur-xs transition-opacity duration-500" />
+          <div className="fixed inset-0 lg:left-64 bg-surface backdrop-blur-xs transition-opacity duration-500" />
 
           {/* Frosted Glass Lock Card */}
-          <div className="auth-guard-card relative w-full max-w-lg rounded-3xl border border-white/15 bg-[#0e1424]/90 p-6 sm:p-8 shadow-2xl shadow-black/60 backdrop-blur-2xl transition-all duration-500 z-10 space-y-6">
+          <div className="auth-guard-card relative w-full max-w-lg rounded-xl border border-line bg-surface p-6 sm:p-8 shadow-[var(--shadow-pop)] shadow-black/60 backdrop-blur-2xl transition-all duration-500 z-10 space-y-6">
             {/* Lock Badge Header */}
             <div className="text-center space-y-3">
-              <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-500/20 via-indigo-600/30 to-cyan-500/20 border border-indigo-500/40 shadow-lg shadow-indigo-500/20 text-indigo-400">
+              <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-surface-2 border border-accent/30 shadow-lg text-accent">
                 <Lock className="w-6 h-6 animate-pulse" />
               </div>
 
               <div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 mb-2">
-                  <ShieldCheck className="w-3 h-3 text-cyan-400" />
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold capitalize bg-accent/10 text-accent border border-accent/30 mb-2">
+                  <ShieldCheck className="w-3 h-3 text-info" />
                   <span>Enterprise Workspace Locked</span>
                 </div>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-fg tracking-tight">
                   Sign in to Access NeuronForce
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-sm mx-auto leading-relaxed">
+                <p className="text-xs sm:text-sm text-fg-muted mt-1 max-w-sm mx-auto leading-relaxed">
                   Real-time ARR telemetry, proprietary deal pipeline, and
                   autonomous AI agents require an authenticated session.
                 </p>
@@ -212,7 +212,7 @@ export default function AuthScreenGuard({ children }: AuthScreenGuardProps) {
 
             {/* Error Message if any */}
             {errorMessage && (
-              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs text-center font-medium">
+              <div className="p-3 rounded-xl bg-crit/10 border border-crit/30 text-crit text-xs text-center font-medium">
                 {errorMessage}
               </div>
             )}
@@ -223,22 +223,22 @@ export default function AuthScreenGuard({ children }: AuthScreenGuardProps) {
                 type="button"
                 onClick={handleGoogleSSOClick}
                 disabled={isSubmitting}
-                className="w-full flex items-center justify-center gap-3 px-5 py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-slate-900 text-sm font-bold shadow-xl shadow-white/10 hover:shadow-white/20 transition-all duration-200 active:scale-[0.98] cursor-pointer disabled:opacity-60"
+                className="w-full flex items-center justify-center gap-3 px-5 py-3.5 rounded-xl bg-surface hover:bg-surface-2 text-fg text-sm font-bold shadow-xl shadow-white/10 hover:shadow-white/20 transition-all duration-200 active:scale-[0.98] cursor-pointer disabled:opacity-60"
               >
                 {isSubmitting && !selectedEmail ? (
-                  <Loader2 className="w-5 h-5 animate-spin text-slate-800" />
+                  <Loader2 className="w-5 h-5 animate-spin text-fg" />
                 ) : (
                   <GoogleIcon className="w-5 h-5" />
                 )}
                 <span>Continue with Google SSO</span>
-                <ArrowRight className="w-4 h-4 ml-auto text-slate-500" />
+                <ArrowRight className="w-4 h-4 ml-auto text-fg-subtle" />
               </button>
 
               <div className="relative flex items-center justify-center py-1">
                 <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-white/10" />
+                  <div className="w-full border-t border-line" />
                 </div>
-                <span className="relative px-3 bg-[#0e1424] text-[10px] font-semibold tracking-wider uppercase text-slate-400">
+                <span className="relative px-3 bg-surface text-[10px] font-semibold capitalize text-fg-muted">
                   Or test with 1-click enterprise role
                 </span>
               </div>
@@ -254,22 +254,22 @@ export default function AuthScreenGuard({ children }: AuthScreenGuardProps) {
                       type="button"
                       onClick={() => handlePersonaSelect(persona)}
                       disabled={isSubmitting}
-                      className="auth-guard-persona-btn w-full flex items-center justify-between p-2.5 rounded-xl border border-white/10 bg-white/5 hover:bg-indigo-600/15 hover:border-indigo-500/30 transition-all duration-200 text-left group cursor-pointer disabled:opacity-50"
+                      className="auth-guard-persona-btn w-full flex items-center justify-between p-2.5 rounded-xl border border-line bg-surface-2 hover:bg-accent/10 hover:border-accent/30 transition-all duration-200 text-left group cursor-pointer disabled:opacity-50"
                     >
                       <div className="flex items-center gap-3">
                         <img
                           src={persona.avatar}
                           alt={persona.name}
-                          className="w-9 h-9 rounded-lg bg-indigo-950/50 border border-white/10 object-cover"
+                          className="w-9 h-9 rounded-lg bg-accent/10 border border-line object-cover"
                         />
                         <div>
-                          <div className="text-xs font-semibold text-white group-hover:text-indigo-200 flex items-center gap-1.5">
+                          <div className="text-xs font-semibold text-fg group-hover:text-accent flex items-center gap-1.5">
                             <span>{persona.name}</span>
-                            <span className="text-[10px] px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300 font-normal">
+                            <span className="text-[10px] px-1.5 py-0.2 rounded bg-accent/10 text-accent font-normal">
                               {persona.roleLabel}
                             </span>
                           </div>
-                          <div className="text-[11px] text-slate-400">
+                          <div className="text-[11px] text-fg-muted">
                             {persona.tag}
                           </div>
                         </div>
@@ -277,9 +277,9 @@ export default function AuthScreenGuard({ children }: AuthScreenGuardProps) {
 
                       <div className="pr-2">
                         {isThisSelected ? (
-                          <Loader2 className="w-4 h-4 animate-spin text-indigo-400" />
+                          <Loader2 className="w-4 h-4 animate-spin text-accent" />
                         ) : (
-                          <span className="text-[11px] font-medium text-indigo-400 group-hover:text-cyan-300 flex items-center gap-1">
+                          <span className="text-[11px] font-medium text-accent group-hover:text-info flex items-center gap-1">
                             <span>Enter</span>
                             <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                           </span>
@@ -292,18 +292,18 @@ export default function AuthScreenGuard({ children }: AuthScreenGuardProps) {
             </div>
 
             {/* Custom Account / Advanced Options */}
-            <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+            <div className="pt-2 border-t border-line flex items-center justify-between text-[11px] text-fg-muted">
               <button
                 type="button"
                 onClick={() => setShowGoogleModal(true)}
-                className="hover:text-indigo-300 transition-colors cursor-pointer flex items-center gap-1"
+                className="hover:text-accent transition-colors cursor-pointer flex items-center gap-1"
               >
                 <KeyRound className="w-3 h-3" />
                 <span>Custom work email</span>
               </button>
 
-              <span className="flex items-center gap-1 text-[10px] text-slate-500">
-                <ShieldCheck className="w-3 h-3 text-emerald-400" />
+              <span className="flex items-center gap-1 text-[10px] text-fg-subtle">
+                <ShieldCheck className="w-3 h-3 text-ok" />
                 <span>256-bit JWT • Google OAuth 2.0 PKCE</span>
               </span>
             </div>
@@ -313,18 +313,18 @@ export default function AuthScreenGuard({ children }: AuthScreenGuardProps) {
 
       {/* Floating Welcome Toast when successfully unblurred */}
       {justUnlocked && (
-        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-5 py-3 rounded-2xl bg-emerald-950/95 border border-emerald-500/40 text-emerald-200 shadow-2xl shadow-emerald-950/80 backdrop-blur-xl animate-in fade-in slide-in-from-top-4 duration-500">
-          <div className="w-7 h-7 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-5 py-3 rounded-xl bg-ok/10 border border-ok/30 text-ok shadow-[var(--shadow-pop)] backdrop-blur-xl animate-in fade-in slide-in-from-top-4 duration-500">
+          <div className="w-7 h-7 rounded-xl bg-ok/10 border border-ok/30 flex items-center justify-center text-ok">
             <CheckCircle2 className="w-4 h-4" />
           </div>
           <div>
-            <div className="text-xs font-bold text-white flex items-center gap-1.5">
+            <div className="text-xs font-bold text-fg flex items-center gap-1.5">
               <span>Enterprise Workspace Unlocked</span>
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <Sparkles className="w-3.5 h-3.5 text-warn" />
             </div>
-            <div className="text-[11px] text-emerald-300">
+            <div className="text-[11px] text-ok">
               Authenticated as{" "}
-              <span className="font-semibold text-white">{unlockedUser}</span>
+              <span className="font-semibold text-fg">{unlockedUser}</span>
             </div>
           </div>
         </div>

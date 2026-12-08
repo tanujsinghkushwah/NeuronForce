@@ -276,36 +276,36 @@ export default function CalendarPage() {
   return (
     <div className="flex-1 flex flex-col pb-12">
       <Header
-        title="Executive Calendar &amp; Engagements"
-        subtitle="Customer meeting schedules synchronized across deal timelines"
+        title="Calendar"
+        subtitle="Meetings linked to your deals and contacts"
         onActionClick={openNewEventModal}
       />
 
       <div className="p-6 md:p-8 space-y-6 max-w-7xl mx-auto w-full">
         {/* ── Top Controls & Switcher Toolbar ─────────────────────────── */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 glass-panel p-4 rounded-2xl border border-white/10">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 glass-panel p-4 rounded-xl border border-line">
           {/* Left: Date navigation controls */}
           <div className="flex items-center gap-3">
-            <div className="flex items-center bg-white/5 rounded-xl border border-white/10 p-0.5">
+            <div className="flex items-center bg-surface-2 rounded-xl border border-line p-0.5">
               <button
                 onClick={handlePrev}
                 title="Previous"
-                className="p-1.5 text-slate-300 hover:text-white rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+                className="p-1.5 text-fg-muted hover:text-fg rounded-lg hover:bg-surface-2 transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button
                 onClick={handleNext}
                 title="Next"
-                className="p-1.5 text-slate-300 hover:text-white rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+                className="p-1.5 text-fg-muted hover:text-fg rounded-lg hover:bg-surface-2 transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
 
             <div className="flex items-center gap-2 pl-2">
-              <CalendarIcon className="w-4 h-4 text-indigo-400" />
-              <span className="text-sm font-bold text-white tracking-tight">
+              <CalendarIcon className="w-4 h-4 text-accent" />
+              <span className="text-sm font-bold text-fg tracking-tight">
                 {formattedDateRange}
               </span>
             </div>
@@ -315,13 +315,13 @@ export default function CalendarPage() {
           <div className="flex items-center gap-2.5 flex-wrap">
             {/* Timeline Sub-mode: Week vs Day (only visible when in Timeline View) */}
             {activeView === "timeline" && (
-              <div className="flex items-center bg-black/25 p-1 rounded-xl border border-white/10">
+              <div className="flex items-center bg-surface-2 p-1 rounded-xl border border-line">
                 <button
                   onClick={() => setTimelineSubMode("week")}
                   className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     timelineSubMode === "week"
-                      ? "bg-indigo-600 text-white shadow-sm"
-                      : "text-slate-400 hover:text-white"
+                      ? "bg-accent text-accent-fg shadow-sm"
+                      : "text-fg-muted hover:text-fg"
                   }`}
                 >
                   Week
@@ -330,8 +330,8 @@ export default function CalendarPage() {
                   onClick={() => setTimelineSubMode("day")}
                   className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     timelineSubMode === "day"
-                      ? "bg-indigo-600 text-white shadow-sm"
-                      : "text-slate-400 hover:text-white"
+                      ? "bg-accent text-accent-fg shadow-sm"
+                      : "text-fg-muted hover:text-fg"
                   }`}
                 >
                   Day
@@ -340,13 +340,13 @@ export default function CalendarPage() {
             )}
 
             {/* Primary View Switcher: Timeline vs Cards */}
-            <div className="flex items-center bg-black/25 p-1 rounded-xl border border-white/10">
+            <div className="flex items-center bg-surface-2 p-1 rounded-xl border border-line">
               <button
                 onClick={() => setActiveView("timeline")}
                 className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                   activeView === "timeline"
-                    ? "bg-indigo-600 text-white shadow-sm"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-accent text-accent-fg shadow-sm"
+                    : "text-fg-muted hover:text-fg"
                 }`}
                 title="Google Calendar Timeline View"
               >
@@ -358,8 +358,8 @@ export default function CalendarPage() {
                 onClick={() => setActiveView("cards")}
                 className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                   activeView === "cards"
-                    ? "bg-indigo-600 text-white shadow-sm"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-accent text-accent-fg shadow-sm"
+                    : "text-fg-muted hover:text-fg"
                 }`}
                 title="Cards Grid View"
               >
@@ -371,7 +371,7 @@ export default function CalendarPage() {
             {/* Schedule Meeting Button */}
             <button
               onClick={openNewEventModal}
-              className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-lg shadow-indigo-600/30 transition-all cursor-pointer"
+              className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-accent hover:bg-accent-hover text-accent-fg text-xs font-semibold shadow-lg transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Schedule</span>
