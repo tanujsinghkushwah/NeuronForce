@@ -175,8 +175,10 @@ OPENROUTER_API_KEY=your_openrouter_api_key
 OPENROUTER_MODEL=google/gemini-2.5-flash-lite
 
 # Dual-Tier Outbound Email
-RESEND_API_KEY=your_resend_api_key          # Primary transactional email provider
-SMTP_HOST=                                  # Optional SMTP fallback
+GMAIL_USER=you@gmail.com                    # Primary: Gmail SMTP, emails any recipient
+GMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx      # https://myaccount.google.com/apppasswords
+RESEND_API_KEY=                             # Fallback only (own-email-only until a domain is verified)
+SMTP_HOST=                                  # Optional: other SMTP providers (default smtp.gmail.com)
 SMTP_PORT=587
 SMTP_USER=
 SMTP_PASSWORD=

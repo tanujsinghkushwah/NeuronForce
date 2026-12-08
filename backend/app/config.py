@@ -88,7 +88,9 @@ class Settings:
         # Optional Firebase Configuration
         self.FIREBASE_PROJECT_ID: str = os.getenv("FIREBASE_PROJECT_ID", "")
 
-        # Outbound Email Dispatch Configuration (Resend free API key)
+        # Outbound Email Dispatch Configuration (Gmail/SMTP primary, Resend fallback)
+        self.GMAIL_USER: str = os.getenv("GMAIL_USER", "")
+        self.GMAIL_APP_PASSWORD: str = os.getenv("GMAIL_APP_PASSWORD", "")
         self.RESEND_API_KEY: str = os.getenv("RESEND_API_KEY", "")
         self.SMTP_HOST: str = os.getenv("SMTP_HOST", "")
         self.SMTP_PORT: int = int(os.getenv("SMTP_PORT", "587"))

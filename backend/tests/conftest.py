@@ -56,6 +56,7 @@ def mock_outbound_emails(monkeypatch):
     mock_smtp_class = MagicMock(return_value=mock_smtp_inst)
     mock_smtp_inst.__enter__.return_value = mock_smtp_inst
     monkeypatch.setattr(smtplib, "SMTP", mock_smtp_class)
+    monkeypatch.setattr(smtplib, "SMTP_SSL", mock_smtp_class)
 
     yield {"mock_resend_send": mock_resend_send, "mock_smtp_class": mock_smtp_class}
 

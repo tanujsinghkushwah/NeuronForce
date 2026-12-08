@@ -1,13 +1,14 @@
 """
 NeuronForce Centralized Email Service
-Handles outbound email dispatch via free Resend API (single API key)
-with fallback to Gmail/SMTP or demo CRM Activity logging.
+Handles outbound email dispatch via Gmail/SMTP (works for any recipient, free),
+falling back to the Resend API, then to demo CRM Activity logging.
 """
 
 import os
 import smtplib
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+from email.utils import formataddr, formatdate
 from typing import Dict, Any, Optional
 from datetime import datetime, timezone
 from pathlib import Path
@@ -31,11 +32,14 @@ def send_email_message(
     html_body: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
-    Send an email via Resend (single RESEND_API_KEY) or Gmail/SMTP.
+    Send an email via Gmail/SMTP (preferred) or Resend (RESEND_API_KEY fallback).
     Always records the email as an Activity in the CRM database.
     """
     # Dynamically load from .env if not already present in environment
-    if "RESEND_API_KEY" not in os.environ:
+    if not any(
+        k in os.environ
+        for k in ("GMAIL_USER", "SMTP_USER", "SMTP_PASSWORD", "RESEND_API_KEY")
+    ):
         dotenv_path = BACKEND_DIR / ".env"
         if dotenv_path.exists():
             from dotenv import load_dotenv
@@ -87,8 +91,47 @@ def send_email_message(
     """
     )
 
-    # 1. Primary Free Method: Resend API (single RESEND_API_KEY)
-    if resend_api_key:
+    # 1. Primary: Gmail / SMTP relay (free, can email any recipient)
+    if smtp_user and smtp_password:
+        host = smtp_host or "smtp.gmail.com"
+        port = int(os.getenv("SMTP_PORT", "587"))
+        try:
+            msg = MIMEMultipart("alternative")
+            msg["Subject"] = subject
+            from_name = os.getenv("SMTP_FROM_NAME", "NeuronForce Sales Team")
+            # SMTP_FROM_EMAIL may be a full "Name <addr>" string meant for Resend;
+            # only accept a bare address here. Gmail rewrites From to the login anyway.
+            from_addr = os.getenv("SMTP_FROM_EMAIL", "").strip()
+            if not from_addr or "<" in from_addr or "resend.dev" in from_addr:
+                from_addr = smtp_user
+            msg["From"] = formataddr((from_name, from_addr))
+            msg["To"] = formataddr((to_name or "", to_email))
+            msg["Date"] = formatdate(localtime=False)
+            msg.attach(MIMEText(body, "plain", "utf-8"))
+            msg.attach(MIMEText(html_content, "html", "utf-8"))
+
+            if port == 465:
+                with smtplib.SMTP_SSL(host, port, timeout=15) as server:
+                    server.login(smtp_user, smtp_password)
+                    server.send_message(msg)
+            else:
+                with smtplib.SMTP(host, port, timeout=15) as server:
+                    server.starttls()
+                    server.login(smtp_user, smtp_password)
+                    server.send_message(msg)
+
+            sent_successfully = True
+            provider_used = f"SMTP ({host})"
+            delivery_status_msg = (
+                f"Delivered live to {to_email} via SMTP ({host}:{port})"
+            )
+        except Exception as exc:
+            sent_successfully = False
+            error_detail = str(exc)
+            delivery_status_msg = f"SMTP relay attempt failed: {str(exc)}. Recorded in CRM activity trail."
+
+    # 2. Fallback: Resend API (only delivers to the account owner until a domain is verified)
+    elif resend_api_key:
         try:
             import resend
 
@@ -114,43 +157,11 @@ def send_email_message(
             error_detail = str(exc)
             delivery_status_msg = f"Resend API attempt failed: {str(exc)}. Recorded in CRM activity trail."
 
-    # 2. Secondary Method: Gmail or SMTP relay (if credentials provided)
-    elif smtp_user and smtp_password:
-        host = smtp_host or "smtp.gmail.com"
-        port = int(os.getenv("SMTP_PORT", "587"))
-        try:
-            msg = MIMEMultipart("alternative")
-            msg["Subject"] = subject
-            from_name = os.getenv("SMTP_FROM_NAME", "NeuronForce Sales Team")
-            from_addr = os.getenv("SMTP_FROM_EMAIL", smtp_user)
-            msg["From"] = f"{from_name} <{from_addr}>"
-            msg["To"] = f"{to_name} <{to_email}>" if to_name else to_email
-            msg["Date"] = datetime.now(timezone.utc).strftime(
-                "%a, %d %b %Y %H:%M:%S +0000"
-            )
-            msg.attach(MIMEText(body, "plain", "utf-8"))
-            msg.attach(MIMEText(html_content, "html", "utf-8"))
-
-            with smtplib.SMTP(host, port, timeout=12) as server:
-                server.starttls()
-                server.login(smtp_user, smtp_password)
-                server.send_message(msg)
-
-            sent_successfully = True
-            provider_used = f"SMTP ({host})"
-            delivery_status_msg = (
-                f"Delivered live to {to_email} via SMTP ({host}:{port})"
-            )
-        except Exception as exc:
-            sent_successfully = False
-            error_detail = str(exc)
-            delivery_status_msg = f"SMTP relay attempt failed: {str(exc)}. Recorded in CRM activity trail."
-
     # 3. Demo Fallback: Log email activity in CRM
     else:
         sent_successfully = False
         provider_used = "CRM Activity Log"
-        delivery_status_msg = f"Email drafted & logged to CRM activities for {to_email}. (To dispatch live to your inbox, set RESEND_API_KEY in backend/.env - free at resend.com)"
+        delivery_status_msg = f"Email drafted & logged to CRM activities for {to_email}. (To dispatch live to any recipient, set GMAIL_USER and GMAIL_APP_PASSWORD in backend/.env)"
 
     # Record Activity in CRM Database
     db = SessionLocal()
