@@ -986,3 +986,58 @@ html[data-theme="light"] .agent-modal-close-btn {
   background-color: #0f172a !important;
   color: #ffffff !important;
 }
+
+/* AI assistant: inline execution graph, composer, answer text (light mode) */
+html.light .agent-flow,
+html[data-theme="light"] .agent-flow {
+  background-color: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+html.light .agent-flow-node,
+html[data-theme="light"] .agent-flow-node {
+  background-color: #f8fafc !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  color: #0f172a !important;
+}
+
+html.light .agent-flow-node-sub,
+html[data-theme="light"] .agent-flow-node-sub {
+  color: #64748b !important;
+}
+
+html.light .agent-flow-detail,
+html[data-theme="light"] .agent-flow-detail {
+  background-color: #f8fafc !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+html.light .agent-flow-detail .text-slate-100,
+html[data-theme="light"] .agent-flow-detail .text-slate-100 {
+  color: #0f172a !important;
+}
+
+html.light .agent-composer,
+html[data-theme="light"] .agent-composer {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05) !important;
+}
+
+html.light .agent-composer .agent-input-textarea,
+html[data-theme="light"] .agent-composer .agent-input-textarea {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html.light .agent-message-text,
+html[data-theme="light"] .agent-message-text {
+  color: #1e293b !important;
+}
+
+html.light .agent-header-btn:hover,
+html[data-theme="light"] .agent-header-btn:hover {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
