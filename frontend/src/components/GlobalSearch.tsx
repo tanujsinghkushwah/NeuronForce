@@ -46,7 +46,11 @@ export default function GlobalSearch({
   const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   // Platform detection for keyboard shortcut label
-  const isMac = typeof window !== "undefined" && navigator.platform.toUpperCase().indexOf("MAC") >= 0;
+  // Detect platform after mount so server and client first renders match (avoids hydration mismatch)
+  const [isMac, setIsMac] = useState(false);
+  useEffect(() => {
+    setIsMac(navigator.platform.toUpperCase().indexOf("MAC") >= 0);
+  }, []);
 
   // Perform search against backend API
   const performSearch = useCallback(async (searchQuery: string) => {
