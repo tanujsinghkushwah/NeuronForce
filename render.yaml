@@ -7,5 +7,18 @@ services:
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
     envVars:
+      # Public URL of this service; used to build the Google OAuth redirect URI
+      # (<BACKEND_URL>/api/auth/google/callback) and the post-login redirect.
+      - key: BACKEND_URL
+        value: https://neuronforce.onrender.com
+      - key: FRONTEND_URL
+        value: https://neuronforce.onrender.com
+      - key: CORS_ORIGINS
+        value: https://neuronforce.onrender.com
+      # Secrets: set in the Render dashboard, never committed.
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
       - key: OPENROUTER_API_KEY
-        sync: false   # set in the Render dashboard; never committed
+        sync: false
