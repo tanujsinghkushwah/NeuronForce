@@ -1,236 +1,98 @@
 "use client";
 
-import React, { useEffect, useState, useRef } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Header from "../../components/Header";
 import { api } from "../../lib/api";
-import {
-  AIAgentStats,
-  AIAgentTask,
-  AgentChatMessage,
-  GraphNodeStep,
-  AIAgentChatResponse,
-} from "../../types/crm";
+import { AIAgentStats, AIAgentTask } from "../../types/crm";
+import { AgentCapabilities, ThreadSummary } from "../../types/agent";
+import { useAgentThread } from "../../hooks/useAgentThread";
 import AgentChatStudio from "../../components/ai-agents/AgentChatStudio";
-import AgentGraphFlow from "../../components/ai-agents/AgentGraphFlow";
+import AgentTimeline from "../../components/ai-agents/AgentTimeline";
 import AgentCardFleet from "../../components/ai-agents/AgentCardFleet";
 import { RotateCw, Terminal } from "lucide-react";
 
 export default function AIAgentsPage() {
   const [stats, setStats] = useState<AIAgentStats | null>(null);
   const [tasks, setTasks] = useState<AIAgentTask[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  // Split-View Chat & Graph State
-  const [messages, setMessages] = useState<AgentChatMessage[]>([]);
-  const [activeGraphSteps, setActiveGraphSteps] = useState<GraphNodeStep[]>([]);
-  const [isExecuting, setIsExecuting] = useState(false);
-  const [targetSubagent, setTargetSubagent] = useState<string | null>(null);
-  const [actionType, setActionType] = useState<string | null>(null);
-  const [activeNodeId, setActiveNodeId] = useState<string | null>(null);
+  const [statsError, setStatsError] = useState<string | null>(null);
+  const [capabilities, setCapabilities] = useState<AgentCapabilities | null>(null);
+  const [threads, setThreads] = useState<ThreadSummary[]>([]);
+  const [selectedTurn, setSelectedTurn] = useState<number | null>(null);
   const [prefilledInput, setPrefilledInput] = useState<string>("");
   const [viewingTask, setViewingTask] = useState<AIAgentTask | null>(null);
-  const [sessionId, setSessionId] = useState<string>("session_default");
 
   const studioRef = useRef<HTMLDivElement>(null);
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     try {
-      setLoading(true);
       const [statsData, tasksData] = await Promise.all([
         api.getAIStats(),
         api.getAITasks({ limit: 15 }),
       ]);
       setStats(statsData);
       setTasks(tasksData);
-    } catch {
-      // Fallback realistic telemetry
-      setStats({
-        total_tasks: 74,
-        completed: 73,
-        failed: 1,
-        running: 0,
-        success_rate: 98.6,
-        total_cost: 0.1824,
-        avg_latency_ms: 380,
-        avg_confidence: 0.93,
-        ai_model: "google/gemini-2.5-flash-lite",
-        real_ai_enabled: true,
-        cost_by_type: [
-          { type: "lead_scoring", cost: 0.045, count: 28, avg_latency: 240 },
-          { type: "email_draft", cost: 0.062, count: 22, avg_latency: 1100 },
-          { type: "deal_risk", cost: 0.041, count: 14, avg_latency: 1500 },
-          {
-            type: "churn_prediction",
-            cost: 0.034,
-            count: 10,
-            avg_latency: 1350,
-          },
-        ],
-        cost_efficiency: {
-          cost_per_task: 0.0024,
-          roi_estimate: 27.36,
-          time_saved_hours: 37.0,
-        },
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    loadData();
-    setSessionId(
-      `session_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
-    );
-    if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      setStatsError(null);
+    } catch (e) {
+      // Real numbers only: show that telemetry is unavailable instead of inventing stats
+      setStatsError(e instanceof Error ? e.message : "Telemetry unavailable");
     }
   }, []);
 
-  const handleSendMessage = async (text: string) => {
-    const userMsg: AgentChatMessage = {
-      id: `user-${Date.now()}`,
-      sender: "user",
-      text,
-      timestamp: new Date().toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
-    };
-
-    setMessages((prev) => [...prev, userMsg]);
-    setIsExecuting(true);
-    // Reset previous run state so the workflow starts fresh with live highlights on every prompt
-    setActiveGraphSteps([]);
-    setTargetSubagent(null);
-    setActionType(null);
-    setActiveNodeId("prompt_ingestion");
-
-    // Progressive visual milestones while awaiting backend LangGraph orchestrator
-    const timer1 = setTimeout(() => {
-      setActiveNodeId("context_retrieval");
-    }, 450);
-
-    const timer2 = setTimeout(() => {
-      setActiveNodeId("intent_router");
-    }, 1100);
-
-    const timer3 = setTimeout(() => {
-      setActiveNodeId("synthesizer");
-    }, 2200);
-
+  const loadThreads = useCallback(async () => {
     try {
-      const response: AIAgentChatResponse = await api.sendAgentChat(
-        text,
-        sessionId,
-      );
-
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-      clearTimeout(timer3);
-
-      setActiveGraphSteps(response.graph_steps || []);
-      setTargetSubagent(response.target_subagent || null);
-      setActionType(response.action_type || null);
-      setActiveNodeId(null);
-
-      const agentMsg: AgentChatMessage = {
-        id: `agent-${Date.now()}`,
-        sender: "agent",
-        text: response.reply,
-        timestamp: new Date().toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
-        response,
-      };
-
-      setMessages((prev) => [...prev, agentMsg]);
-      loadData().catch((err) => console.warn("Background stats refresh:", err));
-    } catch (err) {
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-      clearTimeout(timer3);
-      console.error("Chat execution error:", err);
-      // Fallback simulated execution if backend is loading
-      await new Promise((r) => setTimeout(r, 600));
-      const simulatedSteps: GraphNodeStep[] = [
-        {
-          node: "prompt_ingestion",
-          status: "completed",
-          label: "Prompt Ingestion",
-          latency_ms: 2,
-          summary: "Sanitized input prompt",
-        },
-        {
-          node: "context_retrieval",
-          status: "completed",
-          label: "CRM Context Extractor",
-          latency_ms: 8,
-          summary: "Matched 2 records from SQLite DB",
-        },
-        {
-          node: "intent_router",
-          status: "completed",
-          label: "Decision Router",
-          latency_ms: 12,
-          summary: "Routed to autonomous execution",
-        },
-        {
-          node: "synthesizer",
-          status: "completed",
-          label: "Response Synthesizer",
-          latency_ms: 4,
-          summary: "Synthesized response",
-        },
-      ];
-
-      setActiveGraphSteps(simulatedSteps);
-      setActiveNodeId(null);
-
-      const agentMsg: AgentChatMessage = {
-        id: `agent-${Date.now()}`,
-        sender: "agent",
-        text: `I processed your request: "${text}". All relevant CRM pipelines and calendar records have been verified.`,
-        timestamp: new Date().toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
-      };
-      setMessages((prev) => [...prev, agentMsg]);
-    } finally {
-      setIsExecuting(false);
+      setThreads(await api.listAgentThreads());
+    } catch {
+      /* history is optional */
     }
-  };
+  }, []);
+
+  const onActivity = useCallback(() => {
+    loadThreads();
+    loadData();
+  }, [loadThreads, loadData]);
+
+  const agent = useAgentThread(onActivity);
+
+  useEffect(() => {
+    loadData();
+    loadThreads();
+    api.getAgentCapabilities().then(setCapabilities).catch(() => {});
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }, [loadData, loadThreads]);
+
+  // The timeline follows the newest turn unless the user picked an older one
+  const latestTurn = useMemo(
+    () => agent.items.filter((i) => i.role === "assistant").slice(-1)[0]?.turn ?? null,
+    [agent.items],
+  );
+  useEffect(() => {
+    setSelectedTurn(null);
+  }, [agent.threadId, latestTurn]);
+  const activeTurn = selectedTurn ?? latestTurn;
+  const activeItem = agent.items.find((i) => i.role === "assistant" && i.turn === activeTurn);
 
   const handleSelectAgentPrompt = (prompt: string) => {
     setPrefilledInput(prompt);
-    if (studioRef.current) {
-      studioRef.current.scrollIntoView({ behavior: "smooth" });
+    studioRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const handleDeleteThread = async (id: string) => {
+    try {
+      await api.deleteAgentThread(id);
+    } catch {
+      /* ignore */
     }
-  };
-
-  const handleClearChat = () => {
-    api.resetAgentChat(sessionId).catch(() => {});
-    const newSid = "session_" + Math.random().toString(36).substring(2, 9);
-    setSessionId(newSid);
-    setMessages([]);
-    setActiveGraphSteps([]);
-    setTargetSubagent(null);
-    setActionType(null);
-  };
-
-  const handleSelectGraphRun = (response: AIAgentChatResponse) => {
-    setActiveGraphSteps(response.graph_steps);
-    setTargetSubagent(response.target_subagent || null);
-    setActionType(response.action_type || null);
+    if (id === agent.threadId) agent.newChat();
+    loadThreads();
   };
 
   return (
     <div className="flex-1 flex flex-col pb-16">
       <Header
         title="AI Agent Orchestration &amp; Observability"
-        subtitle="LangGraph multi-step workflows, transparent reasoning trails, and natural-language CRM actions"
+        subtitle="Ask anything about your CRM, or give a task. Every step is visible and every change needs your approval"
       />
 
       <div className="p-6 md:p-8 space-y-6 max-w-7xl mx-auto w-full">
@@ -241,20 +103,20 @@ export default function AIAgentsPage() {
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="agent-model-badge px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center gap-1.5 font-mono">
                   <Terminal className="w-3.5 h-3.5 text-cyan-400" />
-                  Model: {stats?.ai_model || "google/gemini-2.5-flash-lite"}
+                  Model: {capabilities?.model || stats?.ai_model || "…"}
                 </span>
                 <span className="text-xs text-emerald-400 font-semibold flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  OpenRouter Live Inference
+                  OpenRouter · tool-calling agent
                 </span>
               </div>
               <h3 className="text-xl font-bold text-white mt-1.5">
-                Autonomous Sales Agent Studio
+                AI Assistant Studio
               </h3>
             </div>
 
             <div className="text-xs text-slate-400 font-medium hidden md:block">
-              Autonomous AI Engine · Live CRM Synchronization
+              Streaming · approvals before every change · real telemetry
             </div>
           </div>
 
@@ -263,24 +125,36 @@ export default function AIAgentsPage() {
             {/* Left Pane (7 Cols): Conversational Chat Studio */}
             <div className="lg:col-span-7 h-full min-h-0 flex flex-col overflow-hidden">
               <AgentChatStudio
-                messages={messages}
-                isExecuting={isExecuting}
-                onSendMessage={handleSendMessage}
-                onClearChat={handleClearChat}
-                onSelectGraphRun={handleSelectGraphRun}
-                modelName={stats?.ai_model || "google/gemini-2.5-flash-lite"}
+                items={agent.items}
+                status={agent.status}
+                pending={agent.pending}
+                onSend={agent.send}
+                onAnswer={agent.answer}
+                onDecide={agent.decide}
+                onCancelPending={agent.cancelPending}
+                onStop={agent.stop}
+                onRetry={agent.retry}
+                onNewChat={agent.newChat}
+                selectedTurn={activeTurn}
+                onSelectTurn={setSelectedTurn}
+                threads={threads}
+                activeThreadId={agent.threadId}
+                onOpenThread={agent.open}
+                onDeleteThread={handleDeleteThread}
+                modelName={capabilities?.model || stats?.ai_model || "…"}
+                aiEnabled={capabilities?.ai_enabled ?? true}
                 initialInput={prefilledInput}
               />
             </div>
 
-            {/* Right Pane (5 Cols): LangGraph Visual Flow Window */}
+            {/* Right Pane (5 Cols): live execution timeline */}
             <div className="lg:col-span-5 h-full min-h-0 flex flex-col overflow-hidden">
-              <AgentGraphFlow
-                steps={activeGraphSteps}
-                isExecuting={isExecuting}
-                activeNodeId={activeNodeId}
-                targetSubagent={targetSubagent}
-                actionType={actionType}
+              <AgentTimeline
+                steps={activeItem?.steps ?? []}
+                telemetry={activeItem?.telemetry}
+                status={agent.status}
+                capabilities={capabilities}
+                turnLabel={activeTurn ? `Turn ${activeTurn}` : undefined}
               />
             </div>
           </div>
@@ -288,6 +162,12 @@ export default function AIAgentsPage() {
 
         {/* ─── Autonomous Agent Fleet (5 Active + 3 Coming Soon) ──────────── */}
         <AgentCardFleet onSelectAgentPrompt={handleSelectAgentPrompt} />
+
+        {statsError && (
+          <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
+            Telemetry is unavailable right now ({statsError}). Chat is unaffected.
+          </div>
+        )}
 
         {/* ─── Audit Trail: Task Execution History ───────────────────────── */}
         <div className="glass-panel p-6 rounded-2xl border border-white/10">
@@ -297,7 +177,7 @@ export default function AIAgentsPage() {
                 Task Execution Log
               </h3>
               <p className="text-xs text-slate-400">
-                Complete trace record including confidence scores, token costs,
+                Complete trace record with real token costs, latency,
                 and trigger sources
               </p>
             </div>
@@ -349,10 +229,10 @@ export default function AIAgentsPage() {
                         : "—"}
                     </td>
                     <td className="py-3.5 font-mono text-emerald-400">
-                      ${task.actual_cost?.toFixed(4) || "0.0004"}
+                      {task.actual_cost != null ? `$${task.actual_cost.toFixed(4)}` : "—"}
                     </td>
                     <td className="py-3.5 text-slate-400 font-mono">
-                      {task.latency_ms || 320}ms
+                      {task.latency_ms != null ? `${task.latency_ms}ms` : "—"}
                     </td>
                     <td className="py-3.5 pr-4 text-right">
                       <span className="text-indigo-400 group-hover:underline text-[11px]">
@@ -388,7 +268,7 @@ export default function AIAgentsPage() {
                 <div>
                   <span className="text-slate-400 block text-[10px]">Cost</span>
                   <span className="text-emerald-400 font-bold">
-                    ${viewingTask.actual_cost?.toFixed(4) || "0.0004"}
+                    {viewingTask.actual_cost != null ? `$${viewingTask.actual_cost.toFixed(4)}` : "—"}
                   </span>
                 </div>
                 <div>
@@ -396,7 +276,7 @@ export default function AIAgentsPage() {
                     Latency
                   </span>
                   <span className="text-white font-bold">
-                    {viewingTask.latency_ms || 320}ms
+                    {viewingTask.latency_ms != null ? `${viewingTask.latency_ms}ms` : "—"}
                   </span>
                 </div>
                 <div>
@@ -404,7 +284,7 @@ export default function AIAgentsPage() {
                     Confidence
                   </span>
                   <span className="text-cyan-400 font-bold">
-                    {Math.round((viewingTask.confidence_score || 0.9) * 100)}%
+                    {viewingTask.confidence_score != null ? `${Math.round(viewingTask.confidence_score * 100)}%` : "—"}
                   </span>
                 </div>
               </div>

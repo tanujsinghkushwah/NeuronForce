@@ -30,9 +30,13 @@ import {
   CampaignTemplate,
   ConversionFunnel,
   RevenueForecast,
-  AIAgentChatResponse,
   GlobalSearchResponse,
 } from "../types/crm";
+import {
+  AgentCapabilities,
+  ThreadDetail,
+  ThreadSummary,
+} from "../types/agent";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
 
@@ -202,24 +206,22 @@ export const api = {
     });
   },
   getAIStats: () => fetcher<AIAgentStats>("/ai-agents/stats"),
-  sendAgentChat: (
-    message: string,
-    session_id = "default_session",
-    context?: Record<string, any>,
-  ) => {
-    return fetcher<AIAgentChatResponse>("/ai-agents/chat", {
+  // Conversational agent (streaming endpoints live in lib/agentStream.ts)
+  getAgentCapabilities: () =>
+    fetcher<AgentCapabilities>("/ai-agents/capabilities"),
+  listAgentThreads: () => fetcher<ThreadSummary[]>("/ai-agents/threads"),
+  createAgentThread: (title?: string) =>
+    fetcher<ThreadSummary>("/ai-agents/threads", {
       method: "POST",
-      body: JSON.stringify({ message, session_id, context }),
-    });
-  },
-  resetAgentChat: (session_id = "default_session") => {
-    return fetcher<{ status: string; message: string }>(
-      `/ai-agents/chat/reset?session_id=${encodeURIComponent(session_id)}`,
-      {
-        method: "POST",
-      },
-    );
-  },
+      body: JSON.stringify({ title }),
+    }),
+  getAgentThread: (id: string) =>
+    fetcher<ThreadDetail>(`/ai-agents/threads/${encodeURIComponent(id)}`),
+  deleteAgentThread: (id: string) =>
+    fetcher<{ status: string }>(
+      `/ai-agents/threads/${encodeURIComponent(id)}`,
+      { method: "DELETE" },
+    ),
 
   // Calendar
   getCalendarEvents: (params?: { start?: string; end?: string }) => {
