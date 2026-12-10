@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2800 1750" width="2800" height="1750" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#CBD5E1"/></marker></defs>
+<rect width="2800" height="1750" fill="#070B14"/>
+<rect x="40" y="28" width="2720" height="112" rx="22" fill="#0B1220" stroke="#34D399" stroke-width="2.5"/>
+<text x="76" y="86" font-size="40" font-weight="800" fill="#F1F5F9">NeuronForce <tspan fill="#34D399">Backend System</tspan></text>
+<text x="76" y="120" font-size="19" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">FastAPI modular monolith · SQLAlchemy ORM · Google OAuth + JWT · in-process AI agent · Docker / Caddy / Render deployment</text>
+<rect x="2526.0" y="62" width="198.0" height="38" rx="19" fill="none" stroke="#FACC15" stroke-width="2"/>
+<text x="2625.0" y="87" font-size="15" fill="#FACC15" font-weight="800" text-anchor="middle" font-family="inherit">17 TEST MODULES</text>
+<rect x="2368.0" y="62" width="142.0" height="38" rx="19" fill="none" stroke="#38BDF8" stroke-width="2"/>
+<text x="2439.0" y="87" font-size="15" fill="#38BDF8" font-weight="800" text-anchor="middle" font-family="inherit">12 ROUTERS</text>
+<rect x="2142.8" y="62" width="209.2" height="38" rx="19" fill="none" stroke="#34D399" stroke-width="2"/>
+<text x="2247.4" y="87" font-size="15" fill="#34D399" font-weight="800" text-anchor="middle" font-family="inherit">MODULAR MONOLITH</text>
+<rect x="40" y="170" width="600" height="1540" rx="22" fill="#0B1220" stroke="#38BDF8" stroke-opacity=".55" stroke-width="2"/>
+<text x="64" y="197" font-size="17" fill="#38BDF8" font-weight="800" text-anchor="start" font-family="inherit">01 / EDGE &amp; DEPLOYMENT</text>
+<rect x="60" y="205" width="560" height="200" rx="14" fill="#111A2E" stroke="#38BDF8" stroke-width="2"/>
+<text x="80" y="238" font-size="21" fill="#38BDF8" font-weight="700" text-anchor="start" font-family="inherit">Browser → Next.js 16</text>
+<text x="80" y="271" font-size="17" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">App Router UI; API base from NEXT_PUBLIC_API_URL</text>
+<text x="80" y="296" font-size="17" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Docker build sets it to /api (same-origin via proxy)</text>
+<text x="80" y="321" font-size="17" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">JWT kept client-side, sent as Bearer token</text>
+<rect x="60" y="430" width="560" height="255" rx="14" fill="#111A2E" stroke="#FACC15" stroke-width="2"/>
+<text x="80" y="463" font-size="21" fill="#FACC15" font-weight="700" text-anchor="start" font-family="inherit">Caddy reverse proxy</text>
+<text x="80" y="496" font-size="17" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">gzip / zstd compression, automatic TLS with a domain</text>
+<text x="80" y="521" font-size="17" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">/api/*, /docs*, /openapi.json  →  backend:8000</text>
+<text x="80" y="546" font-size="17" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">everything else               →  frontend:3000</text>
+<text x="80" y="571" font-size="17" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">One public origin: no CORS surface in production</text>
+<rect x="60" y="710" width="560" height="215" rx="14" fill="#111A2E" stroke="#34D399" stroke-width="2"/>
+<text x="80" y="743" font-size="21" fill="#34D399" font-weight="700" text-anchor="start" font-family="inherit">Docker Compose (local / VM)</text>
+<text x="80" y="776" font-size="17" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">services: backend · frontend · caddy</text>
+<text x="80" y="801" font-size="17" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">backend mounts neuronforce.db as a volume</text>
+<text x="80" y="826" font-size="17" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">healthcheck: GET /api/health every 30 s</text>
+<text x="80" y="851" font-size="17" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">backend runs uvicorn app.main:app on :8000</text>
+<rect x="60" y="950" width="560" height="215" rx="14" fill="#111A2E" stroke="#34D399" stroke-width="2"/>
+<text x="80" y="983" font-size="21" fill="#34D399" font-weight="700" text-anchor="start" font-family="inherit">Render Blueprint (hosted demo)</text>
+<text x="80" y="1016" font-size="17" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Free-tier Docker web service, healthcheck /api/health</text>
+<text x="80" y="1041" font-size="17" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">BACKEND_URL / FRONTEND_URL / CORS_ORIGINS set</text>
+<text x="80" y="1066" font-size="17" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Secrets (Google, OpenRouter) live in the dashboard</text>
+<text x="80" y="1091" font-size="17" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Sleeps when idle; wakes on first request</text>
+<rect x="60" y="1190" width="560" height="195" rx="14" fill="#111A2E" stroke="#FB923C" stroke-width="2"/>
+<text x="80" y="1223" font-size="21" fill="#FB923C" font-weight="700" text-anchor="start" font-family="inherit">Cloudflare quick tunnel (demo)</text>
+<text x="80" y="1256" font-size="17" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">start_tunnel.sh exposes the local stack over HTTPS</text>
+<text x="80" y="1281" font-size="17" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">CORS allows *.trycloudflare.com via regex</text>
+<text x="80" y="1306" font-size="17" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">No router port-forwarding needed</text>
+<rect x="60" y="1410" width="560" height="280" rx="14" fill="#111A2E" stroke="#94A3B8" stroke-width="2"/>
+<text x="80" y="1443" font-size="21" fill="#94A3B8" font-weight="700" text-anchor="start" font-family="inherit">Environment-driven config</text>
+<text x="80" y="1476" font-size="17" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">One Settings class reads env / backend/.env</text>
+<text x="80" y="1501" font-size="17" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">DATABASE_URL · JWT_* · GOOGLE_* · CORS_ORIGINS</text>
+<text x="80" y="1526" font-size="17" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">OPENROUTER_* · AGENT_* (model, tool budget, auth)</text>
+<text x="80" y="1551" font-size="17" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">SMTP_* · RESEND_API_KEY</text>
+<text x="80" y="1576" font-size="17" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">No config in code paths; same image everywhere</text>
+<rect x="670" y="170" width="1400" height="1540" rx="22" fill="#0B1220" stroke="#34D399" stroke-opacity=".55" stroke-width="2"/>
+<text x="694" y="197" font-size="17" fill="#34D399" font-weight="800" text-anchor="start" font-family="inherit">02 / FASTAPI MODULAR MONOLITH  (backend/app/)</text>
+<rect x="695" y="205" width="1350" height="120" rx="14" fill="#111A2E" stroke="#38BDF8" stroke-width="2"/>
+<text x="715" y="238" font-size="21" fill="#38BDF8" font-weight="700" text-anchor="start" font-family="inherit">Request pipeline</text>
+<text x="715" y="271" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">CORSMiddleware (env allowlist + trycloudflare regex)  →  router  →  Depends(get_db) session  →  Depends(get_current_user) JWT check</text>
+<text x="715" y="296" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Agent routes use an optional-user dependency; AGENT_REQUIRE_AUTH decides whether anonymous use is allowed</text>
+<text x="695" y="362" font-size="17" fill="#FACC15" font-weight="800" text-anchor="start" font-family="inherit">12 DOMAIN ROUTERS (app/routers)</text>
+<rect x="695" y="378" width="322" height="72" rx="10" fill="#111A2E" stroke="#38BDF8" stroke-width="2"/>
+<text x="711" y="408" font-size="18" fill="#38BDF8" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, monospace">/api/contacts</text>
+<text x="711" y="434" font-size="15" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Contacts &amp; leads</text>
+<rect x="1037" y="378" width="322" height="72" rx="10" fill="#111A2E" stroke="#34D399" stroke-width="2"/>
+<text x="1053" y="408" font-size="18" fill="#34D399" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, monospace">/api/deals</text>
+<text x="1053" y="434" font-size="15" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Pipeline &amp; stages</text>
+<rect x="1379" y="378" width="322" height="72" rx="10" fill="#111A2E" stroke="#FB923C" stroke-width="2"/>
+<text x="1395" y="408" font-size="18" fill="#FB923C" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, monospace">/api/activities</text>
+<text x="1395" y="434" font-size="15" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Timeline &amp; tasks</text>
+<rect x="1721" y="378" width="322" height="72" rx="10" fill="#111A2E" stroke="#A78BFA" stroke-width="2"/>
+<text x="1737" y="408" font-size="18" fill="#A78BFA" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, monospace">/api/calendar</text>
+<text x="1737" y="434" font-size="15" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Events &amp; meetings</text>
+<rect x="695" y="464" width="322" height="72" rx="10" fill="#111A2E" stroke="#F472B6" stroke-width="2"/>
+<text x="711" y="494" font-size="18" fill="#F472B6" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, monospace">/api/ai-agents</text>
+<text x="711" y="520" font-size="15" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Agent threads · SSE · task log</text>
+<rect x="1037" y="464" width="322" height="72" rx="10" fill="#111A2E" stroke="#34D399" stroke-width="2"/>
+<text x="1053" y="494" font-size="18" fill="#34D399" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, monospace">/api/campaigns</text>
+<text x="1053" y="520" font-size="15" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Multi-channel campaigns</text>
+<rect x="1379" y="464" width="322" height="72" rx="10" fill="#111A2E" stroke="#F87171" stroke-width="2"/>
+<text x="1395" y="494" font-size="18" fill="#F87171" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, monospace">/api/tickets</text>
+<text x="1395" y="520" font-size="15" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Service tickets</text>
+<rect x="1721" y="464" width="322" height="72" rx="10" fill="#111A2E" stroke="#A78BFA" stroke-width="2"/>
+<text x="1737" y="494" font-size="18" fill="#A78BFA" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, monospace">/api/analytics</text>
+<text x="1737" y="520" font-size="15" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Reports &amp; BI</text>
+<rect x="695" y="550" width="322" height="72" rx="10" fill="#111A2E" stroke="#FACC15" stroke-width="2"/>
+<text x="711" y="580" font-size="18" fill="#FACC15" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, monospace">/api/search</text>
+<text x="711" y="606" font-size="15" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Global omnisearch</text>
+<rect x="1037" y="550" width="322" height="72" rx="10" fill="#111A2E" stroke="#38BDF8" stroke-width="2"/>
+<text x="1053" y="580" font-size="18" fill="#38BDF8" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, monospace">/api/dashboard</text>
+<text x="1053" y="606" font-size="15" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Executive KPIs</text>
+<rect x="1379" y="550" width="322" height="72" rx="10" fill="#111A2E" stroke="#F472B6" stroke-width="2"/>
+<text x="1395" y="580" font-size="18" fill="#F472B6" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, monospace">/api/auth</text>
+<text x="1395" y="606" font-size="15" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Google OAuth · JWT · sessions</text>
+<rect x="1721" y="550" width="322" height="72" rx="10" fill="#111A2E" stroke="#94A3B8" stroke-width="2"/>
+<text x="1737" y="580" font-size="18" fill="#94A3B8" font-weight="700" text-anchor="start" font-family="ui-monospace, Menlo, monospace">/api/settings</text>
+<text x="1737" y="606" font-size="15" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">App &amp; AI settings</text>
+<text x="695" y="668" font-size="17" fill="#FACC15" font-weight="800" text-anchor="start" font-family="inherit">SERVICES &amp; SUBSYSTEMS</text>
+<rect x="695" y="685" width="435" height="260" rx="14" fill="#111A2E" stroke="#F472B6" stroke-width="2"/>
+<text x="715" y="718" font-size="21" fill="#F472B6" font-weight="700" text-anchor="start" font-family="inherit">Authentication</text>
+<text x="715" y="751" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Google OAuth 2.0: login → callback → JWT</text>
+<text x="715" y="776" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">POST /auth/google for ID-token sign-in</text>
+<text x="715" y="801" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Demo accounts for evaluators (no setup)</text>
+<text x="715" y="826" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">JWT HS256; UserSession + OAuthAccount rows</text>
+<text x="715" y="851" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">/auth/logout revokes the session</text>
+<rect x="1150" y="685" width="435" height="260" rx="14" fill="#111A2E" stroke="#A78BFA" stroke-width="2"/>
+<text x="1170" y="718" font-size="21" fill="#A78BFA" font-weight="700" text-anchor="start" font-family="inherit">AI agent runtime (in-process)</text>
+<text x="1170" y="751" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">ai_agents router imports the agents package</text>
+<text x="1170" y="776" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">LangGraph graph + tool registry run in the API</text>
+<text x="1170" y="801" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">SSE streaming, checkpoints in SQLite</text>
+<text x="1170" y="826" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Tools reuse the same SQLAlchemy models</text>
+<text x="1170" y="851" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Full detail: hld_agentic_system.png</text>
+<rect x="1605" y="685" width="440" height="260" rx="14" fill="#111A2E" stroke="#FB923C" stroke-width="2"/>
+<text x="1625" y="718" font-size="21" fill="#FB923C" font-weight="700" text-anchor="start" font-family="inherit">Email service</text>
+<text x="1625" y="751" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">1. Gmail / SMTP (any recipient)</text>
+<text x="1625" y="776" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">2. Resend API fallback</text>
+<text x="1625" y="801" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">3. Demo mode: log only</text>
+<text x="1625" y="826" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Every send is saved as an Activity on the</text>
+<text x="1625" y="851" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">contact, regardless of transport</text>
+<rect x="695" y="965" width="665" height="170" rx="14" fill="#111A2E" stroke="#94A3B8" stroke-width="2"/>
+<text x="715" y="998" font-size="21" fill="#94A3B8" font-weight="700" text-anchor="start" font-family="inherit">Legacy one-shot AI tasks (/tasks)</text>
+<text x="715" y="1031" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">run_ai_task: lead scoring, summaries, drafts via OpenRouter</text>
+<text x="715" y="1056" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Falls back to deterministic simulation with no API key</text>
+<text x="715" y="1081" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Separate from the conversational agent; logged as AIAgentTask</text>
+<rect x="1380" y="965" width="665" height="170" rx="14" fill="#111A2E" stroke="#34D399" stroke-width="2"/>
+<text x="1400" y="998" font-size="21" fill="#34D399" font-weight="700" text-anchor="start" font-family="inherit">Startup lifespan</text>
+<text x="1400" y="1031" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Base.metadata.create_all creates missing tables</text>
+<text x="1400" y="1056" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">seed_database fills demo contacts, deals, tickets, events</text>
+<text x="1400" y="1081" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Idempotent: safe on every boot</text>
+<rect x="695" y="1160" width="1350" height="195" rx="14" fill="#111A2E" stroke="#38BDF8" stroke-width="2"/>
+<text x="715" y="1193" font-size="21" fill="#38BDF8" font-weight="700" text-anchor="start" font-family="inherit">SQLAlchemy ORM models (app/models)</text>
+<rect x="722" y="1218" width="114" height="105" rx="10" fill="#0B1220" stroke="#27405f" stroke-width="1.5"/>
+<text x="779.0" y="1250" font-size="14" fill="#F1F5F9" font-weight="700" text-anchor="middle" font-family="inherit">Contact</text>
+<text x="779.0" y="1275" font-size="12" fill="#A8B5C8" font-weight="400" text-anchor="middle" font-family="inherit">people &amp; leads</text>
+<rect x="841" y="1218" width="114" height="105" rx="10" fill="#0B1220" stroke="#27405f" stroke-width="1.5"/>
+<text x="898.0" y="1250" font-size="14" fill="#F1F5F9" font-weight="700" text-anchor="middle" font-family="inherit">Deal</text>
+<text x="898.0" y="1275" font-size="12" fill="#A8B5C8" font-weight="400" text-anchor="middle" font-family="inherit">stage · value</text>
+<rect x="960" y="1218" width="114" height="105" rx="10" fill="#0B1220" stroke="#27405f" stroke-width="1.5"/>
+<text x="1017.0" y="1250" font-size="14" fill="#F1F5F9" font-weight="700" text-anchor="middle" font-family="inherit">Activity</text>
+<text x="1017.0" y="1275" font-size="12" fill="#A8B5C8" font-weight="400" text-anchor="middle" font-family="inherit">email · note · task</text>
+<rect x="1079" y="1218" width="114" height="105" rx="10" fill="#0B1220" stroke="#27405f" stroke-width="1.5"/>
+<text x="1136.0" y="1250" font-size="14" fill="#F1F5F9" font-weight="700" text-anchor="middle" font-family="inherit">CalendarEvent</text>
+<text x="1136.0" y="1275" font-size="12" fill="#A8B5C8" font-weight="400" text-anchor="middle" font-family="inherit">meetings</text>
+<rect x="1198" y="1218" width="114" height="105" rx="10" fill="#0B1220" stroke="#27405f" stroke-width="1.5"/>
+<text x="1255.0" y="1250" font-size="14" fill="#F1F5F9" font-weight="700" text-anchor="middle" font-family="inherit">Campaign</text>
+<text x="1255.0" y="1275" font-size="12" fill="#A8B5C8" font-weight="400" text-anchor="middle" font-family="inherit">outreach</text>
+<rect x="1317" y="1218" width="114" height="105" rx="10" fill="#0B1220" stroke="#27405f" stroke-width="1.5"/>
+<text x="1374.0" y="1250" font-size="14" fill="#F1F5F9" font-weight="700" text-anchor="middle" font-family="inherit">Ticket</text>
+<text x="1374.0" y="1275" font-size="12" fill="#A8B5C8" font-weight="400" text-anchor="middle" font-family="inherit">service cases</text>
+<rect x="1436" y="1218" width="114" height="105" rx="10" fill="#0B1220" stroke="#27405f" stroke-width="1.5"/>
+<text x="1493.0" y="1250" font-size="14" fill="#F1F5F9" font-weight="700" text-anchor="middle" font-family="inherit">User</text>
+<text x="1493.0" y="1275" font-size="12" fill="#A8B5C8" font-weight="400" text-anchor="middle" font-family="inherit">accounts</text>
+<rect x="1555" y="1218" width="114" height="105" rx="10" fill="#0B1220" stroke="#27405f" stroke-width="1.5"/>
+<text x="1612.0" y="1250" font-size="14" fill="#F1F5F9" font-weight="700" text-anchor="middle" font-family="inherit">UserSession</text>
+<text x="1612.0" y="1275" font-size="12" fill="#A8B5C8" font-weight="400" text-anchor="middle" font-family="inherit">JWT sessions</text>
+<rect x="1674" y="1218" width="114" height="105" rx="10" fill="#0B1220" stroke="#27405f" stroke-width="1.5"/>
+<text x="1731.0" y="1250" font-size="14" fill="#F1F5F9" font-weight="700" text-anchor="middle" font-family="inherit">OAuthAccount</text>
+<text x="1731.0" y="1275" font-size="12" fill="#A8B5C8" font-weight="400" text-anchor="middle" font-family="inherit">Google link</text>
+<rect x="1793" y="1218" width="114" height="105" rx="10" fill="#0B1220" stroke="#27405f" stroke-width="1.5"/>
+<text x="1850.0" y="1250" font-size="14" fill="#F1F5F9" font-weight="700" text-anchor="middle" font-family="inherit">AIAgentTask</text>
+<text x="1850.0" y="1275" font-size="12" fill="#A8B5C8" font-weight="400" text-anchor="middle" font-family="inherit">agent telemetry</text>
+<rect x="1912" y="1218" width="114" height="105" rx="10" fill="#0B1220" stroke="#27405f" stroke-width="1.5"/>
+<text x="1969.0" y="1250" font-size="14" fill="#F1F5F9" font-weight="700" text-anchor="middle" font-family="inherit">AgentThread</text>
+<text x="1969.0" y="1275" font-size="12" fill="#A8B5C8" font-weight="400" text-anchor="middle" font-family="inherit">chat metadata</text>
+<rect x="695" y="1380" width="665" height="310" rx="14" fill="#111A2E" stroke="#FACC15" stroke-width="2"/>
+<text x="715" y="1413" font-size="21" fill="#FACC15" font-weight="700" text-anchor="start" font-family="inherit">Design decisions</text>
+<text x="715" y="1446" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Modular monolith, not microservices:</text>
+<text x="715" y="1471" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">  &#x27;Closed Won&#x27; touches deal, contact, activity and</text>
+<text x="715" y="1496" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">  forecast atomically: one process, one transaction</text>
+<text x="715" y="1521" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Relational store: consistency over availability for</text>
+<text x="715" y="1546" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">  pipeline money; no dirty reads between reps</text>
+<text x="715" y="1571" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Pydantic schemas on every boundary</text>
+<text x="715" y="1596" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Agent writes go through the same models + commit</text>
+<rect x="1380" y="1380" width="665" height="310" rx="14" fill="#111A2E" stroke="#34D399" stroke-width="2"/>
+<text x="1400" y="1413" font-size="21" fill="#34D399" font-weight="700" text-anchor="start" font-family="inherit">Quality &amp; testing</text>
+<text x="1400" y="1446" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">17 pytest modules against an isolated test database</text>
+<text x="1400" y="1471" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Routers: contacts, deals, tickets, calendar, campaigns,</text>
+<text x="1400" y="1496" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">  search, auth, BI reports, health &amp; dashboard</text>
+<text x="1400" y="1521" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Agent: tool tests, graph tests, API tests</text>
+<text x="1400" y="1546" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">30-scenario eval suite with a scripted model:</text>
+<text x="1400" y="1571" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">  deterministic, offline, runs in CI</text>
+<text x="1400" y="1596" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Live-model mode re-checks tool choices on demand</text>
+<rect x="2100" y="170" width="660" height="1540" rx="22" fill="#0B1220" stroke="#FB923C" stroke-opacity=".55" stroke-width="2"/>
+<text x="2124" y="197" font-size="17" fill="#FB923C" font-weight="800" text-anchor="start" font-family="inherit">03 / STORAGE &amp; SCALE ROADMAP</text>
+<rect x="2120" y="205" width="620" height="250" rx="14" fill="#111A2E" stroke="#FB923C" stroke-width="2"/>
+<text x="2140" y="238" font-size="21" fill="#FB923C" font-weight="700" text-anchor="start" font-family="inherit">Relational storage</text>
+<text x="2140" y="271" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Default: SQLite file (zero-setup, demo friendly)</text>
+<text x="2140" y="296" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">DATABASE_URL accepts any SQLAlchemy URL, e.g. Postgres</text>
+<text x="2140" y="321" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Foreign keys + cascades keep records consistent</text>
+<text x="2140" y="346" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Separate agent_checkpoints.db for conversation state</text>
+<text x="2140" y="371" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Sessions are request-scoped (get_db) or per-stream</text>
+<rect x="2120" y="475" width="620" height="175" rx="14" fill="#111A2E" stroke="#F87171" stroke-width="2"/>
+<text x="2140" y="508" font-size="21" fill="#F87171" font-weight="700" text-anchor="start" font-family="inherit">Security today</text>
+<text x="2140" y="541" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">JWT bearer auth, per-user thread isolation</text>
+<text x="2140" y="566" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">CORS allowlist from env; secrets only via env</text>
+<text x="2140" y="591" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Writes by the agent need explicit human approval</text>
+<text x="2125" y="695" font-size="17" fill="#FACC15" font-weight="800" text-anchor="start" font-family="inherit">SCALE-OUT ROADMAP (planned, not built)</text>
+<rect x="2120" y="715" width="620" height="86" rx="12" fill="#111A2E" stroke="#7a5a2a" stroke-width="1.5"/>
+<rect x="2120" y="715" width="6" height="86" rx="3" fill="#FB923C"/>
+<text x="2144" y="748" font-size="19" fill="#F1F5F9" font-weight="700" text-anchor="start" font-family="inherit">1  Postgres + pooler</text>
+<text x="2144" y="776" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Move off SQLite; PgBouncer for many connections</text>
+<rect x="2120" y="815" width="620" height="86" rx="12" fill="#111A2E" stroke="#7a5a2a" stroke-width="1.5"/>
+<rect x="2120" y="815" width="6" height="86" rx="3" fill="#FB923C"/>
+<text x="2144" y="848" font-size="19" fill="#F1F5F9" font-weight="700" text-anchor="start" font-family="inherit">2  Read replicas</text>
+<text x="2144" y="876" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Route analytics and search reads off the primary</text>
+<rect x="2120" y="915" width="620" height="86" rx="12" fill="#111A2E" stroke="#7a5a2a" stroke-width="1.5"/>
+<rect x="2120" y="915" width="6" height="86" rx="3" fill="#FB923C"/>
+<text x="2144" y="948" font-size="19" fill="#F1F5F9" font-weight="700" text-anchor="start" font-family="inherit">3  Redis</text>
+<text x="2144" y="976" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Cache dashboard KPIs; rate-limit AI endpoints</text>
+<rect x="2120" y="1015" width="620" height="86" rx="12" fill="#111A2E" stroke="#7a5a2a" stroke-width="1.5"/>
+<rect x="2120" y="1015" width="6" height="86" rx="3" fill="#FB923C"/>
+<text x="2144" y="1048" font-size="19" fill="#F1F5F9" font-weight="700" text-anchor="start" font-family="inherit">4  Background workers</text>
+<text x="2144" y="1076" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Batch AI jobs (e.g. scoring thousands of leads)</text>
+<rect x="2120" y="1115" width="620" height="86" rx="12" fill="#111A2E" stroke="#7a5a2a" stroke-width="1.5"/>
+<rect x="2120" y="1115" width="6" height="86" rx="3" fill="#FB923C"/>
+<text x="2144" y="1148" font-size="19" fill="#F1F5F9" font-weight="700" text-anchor="start" font-family="inherit">5  Multi-tenancy</text>
+<text x="2144" y="1176" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">tenant_id + row-level security in Postgres</text>
+<rect x="2120" y="1215" width="620" height="86" rx="12" fill="#111A2E" stroke="#7a5a2a" stroke-width="1.5"/>
+<rect x="2120" y="1215" width="6" height="86" rx="3" fill="#FB923C"/>
+<text x="2144" y="1248" font-size="19" fill="#F1F5F9" font-weight="700" text-anchor="start" font-family="inherit">6  Move SSE state out</text>
+<text x="2144" y="1276" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Shared checkpointer so any replica can resume</text>
+<rect x="2120" y="1330" width="620" height="190" rx="14" fill="#111A2E" stroke="#94A3B8" stroke-width="2"/>
+<text x="2140" y="1363" font-size="21" fill="#94A3B8" font-weight="700" text-anchor="start" font-family="inherit">Operational notes</text>
+<text x="2140" y="1396" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Free-tier hosting sleeps when idle (cold start)</text>
+<text x="2140" y="1421" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">SQLite is single-writer: fine for demo, not for scale</text>
+<text x="2140" y="1446" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">In-process agent shares the API&#x27;s CPU and event loop</text>
+<rect x="2120" y="1540" width="620" height="150" rx="14" fill="#111A2E" stroke="#34D399" stroke-width="2"/>
+<text x="2140" y="1573" font-size="21" fill="#34D399" font-weight="700" text-anchor="start" font-family="inherit">Observability today</text>
+<text x="2140" y="1606" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Per-turn AI cost, latency and token usage in the</text>
+<text x="2140" y="1631" font-size="16" fill="#A8B5C8" font-weight="400" text-anchor="start" font-family="inherit">Task Execution Log; /api/health for liveness</text>
+<path d="M620,330 L670,330" fill="none" stroke="#38BDF8" stroke-width="2.6" marker-end="url(#a)"/>
+</svg>

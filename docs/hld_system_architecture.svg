@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" width="1600" height="960" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/>
+    </marker>
+    <style>
+      .zone { fill:#FFFFFF; stroke-width:2; rx:16; }
+      .zt { font-size:15px; font-weight:700; letter-spacing:.6px; }
+      .box { fill:#F1F5F9; stroke:#CBD5E1; stroke-width:1.5; rx:10; }
+      .h { font-size:16px; font-weight:700; fill:#0F172A; }
+      .s { font-size:13px; fill:#475569; }
+      .ln { stroke:#334155; stroke-width:2; fill:none; }
+      .lp { stroke:#7C3AED; stroke-width:2.2; fill:none; stroke-dasharray:6 4; }
+      .lbl { font-size:12px; fill:#334155; font-weight:600; stroke:#F8FAFC; stroke-width:4; paint-order:stroke; }
+      .badge { fill:#0F172A; }
+      .bn { font-size:13px; font-weight:700; fill:#FFFFFF; text-anchor:middle; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="960" fill="#F8FAFC"/>
+
+  <text x="40" y="52" font-size="30" font-weight="800" fill="#0F172A">NeuronForce — High-Level System Architecture</text>
+  <text x="40" y="82" font-size="16" fill="#475569">AI-native CRM: a conversational agent that reads CRM data freely, and acts only after human approval</text>
+
+  <!-- ============ CLIENT ============ -->
+  <rect class="zone" x="40" y="110" width="300" height="520" stroke="#0284C7"/>
+  <text class="zt" x="60" y="140" fill="#0284C7">CLIENT</text>
+  <rect class="box" x="60" y="160" width="260" height="80"/>
+  <text class="h" x="76" y="190">Next.js 16 · React</text>
+  <text class="s" x="76" y="212">Single-page web app, JWT auth</text>
+  <rect class="box" x="60" y="260" width="260" height="110"/>
+  <text class="h" x="76" y="290">CRM Workspace</text>
+  <text class="s" x="76" y="312">Dashboard · Contacts · Deals</text>
+  <text class="s" x="76" y="332">Calendar · Tickets · Campaigns</text>
+  <text class="s" x="76" y="352">Analytics</text>
+  <rect class="box" x="60" y="390" width="260" height="215" style="fill:#EFF6FF;stroke:#0284C7"/>
+  <text class="h" x="76" y="420">Agent Chat Studio</text>
+  <text class="s" x="76" y="445">• Live token streaming</text>
+  <text class="s" x="76" y="467">• Step timeline (tool calls)</text>
+  <text class="s" x="76" y="489">• Question forms with choices</text>
+  <text class="s" x="76" y="511">• Approval cards for writes</text>
+  <text class="s" x="76" y="533">• Resume a thread after reload</text>
+
+  <!-- ============ EDGE ============ -->
+  <rect class="box" x="380" y="310" width="120" height="110" style="fill:#FEF9C3;stroke:#CA8A04"/>
+  <text class="h" x="440" y="352" text-anchor="middle">Caddy</text>
+  <text class="s" x="440" y="374" text-anchor="middle">Reverse proxy</text>
+  <text class="s" x="440" y="394" text-anchor="middle">TLS · routing</text>
+  <path class="ln" d="M340,365 L380,365" marker-end="url(#arr)"/>
+  <path class="ln" d="M500,365 L540,365" marker-end="url(#arr)"/>
+  <text class="lbl" x="440" y="300" text-anchor="middle">REST + SSE</text>
+
+  <!-- ============ BACKEND ============ -->
+  <rect class="zone" x="540" y="110" width="360" height="520" stroke="#059669"/>
+  <text class="zt" x="560" y="140" fill="#059669">BACKEND · FastAPI (Python)</text>
+  <rect class="box" x="560" y="160" width="320" height="70"/>
+  <text class="h" x="576" y="190">Auth &amp; Security</text>
+  <text class="s" x="576" y="211">JWT login · CORS · per-user thread ownership</text>
+  <rect class="box" x="560" y="250" width="320" height="120" style="fill:#ECFDF5;stroke:#059669"/>
+  <text class="h" x="576" y="280">Agent API</text>
+  <text class="s" x="576" y="303">POST /threads · create conversation</text>
+  <text class="s" x="576" y="323">POST /messages · streams turn over SSE</text>
+  <text class="s" x="576" y="343">POST /resume · answer question / approve</text>
+  <rect class="box" x="560" y="390" width="320" height="85"/>
+  <text class="h" x="576" y="420">Telemetry</text>
+  <text class="s" x="576" y="442">Per-turn cost, latency, tokens, tool calls</text>
+  <text class="s" x="576" y="461">→ Task Execution Log</text>
+  <rect class="box" x="560" y="495" width="320" height="110"/>
+  <text class="h" x="576" y="525">CRM REST APIs</text>
+  <text class="s" x="576" y="547">Contacts · Deals · Tickets · Calendar</text>
+  <text class="s" x="576" y="567">Campaigns · Analytics · Search</text>
+  <text class="s" x="576" y="587">Standard CRUD behind the CRM screens</text>
+
+  <!-- ============ AGENT ============ -->
+  <rect class="zone" x="960" y="110" width="400" height="520" stroke="#7C3AED"/>
+  <text class="zt" x="980" y="140" fill="#7C3AED">AGENT · LangGraph orchestrator</text>
+
+  <rect class="box" x="1000" y="160" width="280" height="80" style="fill:#F5F3FF;stroke:#7C3AED"/>
+  <text class="h" x="1016" y="190">agent</text>
+  <text class="s" x="1016" y="212">LLM reasons, chooses tools,</text>
+  <text class="s" x="1016" y="228">writes the final answer</text>
+
+  <rect class="box" x="1000" y="290" width="280" height="80" style="fill:#F5F3FF;stroke:#7C3AED"/>
+  <text class="h" x="1016" y="320">tools</text>
+  <text class="s" x="1016" y="342">Runs read-only tools instantly;</text>
+  <text class="s" x="1016" y="358">defers writes &amp; emails</text>
+
+  <rect class="box" x="1000" y="420" width="280" height="100" style="fill:#FFF7ED;stroke:#EA580C;stroke-width:2.5"/>
+  <text class="h" x="1016" y="450">gate · human-in-the-loop</text>
+  <text class="s" x="1016" y="472">Asks for missing info (choices),</text>
+  <text class="s" x="1016" y="490">shows approval card, then executes</text>
+  <text class="s" x="1016" y="508">only what the user approved</text>
+
+  <rect class="box" x="1000" y="540" width="280" height="70"/>
+  <text class="h" x="1016" y="566">Typed tool registry</text>
+  <text class="s" x="1016" y="588">Search · Deals · Contacts · Calendar</text>
+  <text class="s" x="1016" y="604">Tickets · Campaigns · Email · Analysis</text>
+
+  <!-- graph flow -->
+  <path class="ln" d="M1140,240 L1140,290" marker-end="url(#arr)"/>
+  <path class="ln" d="M1140,370 L1140,420" marker-end="url(#arr)"/>
+  <path class="ln" d="M1000,330 L975,330 L975,225 L1000,225" marker-end="url(#arr)"/>
+  <path class="ln" d="M1280,470 L1310,470 L1310,210 L1280,210" marker-end="url(#arr)"/>
+  <text class="lbl" x="1150" y="268">tool calls</text>
+  <text class="lbl" x="1150" y="398">writes</text>
+
+  <!-- backend -> agent -->
+  <path class="ln" d="M880,310 L930,310 L930,185 L1000,185" marker-end="url(#arr)"/>
+  <text class="lbl" x="912" y="300" text-anchor="middle">run turn</text>
+
+  <!-- ============ EXTERNAL ============ -->
+  <rect class="zone" x="1400" y="110" width="170" height="520" stroke="#64748B" style="stroke-dasharray:8 5"/>
+  <text class="zt" x="1420" y="140" fill="#64748B">EXTERNAL</text>
+  <rect class="box" x="1415" y="165" width="140" height="130" style="fill:#FAF5FF;stroke:#7C3AED"/>
+  <text class="h" x="1485" y="195" text-anchor="middle">OpenRouter</text>
+  <text class="s" x="1485" y="217" text-anchor="middle">LLM gateway</text>
+  <text class="s" x="1485" y="237" text-anchor="middle">Gemini 2.5</text>
+  <text class="s" x="1485" y="255" text-anchor="middle">Flash Lite</text>
+  <text class="s" x="1485" y="277" text-anchor="middle">(configurable)</text>
+  <rect class="box" x="1415" y="440" width="140" height="90"/>
+  <text class="h" x="1485" y="474" text-anchor="middle">Email</text>
+  <text class="s" x="1485" y="496" text-anchor="middle">SMTP service</text>
+  <path class="ln" d="M1280,185 L1415,185" marker-end="url(#arr)"/>
+  <path class="ln" d="M1280,495 L1415,495" marker-end="url(#arr)"/>
+  <text class="lbl" x="1338" y="174" text-anchor="middle">prompts</text>
+  <text class="lbl" x="1338" y="485" text-anchor="middle">send</text>
+
+  <!-- ============ DATA ============ -->
+  <rect class="zone" x="540" y="690" width="820" height="150" stroke="#B45309"/>
+  <text class="zt" x="560" y="720" fill="#B45309">DATA LAYER</text>
+  <rect class="box" x="570" y="740" width="400" height="80" style="fill:#FFFBEB;stroke:#B45309"/>
+  <text class="h" x="586" y="768">CRM Database · SQLite (SQLAlchemy)</text>
+  <text class="s" x="586" y="790">Contacts, deals, tickets, events, campaigns,</text>
+  <text class="s" x="586" y="808">activities, users, agent task log</text>
+  <rect class="box" x="1000" y="740" width="340" height="80" style="fill:#FFFBEB;stroke:#B45309"/>
+  <text class="h" x="1016" y="768">Conversation Checkpoints · SQLite</text>
+  <text class="s" x="1016" y="790">Per-thread messages, steps, pending</text>
+  <text class="s" x="1016" y="808">approvals → resumable after reload</text>
+
+  <path class="ln" d="M700,605 L700,740" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <path class="ln" d="M1000,575 L930,575 L930,740" marker-end="url(#arr)"/>
+  <text class="lbl" x="918" y="660" text-anchor="end">tools read/write CRM</text>
+  <path class="ln" d="M1250,610 L1250,740" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text class="lbl" x="1262" y="670">save / load state</text>
+  <text class="lbl" x="712" y="670">CRUD</text>
+
+  <!-- ============ FLOW STRIP ============ -->
+  <rect x="40" y="870" width="1520" height="64" rx="12" fill="#0F172A"/>
+  <g>
+    <circle cx="70" cy="902" r="12" fill="#38BDF8"/><text class="bn" x="70" y="907" style="fill:#0F172A">1</text>
+    <text x="92" y="907" font-size="14" fill="#E2E8F0">User asks in chat</text>
+    <circle cx="300" cy="902" r="12" fill="#38BDF8"/><text class="bn" x="300" y="907" style="fill:#0F172A">2</text>
+    <text x="322" y="907" font-size="14" fill="#E2E8F0">FastAPI opens SSE stream, runs graph</text>
+    <circle cx="640" cy="902" r="12" fill="#38BDF8"/><text class="bn" x="640" y="907" style="fill:#0F172A">3</text>
+    <text x="662" y="907" font-size="14" fill="#E2E8F0">LLM picks tools; reads run instantly</text>
+    <circle cx="960" cy="902" r="12" fill="#FB923C"/><text class="bn" x="960" y="907" style="fill:#0F172A">4</text>
+    <text x="982" y="907" font-size="14" fill="#E2E8F0">Writes/emails pause for user approval</text>
+    <circle cx="1290" cy="902" r="12" fill="#34D399"/><text class="bn" x="1290" y="907" style="fill:#0F172A">5</text>
+    <text x="1312" y="907" font-size="14" fill="#E2E8F0">Answer streams back live</text>
+  </g>
+</svg>
